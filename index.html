@@ -74,7 +74,7 @@ header .sarici { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 
 .duyuru { margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: #fff7d6; border: 1.5px solid #ecd78a; }
 .duyuru[hidden] { display: none; }
 
-main.sarici { padding-block: 4px 20px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: "tv radyo" "tv defter" "alt alt" "meydan meydan" "apartman apartman" "futbol futbol" "bahce bahce" "sokak sokak" "kose kose" "kahve kahve" "sahne sahne"; }
+main.sarici { padding-block: 4px 20px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: "tv radyo" "tv defter" "alt alt" "meydan meydan" "apartman apartman" "futbol futbol" "bahce bahce" "ikiA ikiA" "ikiB ikiB" "borsa borsa" "dolmus dolmus" "ikiC ikiC" "koro koro" "seyyar seyyar" "kahve kahve" "sahne sahne"; }
 .bolum { background: var(--kart); border-radius: 20px; border: 1.5px solid var(--cizgi); padding: 16px; min-width: 0; }
 .bolum-bas { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .bolum-bas h2 { margin: 0; font: 400 18px/1.1 var(--tabela); }
@@ -196,10 +196,15 @@ header .logo p { opacity: .8; }
 @keyframes kay { to { transform: translateX(-100%); } }
 .sahne-b { grid-area: sahne; }
 .sahne-izgara { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-main[data-filtre="siyahbeyaz"] { filter: grayscale(1); }
-main[data-filtre="sepya"] { filter: sepia(.85); }
-main[data-filtre="eski"] { filter: sepia(.5) contrast(1.35) saturate(.6) brightness(1.05); }
-main[data-filtre="gokkusagi"] { filter: hue-rotate(var(--ton, 0deg)); }
+main[data-ters] { transition: transform .7s cubic-bezier(.5, 1.6, .5, 1); }
+main[data-ters="ayna"] { transform: scaleX(-1); }
+main[data-ters="basasagi"] { transform: rotate(180deg); }
+main[data-ters="kucuk"] { transform: scale(.8); transform-origin: 50% 0; }
+main[data-ters="sarhos"] { animation: yalpa 3.6s ease-in-out infinite; }
+@keyframes yalpa { 0%, 100% { transform: rotate(-1.6deg) translateX(-6px); } 50% { transform: rotate(1.6deg) translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { main[data-ters="sarhos"] { animation: none; transform: rotate(-1deg); } }
+main[data-yazi], main[data-yazi] * { font-family: var(--yazi-aile), var(--govde) !important; }
+main[data-yazi="terminal"] { font-size: 1.12em; }
 .mini { border-radius: 14px; background: #f6f4fb; padding: 14px; display: flex; flex-direction: column; min-width: 0; }
 .mini-bas { display: flex; align-items: center; gap: 8px; }
 .mini-bas h3 { margin: 0; font: 400 15px/1.1 var(--tabela); }
@@ -217,43 +222,78 @@ main[data-filtre="gokkusagi"] { filter: hue-rotate(var(--ton, 0deg)); }
 .futbol { grid-area: futbol; }
 .bahce { grid-area: bahce; }
 .sokak { grid-area: sokak; } .kose { grid-area: kose; }
-.sayfa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1280px) minmax(0, 1fr); grid-template-areas: "sol orta sag"; align-items: start; padding-bottom: 130px; }
+.sayfa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1280px) minmax(0, 1fr); grid-template-areas: "sol orta sag"; align-items: start; padding-bottom: 130px; overflow-x: clip; }
 .sayfa > main { grid-area: orta; width: 100%; }
-.ray-sol { grid-area: sol; } .ray-sag { grid-area: sag; }
-.ray { position: sticky; top: 16px; padding: 4px 14px 0; display: flex; justify-content: center; min-width: 0; }
-.ray-ic { width: 100%; max-width: 300px; max-height: calc(100vh - 32px); overflow: auto; overscroll-behavior: contain; border-radius: 18px; padding: 14px; box-shadow: 0 10px 30px -18px rgba(29, 26, 54, .5); }
-.ray-ic h2 { margin: 0; font: 400 17px/1.1 var(--tabela); color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
-.ray-not { margin: 6px 0 12px; font-size: 12.5px; line-height: 1.35; color: #fff; }
-.ray-not .jtn { width: 18px; height: 18px; font-size: 10px; vertical-align: -3px; }
-.tugla { background-color: #b5523b; background-image: linear-gradient(#9c4330 2px, transparent 2px), linear-gradient(90deg, #9c4330 2px, transparent 2px), linear-gradient(90deg, #9c4330 2px, transparent 2px);
-  background-size: 100% 22px, 44px 44px, 44px 44px; background-position: 0 0, 0 0, 22px 22px; }
-.mantar { background-color: #c99a62; background-image: radial-gradient(#a87a45 1.2px, transparent 1.6px), radial-gradient(#dcb27e 1px, transparent 1.4px); background-size: 9px 9px, 13px 13px; background-position: 0 0, 4px 6px; border: 8px solid #7a4e2a; }
-.mantar h2, .mantar .ray-not { color: #2b1a0c; text-shadow: none; }
-.yuvalar { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
-.yuva { position: relative; border: 0; padding: 0; background: rgba(255, 255, 255, .12); border-radius: 12px; min-height: 110px; cursor: pointer; display: grid; place-items: center; font: inherit; color: inherit; }
-.yuva:hover, .yuva:focus-visible { outline: 3px dashed rgba(255, 255, 255, .85); outline-offset: 2px; }
-.mantar .yuva { background: rgba(0, 0, 0, .06); }
-.mantar .yuva:hover, .mantar .yuva:focus-visible { outline-color: #2b1a0c; }
-.izleyici .yuva { cursor: default; }
-.bos-yuva { font: 400 26px var(--tabela); color: rgba(255, 255, 255, .7); }
-.mantar .bos-yuva { color: rgba(43, 26, 12, .45); font-size: 20px; }
-.cikartma { display: block; width: 70%; margin: 6px 0 14px; filter: drop-shadow(0 3px 0 rgba(255, 255, 255, .9)) drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
-.cikartma svg { display: block; width: 100%; height: auto; }
-.yuva small { position: absolute; left: 6px; right: 6px; bottom: 4px; font-size: 10.5px; color: #fff; text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kagit { position: relative; display: block; width: calc(100% - 6px); text-align: left; font-size: 12px; line-height: 1.32; color: #2b2645; padding: 16px 8px 8px; box-shadow: 0 6px 10px -6px rgba(0, 0, 0, .5); }
-.kagit small { position: static; display: block; margin-top: 6px; color: #5a5470; text-shadow: none; font-size: 10.5px; }
-.raptiye { position: absolute; top: 4px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a8a, #c72a2a 60%); box-shadow: 0 2px 2px rgba(0, 0, 0, .4); }
-.sokak-izgara, .kose-izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
-.grup-k { grid-row: span 2; }
-.dolmus-k, .yaris-k, .seyyar-k { grid-column: span 2; }
-.dolmus-k { grid-column: 1 / -1; }
-.grup-akis { list-style: none; margin: 10px 0; padding: 4px; display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow: auto; background: #e9e4dc; border-radius: 12px; flex: 1; }
+.yan-sol { grid-area: sol; } .yan-sag { grid-area: sag; }
+.yan { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 120px; padding: 290px 12px 700px; min-width: 0; }
+.yan-sag { padding-top: 640px; padding-bottom: 360px; }
+.kenar-bas, .kenar-not { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kenar-yuva { width: min(100%, 188px); }
+.yuva-dugme { display: block; width: 100%; border: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: center; }
+.izleyici .yuva-dugme { cursor: default; }
+.mini-pano { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 12px; border-radius: 8px; border: 8px solid #7a4e2a;
+  background-color: #c99a62; background-image: radial-gradient(#a87a45 1.2px, transparent 1.6px), radial-gradient(#dcb27e 1px, transparent 1.4px); background-size: 9px 9px, 13px 13px; background-position: 0 0, 4px 6px;
+  box-shadow: 0 14px 24px -14px rgba(29, 26, 54, .6), inset 0 2px 6px rgba(0, 0, 0, .25); transition: transform .2s; }
+.yuva-dugme:hover .mini-pano, .yuva-dugme:focus-visible .mini-pano { transform: rotate(-1.5deg) scale(1.03); }
+.yuva-dugme:focus-visible { outline: 3px solid var(--murekkep); outline-offset: 4px; border-radius: 10px; }
+.bos-yuva { font-size: 12px; line-height: 1.4; color: rgba(43, 26, 12, .6); }
+.bos-yuva b { font: 400 14px var(--tabela); color: #2b1a0c; }
+.kagit { position: relative; display: block; width: 100%; text-align: left; font-size: 12px; line-height: 1.32; color: #2b2645; padding: 18px 9px 9px; box-shadow: 0 6px 10px -6px rgba(0, 0, 0, .55); }
+.kagit small { display: block; margin-top: 6px; color: #5a5470; font-size: 10.5px; }
+.raptiye { position: absolute; top: 4px; left: 50%; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a8a, #c72a2a 60%); box-shadow: 0 2px 2px rgba(0, 0, 0, .4); }
+.fener-dugme { display: flex; flex-direction: column; align-items: center; }
+.fener-sal { display: block; width: 96px; transform-origin: 50% 0; animation: fener-sal 5s ease-in-out infinite; }
+.fener-sal svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes fener-sal { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .fener-sal { animation: none; } }
+.fener-dugme:hover .fener-sal svg, .fener-dugme:focus-visible .fener-sal svg { filter: drop-shadow(0 0 10px rgba(242, 194, 48, .9)); }
+.fener-dugme small { margin-top: 4px; font-size: 11.5px; font-weight: 700; color: var(--soluk); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ikili { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.ikili-a { grid-area: ikiA; } .ikili-b { grid-area: ikiB; } .ikili-c { grid-area: ikiC; }
+.borsa-b { grid-area: borsa; } .dolmus-b { grid-area: dolmus; } .koro-b { grid-area: koro; } .seyyar-b { grid-area: seyyar; }
+.ikili > .bolum { display: flex; flex-direction: column; }
+.ikili > .bolum > .kap { margin-top: auto; align-self: flex-start; }
+.gorunmez { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.vitrin { margin-top: 10px; border-radius: 14px; background: linear-gradient(#d9cbb8, #c7b49c); padding: 14px 14px 0; }
+.dukkan { display: grid; grid-template-columns: 1fr 1fr .8fr 1fr; gap: 8px; margin-top: 12px; height: 70px; }
+.dukkan span { background: linear-gradient(180deg, #bfe6ff, #8fc6e6); border: 4px solid #6b3a1e; border-bottom: 0; border-radius: 6px 6px 0 0; }
+.dukkan .kapi { background: #8a5a3a; }
+.borsa-ekran { margin-top: 10px; background: #14122a; color: #e8e6f5; border-radius: 14px; padding: 12px 14px; box-shadow: inset 0 0 0 3px #2b2645; overflow-x: auto; }
+.borsa { width: 100%; border-collapse: collapse; font-size: 14px; }
+.borsa th, .borsa td { padding: 7px 8px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.borsa thead th { font-size: 11.5px; color: #8a84a8; font-weight: 700; }
+.borsa tbody th { font: 400 14px var(--tabela); color: #fff; letter-spacing: .02em; }
+.borsa .sayi { font-variant-numeric: tabular-nums; font-weight: 700; }
+.borsa svg { display: block; width: 120px; height: 30px; }
+.borsa tr.yukari td { color: #3ad06a; } .borsa tr.yukari path { stroke: #3ad06a; }
+.borsa tr.asagi td { color: #ff6b6b; } .borsa tr.asagi path { stroke: #ff6b6b; }
+.borsa tr.yatay td { color: #c9c4e0; } .borsa tr.yatay path { stroke: #8a84a8; }
+.borsa-yorum { margin: 10px 0 2px; font-size: 13.5px; color: #f2c230; }
+#kule-svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 8px auto 0; border-radius: 12px; }
+.sahnecik { position: relative; margin-top: 10px; border-radius: 14px; background: radial-gradient(120% 90% at 50% 0, #5a2a6e, #1d1a36); padding: 18px 18px 60px; min-height: 300px; }
+.sahnecik .fikra { background: none; padding: 0; min-height: 0; margin: 0; }
+.mikrofon { position: absolute; left: 50%; bottom: 0; width: 6px; height: 50px; margin-left: -3px; background: #9aa3c7; }
+.mikrofon::before { content: ""; position: absolute; top: -18px; left: -8px; width: 22px; height: 26px; border-radius: 11px; background: #3a3550; box-shadow: inset 0 0 0 3px #9aa3c7; }
+.koro-izgara { margin-top: 10px; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 5px; padding: 10px; border-radius: 14px; background: #2b2645; }
+.koro-hucre { aspect-ratio: 1 / 1.15; border-radius: 8px; background: rgba(255, 255, 255, .07); display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #fff; transition: transform .12s, box-shadow .12s; overflow: hidden; }
+.koro-hucre:nth-child(4n + 1) { box-shadow: inset 0 -3px 0 rgba(255, 255, 255, .15); }
+.koro-hucre.dolu { background: var(--r); }
+.koro-hucre.calan { transform: translateY(-4px) scale(1.06); box-shadow: 0 0 0 3px #f2c230; }
+.koro-dugme { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.koro-dinle { border: 2px solid var(--murekkep); background: #fff; color: var(--murekkep); font: 700 15px var(--govde); padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.koro-dinle[aria-pressed="true"] { background: var(--sari); }
+.sozluk { display: grid; gap: 4px; margin: 10px 0; padding: 12px 14px; background: #fffdf4; border-radius: 10px; border-left: 4px solid #6b3a1e; }
+.kelime-ad { font: 400 22px/1.1 var(--tabela); color: #6b3a1e; }
+.kelime-tur { font-size: 11.5px; color: var(--soluk); font-style: italic; }
+.kelime-anlam { font-size: 14px; font-weight: 700; }
+.kelime-ornek { font-size: 13.5px; color: #5a5470; }
+.grup-akis { list-style: none; margin: 10px 0 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; max-height: 420px; min-height: 200px; overflow: auto; background: #e9e4dc; border-radius: 12px; flex: 1; }
 .grup-akis li { max-width: 88%; background: #fff; border-radius: 4px 12px 12px 12px; padding: 7px 10px 5px; font-size: 13.5px; line-height: 1.35; box-shadow: 0 1px 0 rgba(0, 0, 0, .1); }
 .grup-akis li.ben { align-self: flex-end; background: #d9f2c4; border-radius: 12px 4px 12px 12px; }
 .grup-akis li.bos { background: transparent; box-shadow: none; color: var(--soluk); }
 .grup-akis b { display: block; font-size: 12px; color: #cf3f93; }
 .grup-akis time { display: block; text-align: right; font-size: 10.5px; color: var(--soluk); }
-#balkon-svg, #dolmus-svg, #yaris-svg, #seyyar-svg { display: block; width: 100%; height: auto; border-radius: 12px; margin-top: 8px; }
+#balkon-svg, #dolmus-svg, #seyyar-svg { display: block; width: 100%; height: auto; border-radius: 12px; margin-top: 8px; }
 .balkon-sohbet { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.35; }
 .balkon-sohbet li { max-width: 88%; padding: 6px 10px; border-radius: 12px; background: #fde3ef; }
 .balkon-sohbet li.sag { align-self: flex-end; background: #dff3e4; }
@@ -274,16 +314,6 @@ main[data-filtre="gokkusagi"] { filter: hue-rotate(var(--ton, 0deg)); }
 .neon.titre { opacity: .35; }
 .neon.sonuk { color: #57516f; text-shadow: none; }
 .tabela-alt { margin: 10px 0 0; color: #d8d4ea; font-size: 13px; }
-.rapor { margin-top: 8px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: start; background: linear-gradient(180deg, #e2f3fb, #fff); border-radius: 12px; padding: 8px; }
-.rapor svg { width: 96px; height: 96px; }
-.rapor p { margin: 0 0 5px; font-size: 13px; line-height: 1.4; }
-.rapor .rapor-ad { font: 400 16px/1.15 var(--tabela); }
-.rapor .rapor-his { color: var(--soluk); }
-#yaris-dugme { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
-#yaris-dugme .kap { margin-top: 0; }
-#yaris-dugme .kap:disabled { opacity: .45; cursor: not-allowed; }
-#zar-svg { display: block; width: 100%; max-width: 240px; height: auto; margin: 10px auto 0; }
-.zar-gecmis { list-style: none; margin: 4px 0 10px; padding: 0; font-size: 12.5px; color: var(--soluk); display: grid; gap: 2px; }
 .fikra { margin-top: 10px; background: #2b2645; color: #fff; border-radius: 12px; padding: 16px; min-height: 140px; }
 .fikra p { margin: 0 0 10px; }
 .fikra-giris { font-size: 15px; line-height: 1.45; }
@@ -459,7 +489,7 @@ dialog#giris, dialog#quiz { width: min(560px, calc(100% - 24px)); }
 .kucuk { font-size: 14px; color: var(--soluk); }
 body[data-tema="disko"] { --duvar: #24123f; --ust: #f6ecff; --desen: radial-gradient(circle at 20% 30%, rgba(207,63,147,.35) 0 6px, transparent 7px), radial-gradient(circle at 70% 60%, rgba(34,169,189,.35) 0 5px, transparent 6px), radial-gradient(circle at 45% 80%, rgba(242,194,48,.35) 0 4px, transparent 5px); background-size: 180px 180px, 220px 220px, 160px 160px; }
 body[data-tema="cay"] { --duvar: #dcefd5; --desen: repeating-linear-gradient(90deg, rgba(58,158,85,.12) 0 40px, transparent 40px 80px); }
-body[data-tema="kar"] { --duvar: #e3f1fb; --desen: radial-gradient(circle, rgba(255,255,255,.95) 0 3px, transparent 4px); background-size: 46px 46px; }
+body[data-tema="cikolata"] { --duvar: #f1e2d3; --desen: repeating-linear-gradient(135deg, rgba(107,58,30,.14) 0 18px, transparent 18px 36px); }
 body[data-tema="plaj"] { --duvar: #fdf0c6; --desen: radial-gradient(120% 40px at 50% 100%, rgba(34,169,189,.25) 0 50%, transparent 51%); background-size: 120px 60px; }
 body[data-tema="atari"] { --duvar: #0f2238; --ust: #e8fbff; --desen: linear-gradient(rgba(34,169,189,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(34,169,189,.18) 1px, transparent 1px); background-size: 32px 32px; }
 body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgba(207,63,147,.18) 0 10px, transparent 11px); background-size: 70px 70px; }
@@ -467,18 +497,23 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
 
 @media (max-width: 1639px) {
   .sayfa { grid-template-columns: minmax(0, 1fr); grid-template-areas: "orta" "sol" "sag"; }
-  .ray { position: static; width: 100%; max-width: 1280px; margin: 0 auto 20px; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
-  .ray-ic { max-width: none; max-height: none; overflow: visible; }
-  .yuvalar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .yan { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px; padding: 0 16px 20px; width: 100%; max-width: 1280px; margin: 0 auto; }
+  .yan-sag { padding-top: 0; }
+  .kenar-bas, .kenar-not { position: static; width: 100%; height: auto; overflow: visible; clip-path: none; text-align: center; }
+  .kenar-bas { margin: 4px 0 0; font: 400 20px var(--tabela); }
+  .kenar-not { margin: 0 0 4px; font-size: 13.5px; color: var(--soluk); }
+  .kenar-yuva { width: 170px; }
 }
-@media (max-width: 760px) { .yuvalar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 420px) {
+  .yan { gap: 12px; }
+  .kenar-yuva { width: calc(50% - 6px); }
+}
 @media (max-width: 980px) {
-  main.sarici { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv" "radyo" "alt" "meydan" "apartman" "futbol" "bahce" "sokak" "kose" "kahve" "sahne" "defter"; }
+  main.sarici { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv" "radyo" "alt" "meydan" "apartman" "futbol" "bahce" "ikiA" "ikiB" "borsa" "dolmus" "ikiC" "koro" "seyyar" "kahve" "sahne" "defter"; }
   .defter { contain: none; min-height: 0; }
   .defter ol { max-height: 360px !important; }
   .lig-izgara { grid-template-columns: minmax(0, 1fr) !important; }
   .bahce-izgara { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; } .ucurtma-k { grid-column: 1 / -1; order: -1; }
-  .sokak-izgara, .kose-izgara { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .grup-k { grid-row: span 2; } .dolmus-k, .yaris-k, .seyyar-k { grid-column: 1 / -1; }
   .kahve-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .apt-izgara { grid-template-columns: minmax(0, 1fr) !important; }
   .apt-sahne { max-width: 560px; width: 100%; margin: 0 auto; }
@@ -493,8 +528,9 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
   .alt { grid-template-columns: minmax(0, 1fr); }
   .alt .afis, .alt .soz, .alt .cikartmalar-b { grid-column: 1; }
   .afis-cerceve { max-width: 300px; margin: 0 auto; }
-  .sahne-izgara, .lakaplar, .meydan-izgara, .apt-yan, .kahve-izgara, .bahce-izgara, .sokak-izgara, .kose-izgara { grid-template-columns: minmax(0, 1fr) !important; }
-  .grup-k, .dolmus-k, .yaris-k, .seyyar-k { grid-row: auto; grid-column: auto; }
+  .sahne-izgara, .lakaplar, .meydan-izgara, .apt-yan, .kahve-izgara, .bahce-izgara, .ikili { grid-template-columns: minmax(0, 1fr) !important; }
+  .koro-izgara { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .borsa svg { width: 70px; }
   .maskot { width: 72px; height: 72px; }
   .kasa { padding: 10px 10px 10px; border-radius: 24px; }
   .cam, .cam::after { border-radius: 14px; }
@@ -521,7 +557,7 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
 <div class="sarici"><p class="duyuru" id="duyuru" hidden></p></div>
 
 <div class="sayfa">
-<aside class="ray ray-sol" aria-labelledby="duvar-b"><div class="ray-ic tugla"><h2 id="duvar-b">Çıkartma duvarı</h2><p class="ray-not">Bir yere bas, <span class="jtn">1</span> tokenla çıkartma yapıştır. Üstüne yapıştırılana kadar durur.</p><div class="yuvalar" id="yan-duvar"></div></div></aside>
+<aside class="yan yan-sol" aria-labelledby="kenar-b"><h2 class="kenar-bas" id="kenar-b">Kenar süsleri</h2><p class="kenar-not">Sayfanın kenarlarına <span class="jtn">1</span> tokenla kâğıt fener asabilir, panolara raptiyeyle not iliştirebilirsin.</p><div class="kenar-yuva" data-yuva="not:0"></div><div class="kenar-yuva" data-yuva="fener:0"></div><div class="kenar-yuva" data-yuva="not:1"></div><div class="kenar-yuva" data-yuva="fener:1"></div></aside>
 <main class="sarici" id="pano">
   <section class="bolum tv" aria-labelledby="tv-b">
     <h2 class="gizli" id="tv-b">Ekran</h2>
@@ -569,10 +605,10 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
       <p class="kim" id="kim-soz"></p>
       <button class="kap" data-bolge="soz"><span class="jtn">5</span>Sözü değiştir</button>
       <div class="kenar">
-        <div class="bolum-bas"><h3>Kenar notu</h3><span class="fiyat"><span class="jtn">1</span>token</span></div>
-        <p id="kenar"></p>
+        <div class="bolum-bas"><h3>Eski kelime</h3><span class="fiyat"><span class="jtn">1</span>token</span></div>
+        <p id="kenar" class="sozluk"></p>
         <p class="kim" id="kim-kenar"></p>
-        <button class="kap" data-bolge="kenar"><span class="jtn">1</span>Notu değiştir</button>
+        <button class="kap" data-bolge="kenar"><span class="jtn">1</span>Kelime öğret</button>
       </div>
     </section>
 
@@ -669,60 +705,75 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
     </div>
   </section>
 
-  <section class="bolum sokak" aria-labelledby="sokak-b">
-    <div class="bolum-bas"><h2 id="sokak-b">Mahalle sokağı</h2><span class="fiyat">dedikodu, ilan, tabela</span></div>
-    <div class="sokak-izgara">
-      <div class="mini grup-k"><div class="mini-bas"><h3>Apartman grubu</h3><span class="fiyat"><span class="jtn">1</span></span></div>
-        <ol class="grup-akis" id="grup-akis" aria-live="polite"></ol>
-        <button class="kap" data-bolge="grup"><span class="jtn">1</span>Gruba yaz</button></div>
-      <div class="mini balkon-k"><div class="mini-bas"><h3>Balkon dedikodusu</h3><span class="fiyat"><span class="jtn">2</span></span></div>
-        <svg id="balkon-svg" viewBox="0 0 320 130" aria-hidden="true"></svg>
-        <ol class="balkon-sohbet" id="balkon-sohbet"></ol>
-        <p class="kim" id="kim-balkon"></p>
-        <button class="kap" data-bolge="balkon"><span class="jtn">2</span>Konu aç</button></div>
-      <div class="mini kayip-k"><div class="mini-bas"><h3>Kayıp ilanı</h3><span class="fiyat"><span class="jtn">3</span></span></div>
-        <div class="direk"><div class="ilan" id="kayip-ilan"></div></div>
-        <p class="kim" id="kim-kayip"></p>
-        <button class="kap" data-bolge="kayip"><span class="jtn">3</span>İlan as</button></div>
-      <div class="mini tabela-k"><div class="mini-bas"><h3>Esnaf tabelası</h3><span class="fiyat"><span class="jtn">4</span></span></div>
-        <div class="tabela" id="tabela"></div>
-        <p class="kim" id="kim-tabela"></p>
-        <button class="kap" data-bolge="tabela"><span class="jtn">4</span>Tabelayı değiştir</button></div>
-      <div class="mini rapor-k"><div class="mini-bas"><h3>Mahalle hava raporu</h3><span class="fiyat"><span class="jtn">3</span></span></div>
-        <div class="rapor"><svg id="rapor-ikon" viewBox="0 0 100 100" aria-hidden="true"></svg><div id="rapor-yazi"></div></div>
-        <p class="kim" id="kim-rapor"></p>
-        <button class="kap" data-bolge="rapor"><span class="jtn">3</span>Raporu okut</button></div>
-      <div class="mini dolmus-k"><div class="mini-bas"><h3>Dolmuş durağı</h3><span class="fiyat"><span class="jtn">2</span></span></div>
-        <svg id="dolmus-svg" viewBox="0 0 800 160" aria-hidden="true"></svg>
-        <p class="mini-su" id="dolmus-soz"></p>
-        <p class="kim" id="kim-dolmus"></p>
-        <button class="kap" data-bolge="dolmus"><span class="jtn">2</span>Dolmuşu kaldır</button></div>
-    </div>
+<div class="ikili ikili-a">
+  <section class="bolum grup-b" aria-labelledby="grup-bb">
+    <div class="bolum-bas"><h2 id="grup-bb">Apartman grubu</h2><span class="fiyat"><span class="jtn">1</span>mesaj başı</span></div>
+    <ol class="grup-akis" id="grup-akis" aria-live="polite"></ol>
+    <button class="kap" data-bolge="grup"><span class="jtn">1</span>Gruba yaz</button>
   </section>
-
-  <section class="bolum kose" aria-labelledby="kose-b">
-    <div class="bolum-bas"><h2 id="kose-b">Köşe başı</h2><span class="fiyat">yarış, zar, fıkra</span></div>
-    <div class="kose-izgara">
-      <div class="mini yaris-k"><div class="mini-bas"><h3>Salyangoz yarışı</h3><span class="fiyat"><span class="jtn">1</span>= 1 adım</span></div>
-        <svg id="yaris-svg" viewBox="0 0 600 210" aria-hidden="true"></svg>
-        <p class="mini-su" id="yaris-durum"></p>
-        <p class="kim" id="yaris-once"></p>
-        <div id="yaris-dugme"><button class="kap" data-bolge="yaris" data-k="simsek" data-m="1"><span class="jtn">1</span>Sümüklü Şimşek</button><button class="kap" data-bolge="yaris" data-k="dede" data-m="1"><span class="jtn">1</span>Dede Kabuk</button><button class="kap" data-bolge="yaris" data-k="pirlanta" data-m="1"><span class="jtn">1</span>Pırlanta Hanım</button><button class="kap" data-bolge="yaris" data-k="turbo" data-m="1"><span class="jtn">1</span>Turbo Necmi</button></div></div>
-      <div class="mini tavla-k"><div class="mini-bas"><h3>Tavla masası</h3><span class="fiyat"><span class="jtn">1</span></span></div>
-        <svg id="zar-svg" viewBox="0 0 210 100" aria-hidden="true"></svg>
-        <p class="mini-su" id="zar-yorum" aria-live="polite"></p>
-        <ol class="zar-gecmis" id="zar-gecmis"></ol>
-        <button class="kap" data-bolge="tavla" data-k="zar" data-m="1"><span class="jtn">1</span>Zar at</button></div>
-      <div class="mini fikra-k"><div class="mini-bas"><h3>Fıkra köşesi</h3><span class="fiyat"><span class="jtn">3</span></span></div>
-        <div class="fikra" id="fikra"></div>
-        <p class="kim" id="kim-fikra"></p>
-        <button class="kap" data-bolge="fikra"><span class="jtn">3</span>Fıkra anlat</button></div>
-      <div class="mini seyyar-k"><div class="mini-bas"><h3>Seyyar satıcı</h3><span class="fiyat"><span class="jtn">2</span></span></div>
-        <svg id="seyyar-svg" viewBox="0 0 520 130" aria-hidden="true"></svg>
-        <p class="mini-su" id="seyyar-bagir"></p>
-        <p class="kim" id="kim-seyyar"></p>
-        <button class="kap" data-bolge="seyyar"><span class="jtn">2</span>Satıcı çağır</button></div>
-    </div>
+  <section class="bolum balkon-b" aria-labelledby="balkon-bb">
+    <div class="bolum-bas"><h2 id="balkon-bb">Balkon dedikodusu</h2><span class="fiyat"><span class="jtn">2</span>token</span></div>
+    <svg id="balkon-svg" viewBox="0 0 320 130" aria-hidden="true"></svg>
+    <ol class="balkon-sohbet" id="balkon-sohbet"></ol>
+    <p class="kim" id="kim-balkon"></p>
+    <button class="kap" data-bolge="balkon"><span class="jtn">2</span>Konu aç</button>
+  </section>
+</div>
+<div class="ikili ikili-b">
+  <section class="bolum kayip-b" aria-labelledby="kayip-bb">
+    <div class="bolum-bas"><h2 id="kayip-bb">Kayıp ilanı</h2><span class="fiyat"><span class="jtn">3</span>token</span></div>
+    <div class="direk"><div class="ilan" id="kayip-ilan"></div></div>
+    <p class="kim" id="kim-kayip"></p>
+    <button class="kap" data-bolge="kayip"><span class="jtn">3</span>İlan as</button>
+  </section>
+  <section class="bolum tabela-b" aria-labelledby="tabela-bb">
+    <div class="bolum-bas"><h2 id="tabela-bb">Esnaf tabelası</h2><span class="fiyat"><span class="jtn">4</span>token</span></div>
+    <div class="vitrin"><div class="tabela" id="tabela"></div><div class="dukkan" aria-hidden="true"><span></span><span></span><span class="kapi"></span><span></span></div></div>
+    <p class="kim" id="kim-tabela"></p>
+    <button class="kap" data-bolge="tabela"><span class="jtn">4</span>Tabelayı değiştir</button>
+  </section>
+</div>
+  <section class="bolum borsa-b" aria-labelledby="borsa-bb">
+    <div class="bolum-bas"><h2 id="borsa-bb">Mahalle borsası</h2><span class="fiyat"><span class="jtn">3</span>açılış zili</span></div>
+    <div class="borsa-ekran"><table class="borsa"><caption class="gorunmez">Mahalle borsası fiyatları</caption><thead><tr><th scope="col">Mal</th><th scope="col">Fiyat</th><th scope="col">Değişim</th><th scope="col">Gün içi</th></tr></thead><tbody id="borsa-tablo"></tbody></table>
+    <p class="borsa-yorum" id="borsa-yorum"></p></div>
+    <p class="kim" id="kim-borsa"></p>
+    <button class="kap" data-bolge="borsa"><span class="jtn">3</span>Açılış zilini çal</button>
+  </section>
+  <section class="bolum dolmus-b" aria-labelledby="dolmus-bb">
+    <div class="bolum-bas"><h2 id="dolmus-bb">Dolmuş durağı</h2><span class="fiyat"><span class="jtn">2</span>token</span></div>
+    <svg id="dolmus-svg" viewBox="0 0 800 160" aria-hidden="true"></svg>
+    <p class="mini-su" id="dolmus-soz"></p>
+    <p class="kim" id="kim-dolmus"></p>
+    <button class="kap" data-bolge="dolmus"><span class="jtn">2</span>Dolmuşu kaldır</button>
+  </section>
+<div class="ikili ikili-c">
+  <section class="bolum kule-b" aria-labelledby="kule-bb">
+    <div class="bolum-bas"><h2 id="kule-bb">Çay bardağı kulesi</h2><span class="fiyat"><span class="jtn">1</span>bardak başı</span></div>
+    <svg id="kule-svg" viewBox="0 0 260 300" aria-hidden="true"></svg>
+    <p class="mini-su" id="kule-durum" aria-live="polite"></p>
+    <p class="kim" id="kule-rekor"></p>
+    <button class="kap" data-bolge="kule" data-k="bardak" data-m="1"><span class="jtn">1</span>Bardak koy</button>
+  </section>
+  <section class="bolum fikra-b" aria-labelledby="fikra-bb">
+    <div class="bolum-bas"><h2 id="fikra-bb">Fıkra köşesi</h2><span class="fiyat"><span class="jtn">3</span>token</span></div>
+    <div class="sahnecik"><div class="fikra" id="fikra"></div><div class="mikrofon" aria-hidden="true"></div></div>
+    <p class="kim" id="kim-fikra"></p>
+    <button class="kap" data-bolge="fikra"><span class="jtn">3</span>Fıkra anlat</button>
+  </section>
+</div>
+  <section class="bolum koro-b" aria-labelledby="koro-bb">
+    <div class="bolum-bas"><h2 id="koro-bb">Mahalle korosu</h2><span class="fiyat"><span class="jtn">1</span>nota başı</span></div>
+    <div class="koro-izgara" id="koro-izgara" role="img" aria-label="16 vuruşluk ortak şarkı"></div>
+    <p class="mini-su" id="koro-durum"></p>
+    <div class="koro-dugme"><button class="kap" data-bolge="koro"><span class="jtn">1</span>Nota ekle</button><button class="koro-dinle" id="koro-dinle" aria-pressed="false">Şarkıyı dinle</button></div>
+  </section>
+  <section class="bolum seyyar-b" aria-labelledby="seyyar-bb">
+    <div class="bolum-bas"><h2 id="seyyar-bb">Seyyar satıcı</h2><span class="fiyat"><span class="jtn">2</span>token</span></div>
+    <svg id="seyyar-svg" viewBox="0 0 520 130" aria-hidden="true"></svg>
+    <p class="mini-su" id="seyyar-bagir"></p>
+    <p class="kim" id="kim-seyyar"></p>
+    <button class="kap" data-bolge="seyyar"><span class="jtn">2</span>Satıcı çağır</button>
   </section>
 
   <section class="bolum kahvehane" aria-labelledby="kahve-b">
@@ -744,14 +795,14 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
       <div class="mini"><div class="mini-bas"><h3>Kayan bant</h3><span class="fiyat"><span class="jtn">3</span></span></div><p class="mini-su" id="su-bant">Boş.</p><p class="kim" id="kim-bant"></p><button class="kap" data-bolge="bant"><span class="jtn">3</span>Manşet geç</button></div>
       <div class="mini"><div class="mini-bas"><h3>Sahne teması</h3><span class="fiyat"><span class="jtn">4</span></span></div><p class="mini-su" id="su-tema">Stüdyo ışığı.</p><p class="kim" id="kim-tema"></p><button class="kap" data-bolge="tema"><span class="jtn">4</span>Işıkları değiştir</button></div>
       <div class="mini"><div class="mini-bas"><h3>Maskot</h3><span class="fiyat"><span class="jtn">6</span></span></div><p class="mini-su" id="su-maskot">Kimse yürümüyor.</p><p class="kim" id="kim-maskot"></p><button class="kap" data-bolge="maskot"><span class="jtn">6</span>Maskot gönder</button></div>
-      <div class="mini"><div class="mini-bas"><h3>Hava makinesi</h3><span class="fiyat"><span class="jtn">3</span></span></div><p class="mini-su" id="su-hava">Hava sakin.</p><p class="kim" id="kim-hava"></p><button class="kap" data-bolge="hava"><span class="jtn">3</span>Havayı coştur</button></div>
+      <div class="mini"><div class="mini-bas"><h3>Ters dünya</h3><span class="fiyat"><span class="jtn">4</span></span></div><p class="mini-su" id="su-ters">Sayfa dümdüz.</p><p class="kim" id="kim-ters"></p><button class="kap" data-bolge="ters"><span class="jtn">4</span>Dünyayı çevir</button></div>
       <div class="mini"><div class="mini-bas"><h3>Spot ışığı</h3><span class="fiyat"><span class="jtn">4</span></span></div><p class="mini-su" id="su-spot">Işıklar açık.</p><p class="kim" id="kim-spot"></p><button class="kap" data-bolge="spot"><span class="jtn">4</span>Spotu yak</button></div>
-      <div class="mini"><div class="mini-bas"><h3>Film filtresi</h3><span class="fiyat"><span class="jtn">3</span></span></div><p class="mini-su" id="su-filtre">Renkler yerinde.</p><p class="kim" id="kim-filtre"></p><button class="kap" data-bolge="filtre"><span class="jtn">3</span>Filtre tak</button></div>
+      <div class="mini"><div class="mini-bas"><h3>Yazı tipi makinesi</h3><span class="fiyat"><span class="jtn">3</span></span></div><p class="mini-su" id="su-yazi">Yazılar her zamanki gibi.</p><p class="kim" id="kim-yazi"></p><button class="kap" data-bolge="yazi"><span class="jtn">3</span>Yazıyı değiştir</button></div>
       <div class="mini"><div class="mini-bas"><h3>Dans pisti</h3><span class="fiyat"><span class="jtn">5</span></span></div><p class="mini-su" id="su-dans">Herkes oturuyor.</p><p class="kim" id="kim-dans"></p><button class="kap" data-bolge="dans"><span class="jtn">5</span>Dansı başlat</button></div>
     </div>
   </section>
 </main>
-<aside class="ray ray-sag" aria-labelledby="pano-b"><div class="ray-ic mantar"><h2 id="pano-b">Mantar pano</h2><p class="ray-not">Bir yere bas, <span class="jtn">1</span> tokenla raptiyeyle not as.</p><div class="yuvalar" id="mantar-pano"></div></div></aside>
+<aside class="yan yan-sag" aria-label="Kenar süsleri, sağ"><div class="kenar-yuva" data-yuva="fener:2"></div><div class="kenar-yuva" data-yuva="not:2"></div><div class="kenar-yuva" data-yuva="fener:3"></div><div class="kenar-yuva" data-yuva="not:3"></div></aside>
 </div>
 <div class="maskot" id="maskot" aria-hidden="true"></div>
 <canvas class="efekt-tuval" id="efekt-tuval" aria-hidden="true"></canvas>

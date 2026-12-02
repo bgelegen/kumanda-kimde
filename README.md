@@ -25,20 +25,17 @@ hazır listelerden seçilir.
 | Ekran | 20 | Canlı çizilen TV programları: Kedi Haberleri, Uzayda Simit, Akvaryum TV, Absürt Hava Durumu, Dans Eden Kaktüs. Program oynarken radyo susar. |
 | Radyo | 2 | Tarayıcıda anlık bestelenen 6 istasyon: Çay Ocağı Lo-Fi, Dolmuş Disko, Mahalle Düğünü (Hicaz)… Herkes aynı saniyede aynı notayı duyar. |
 | Şarkı ithafı | 2 | Başka bir oyuncuya listeden bir mesaj gönderir; radyonun altında 2 dakika okunur. |
-| Dev afiş | 10 | 10 dakika asılı kalan büyük çizim. |
+| Dev afiş | 10 | 10 dakika asılı kalan sahte etkinlik afişi: "Kumandanın Dönüşü", "Büyük Börek Yarışması", "Ay’a Dolmuş Seferi"… |
 | Çıkartmalar | 1 | İki köşeye 5 dakikalık çıkartma. |
 | Günün sözü | 5 | Panoya 15 dakikalık söz (atasözleri ve mahalle bilgelikleri). |
-| Kenar notu | 1 | 5 dakikalık küçük not. |
 | Piksel duvarı | 1 / kare | 16×10 ortak duvar, 10 renk. Son boyayan kazanır; boya 48 saatte silinir. |
 | Mahalle anketi | 3 | Listeden bir soru sorar; 5 dakika boyunca giriş yapan herkes bedavaya oy verir. |
 | Mahalle tacı | 8 | 30 dakika boyunca bir unvan ve adının başında ♛. Daha fazla basan tahtı alır. |
-| Efekt makinesi | 2 | Herkesin ekranında 7 saniye: alkış, kahkaha, konfeti, davul, kar, gong, kalp. |
+| Efekt makinesi | 2 | Herkesin ekranında 7 saniye: alkış, kahkaha, konfeti, davul, sabun köpüğü, gong, kalp. |
 | Kayan bant | 3 | Sayfanın tepesinde 5 dakika kayan manşet. |
 | Sahne teması | 4 | Bütün sayfanın ışıklarını 5 dakika değiştirir: Disko Gecesi, Çay Bahçesi, Atari Salonu… |
 | Maskot | 6 | 3 dakika boyunca sayfanın altında yürüyen karakter: kedi, ördek, robot, salyangoz, UFO. |
-| Hava makinesi | 3 | 3 dakika bütün sayfada yaprak, köpük, kayan yıldız, kelebek ya da balon uçuşur. |
 | Spot ışığı | 4 | Sayfa kararır, 45 saniye boyunca spot ışığı gezinir (klasik, disko, dedektif feneri). |
-| Film filtresi | 3 | Bütün sayfa 1 dakika siyah beyaz, sepya, gökkuşağı ya da eski kaset görünümüne geçer. |
 | Dans pisti | 5 | Bütün kutular 12 saniye herkeste aynı ritimle sallanır, zıplar ya da dalga yapar. |
 | Pencereler (Kumanda Apartmanı) | 2 | 6 pencereye 20 dakikalığına kedi, sardunya, çamaşır ipi, el sallayan teyze, disko topu, uzaylı kiracı… |
 | Gökyüzü | 3 | Apartmanın üstündeki gökyüzü 10 dakika: yıldızlı gece, sağanak, kar, gökkuşağı, kuyruklu yıldız, havai fişek. |
@@ -53,16 +50,18 @@ hazır listelerden seçilir.
 | Dilek kuyusu | 1 | Kuyuya jeton atıp listeden bir dilek tutarsın; son dilekler herkese görünür. |
 | Apartman grubu | 1 | Listeden komik bir mesaj seçip apartman grubuna adınla yazarsın; son mesajlar sohbet gibi akar. |
 | Balkon dedikodusu | 2 | Nermin ve Saadet Teyze 5 dakika boyunca seçtiğin konuyu satır satır konuşur. |
-| Kayıp ilanı | 3 | Elektrik direğine 10 dakika ilan asılır: kayıp kumanda, motivasyon, tek çorap… |
+| Kayıp ilanı | 3 | Elektrik direğine 10 dakika yırtılabilir fişli ilan asılır: kayıp motivasyon, tek çorap, pazar günü… |
 | Esnaf tabelası | 4 | Köşedeki dükkânın neon tabelası 15 dakika senin seçtiğin isim ve sloganla yanar. |
-| Mahalle hava raporu | 3 | "Dedikodu sağanağı", "Anne soğuğu" gibi 10 dakikalık resmî (!) rapor. |
+| Mahalle borsası | 3 | Açılış zilini çalan piyasayı 10 dakika yönetir: çay, simit, tost, lokum ve kumanda pili senaryoya göre oynar. |
 | Dolmuş durağı | 2 | Dolmuş 5 dakika seçtiğin hatta tur atar, şoför laf atar, korna çalar. |
-| Salyangoz yarışı | 1 / adım | 4 salyangoz, 10 dakikalık yarışlar. Her token bir adım; 15 adıma ilk varan kazanır. |
-| Tavla masası | 1 | Zar atarsın; sonuç hamleden hesaplanır, herkeste aynıdır. Çift gelirse özel tezahürat. |
+| Çay bardağı kulesi | 1 / bardak | Herkes kuleye bardak koyar; kule yükseldikçe devrilme ihtimali artar. Deviren ve rekor herkese görünür. |
 | Fıkra köşesi | 3 | Fıkra anlatılır, espri 7 saniye sonra "ba-dum-tıss" ile patlar. |
-| Seyyar satıcı | 2 | Simitçi, eskici, bozacı… 3 dakika sokakta bağırarak dolaşır. |
-| Çıkartma duvarı (sol kenar) | 1 | Sayfanın solundaki tuğla duvara 6 yerden birine çıkartma yapıştırırsın; üstüne yapıştırılana kadar durur. |
-| Mantar pano (sağ kenar) | 1 | Sağdaki mantar panoya raptiyeyle komik apartman notu iliştirirsin. Dar ekranlarda iki duvar sayfanın altına iner. |
+| Mahalle korosu | 1 / nota | Ortak 16 vuruşluk şarkıya nota eklersin; döngü herkeste aynı vuruşta ilerler, "Şarkıyı dinle" ile çalar. |
+| Seyyar satıcı | 2 | Eskici, kestaneci, bozacı, tüpçü… 3 dakika sokakta bağırarak dolaşır. |
+| Kenar süsleri | 1 | Sayfanın sağına soluna aralıklı yerleşmiş kancalara kâğıt fener asar, küçük panolara raptiyeyle not iliştirirsin. |
+| Ters dünya | 4 | Sahne arkasında: bütün sayfa 20 saniye aynalanır, baş aşağı döner, yalpalar ya da küçülür. |
+| Yazı tipi makinesi | 3 | Sahne arkasında: bütün site 2 dakika el yazısı, daktilo, korsan, eski bilgisayar ya da çocuk defteri yazısıyla görünür. |
+| Eski kelime | 1 | Günün sözünün altında: unutulmaya yüz tutmuş bir kelimeyi anlamı ve komik bir örnekle 5 dakika öğretirsin. |
 | Bugünün mahallelisi | — | Günün en cömerti, ezme ustası ve piksel ressamı sıralaması. |
 
 ![Mahalle meydanı: piksel duvarı, anket ve taç](docs/meydan.png)
