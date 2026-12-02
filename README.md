@@ -41,6 +41,10 @@ hazır listelerden seçilir.
 | Kapıcı anonsu | 3 | Herkesin ekranının tepesinde 12 saniye, ding dong eşliğinde mahalle anonsu. |
 | Çarkıfelek | 2 | Çarkı çevirirsin; ne çıktığını bütün mahalle görür. Sonuç hamleden hesaplanır, herkeste aynıdır. |
 | Ortak kumbara | 1 / 3 / 5 | Herkes birlikte doldurur. 6 saat içinde 30 token dolarsa bütün mahallede 20 saniyelik şenlik başlar. |
+| Kahve falı | 3 | Fincanı kapatırsın; falın (hamleden hesaplanır) bütün mahalleye okunur. |
+| Mahalle derbisi | 1 / gol | Üst Mahalle ile Alt Mahalle; her token takımına bir gol. Maç 6 saat sürer, gol anında herkesin ekranında “GOOOL!”. |
+| İkram | 2 | Bütün mahalleye çay, simit, lokum, dondurma, kolonya ya da pişmaniye ısmarlarsın; 10 saniye herkesin ekranına yağar. |
+| Bugünün mahallelisi | — | Günün en cömerti, ezme ustası ve piksel ressamı sıralaması. |
 
 ![Mahalle meydanı: piksel duvarı, anket ve taç](docs/meydan.png)
 
@@ -48,8 +52,8 @@ hazır listelerden seçilir.
 
 - **Başlangıç:** Herkes 10 tokenla başlar.
 - **Saat başı enerji:** Her saat başı herkese +1 token gelir, siteye girmese bile. Cüzdan en fazla 10'a kadar dolar.
-- **Hızlı sorular:** Profil fotoğrafının altındaki yeşil **+5 token** düğmesi. Günde 4 tur, 6 saatte bir (00:00, 06:00, 12:00, 18:00, Türkiye saati). Herkese aynı 5 soru,
-  her biri 10 saniye. Hepsini doğru bilen +5 token alır. Her tur için tek hak vardır. Soru ödülü 10 sınırına
+- **Hızlı sorular:** Profil fotoğrafının altındaki yeşil **+5 token** düğmesi. Günde 4 tur, 6 saatte bir (00:00, 06:00, 12:00, 18:00, Türkiye saati). Herkese aynı 5 hızlı soru
+  (işlem, başkent, plaka, zıt anlam, hayvan sesleri, atasözü, genel kültür…), her biri 5 saniye. Hepsini doğru bilen +5 token alır. Her tur için tek hak vardır. Soru ödülü 10 sınırına
   takılmaz; ekranı (20 token) kapmanın yolu budur.
 
 Token oyun parasıdır; satın alınamaz, gerçek ödeme yoktur.
