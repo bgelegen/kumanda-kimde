@@ -72,7 +72,7 @@ header .sarici { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 
 .duyuru { margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: #fff7d6; border: 1.5px solid #ecd78a; }
 .duyuru[hidden] { display: none; }
 
-main.sarici { padding-block: 4px 130px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: "tv radyo" "tv defter" "alt alt" "meydan meydan" "apartman apartman" "kahve kahve" "sahne sahne"; }
+main.sarici { padding-block: 4px 130px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: "tv radyo" "tv defter" "alt alt" "meydan meydan" "apartman apartman" "futbol futbol" "kahve kahve" "sahne sahne"; }
 .bolum { background: var(--kart); border-radius: 20px; border: 1.5px solid var(--cizgi); padding: 16px; min-width: 0; }
 .bolum-bas { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .bolum-bas h2 { margin: 0; font: 400 18px/1.1 var(--tabela); }
@@ -117,8 +117,9 @@ main.sarici { padding-block: 4px 130px; display: grid; gap: 20px; grid-template-
 .radyo .kim { color: #7c5a47; }
 
 /* defter */
-.defter { grid-area: defter; }
-.defter ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 300px; overflow-y: auto; }
+.defter { grid-area: defter; display: flex; flex-direction: column; contain: size; min-height: 240px; }
+.defter ol { flex: 1; min-height: 0; max-height: none !important; }
+.defter ol { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: 8px; max-height: 300px; overflow-y: auto; }
 .defter li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
 .defter li .jtn { width: 24px; height: 24px; font-size: 10px; }
 .defter time { color: var(--soluk); font-size: 12px; }
@@ -207,7 +208,37 @@ header .logo p { opacity: .8; }
 .meydan { grid-area: meydan; }
 .apartman { grid-area: apartman; }
 .kahvehane { grid-area: kahve; }
-.kahve-izgara { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.futbol { grid-area: futbol; }
+.lig-izgara { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.saha { border-radius: 14px; padding: 14px 16px; color: #fff; position: relative; overflow: hidden;
+  background: repeating-linear-gradient(90deg, #2f8f46 0 48px, #36a051 48px 96px); box-shadow: inset 0 0 0 3px rgba(255,255,255,.55), inset 0 0 0 6px #2f8f46; }
+.saha::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 3px solid rgba(255,255,255,.45); }
+.saha::after { content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px 0 0 -45px; border: 3px solid rgba(255,255,255,.45); border-radius: 50%; }
+.saha > * { position: relative; z-index: 1; }
+.mac-ust { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.dakika { background: #1d1a36; border-radius: 6px; padding: 2px 8px; font: 400 15px/1.3 var(--tabela); color: var(--sari); }
+.mac-skor { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; margin: 14px 0 6px; }
+.mt { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
+.mt b { font-size: 15px; text-shadow: 0 1px 2px rgba(0,0,0,.4); overflow-wrap: anywhere; }
+.arma { width: 48px; height: 48px; border-radius: 50%; display: block; box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(0,0,0,.3); }
+.skor-orta { display: flex; align-items: center; gap: 8px; background: #1d1a36; border-radius: 12px; padding: 6px 14px; }
+.skor-orta strong { font: 400 34px/1 var(--tabela); }
+.skor-orta span { color: #8f8ab0; }
+.saha .gol { color: var(--sari); text-shadow: 0 2px 0 #1d1a36; margin: 4px 0; }
+.saha-kim { margin: 6px 0 10px; text-align: center; font-size: 14px; min-height: 1.5em; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.lig-dugme { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.lig-dugme .kap { margin: 0; box-shadow: 0 0 0 2px #fff; }
+.tablo-k { border-radius: 14px; background: #f6f4fb; padding: 12px 14px; min-width: 0; overflow-x: auto; }
+.tablo { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+.tablo caption { text-align: left; font: 400 15px/1.2 var(--tabela); padding-bottom: 8px; }
+.tablo th { font-size: 12px; color: var(--soluk); font-weight: 700; text-align: center; padding: 4px; border-bottom: 1.5px solid var(--cizgi); }
+.tablo th:first-child, .tablo td:first-child { text-align: left; }
+.tablo td { padding: 7px 4px; text-align: center; border-bottom: 1px solid #e7e4f0; }
+.tablo td:last-child { font-weight: 800; }
+.tablo .takim-ad { display: flex; align-items: center; gap: 8px; font-weight: 700; white-space: nowrap; }
+.tablo .arma { width: 18px; height: 18px; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px var(--cizgi); }
+.tablo tr.lider-satir td { background: #fff7d6; }
+.kahve-izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .fal-ic { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; align-items: center; margin-top: 8px; }
 .fal-ic svg { width: 70px; height: 58px; }
 .fal-yazi { margin: 0; font-weight: 700; font-size: 14px; line-height: 1.35; }
@@ -223,7 +254,7 @@ header .logo p { opacity: .8; }
 .lider-k li { display: flex; justify-content: space-between; gap: 8px; }
 .apt-izgara { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .apt-sahne { border-radius: 14px; overflow: hidden; background: #cfe7f3; }
-.apt-sahne svg { display: block; width: 100%; height: auto; }
+.apt-sahne svg { display: block; width: 100%; height: auto; aspect-ratio: 640 / 520; }
 .apt-pencere { cursor: pointer; }
 .apt-pencere:hover .cerceve, .apt-pencere:focus-visible .cerceve { stroke: var(--sari); stroke-width: 6; }
 .izleyici .apt-pencere { cursor: default; }
@@ -331,9 +362,13 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
 
 
 @media (max-width: 980px) {
-  main.sarici { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv" "radyo" "alt" "meydan" "apartman" "kahve" "sahne" "defter"; }
-  .kahve-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  main.sarici { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv" "radyo" "alt" "meydan" "apartman" "futbol" "kahve" "sahne" "defter"; }
+  .defter { contain: none; min-height: 0; }
+  .defter ol { max-height: 360px !important; }
+  .lig-izgara { grid-template-columns: minmax(0, 1fr) !important; }
+  .kahve-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .apt-izgara { grid-template-columns: minmax(0, 1fr) !important; }
+  .apt-sahne { max-width: 560px; width: 100%; margin: 0 auto; }
   .meydan-izgara { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .duvar-kutu { grid-column: 1 / -1; }
   .sahne-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .alt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -477,6 +512,27 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
     </div>
   </section>
 
+  <section class="bolum futbol" aria-labelledby="lig-b">
+    <div class="bolum-bas"><h2 id="lig-b">Mahalle Ligi</h2><span class="fiyat"><span class="jtn">1</span>= 1 gol</span></div>
+    <div class="lig-izgara">
+      <div class="saha">
+        <div class="mac-ust"><span class="dakika sayi" id="mac-dk">0′</span><span id="mac-bilgi"></span></div>
+        <div class="mac-skor">
+          <div class="mt"><i class="arma" id="ev-arma"></i><b id="ev-ad"></b></div>
+          <div class="skor-orta sayi"><strong id="ev-gol">0</strong><span>–</span><strong id="dep-gol">0</strong></div>
+          <div class="mt"><i class="arma" id="dep-arma"></i><b id="dep-ad"></b></div>
+        </div>
+        <p class="gol" id="lig-gol" hidden>GOOOL!</p>
+        <p class="saha-kim" id="kim-lig"></p>
+        <div class="lig-dugme" id="lig-dugme"></div>
+      </div>
+      <div class="tablo-k">
+        <table class="tablo"><caption>Puan durumu · son 48 saat</caption><thead><tr><th scope="col">Takım</th><th scope="col">O</th><th scope="col">G</th><th scope="col">B</th><th scope="col">M</th><th scope="col">Av</th><th scope="col">P</th></tr></thead><tbody id="tablo"></tbody></table>
+        <p class="kucuk" id="sonraki-mac"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="bolum kahvehane" aria-labelledby="kahve-b">
     <div class="bolum-bas"><h2 id="kahve-b">Kahvehane</h2><span class="fiyat">çay ocağı her zaman açık</span></div>
     <div class="kahve-izgara">
@@ -484,11 +540,6 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
         <div class="fal-ic"><svg id="fincan" viewBox="0 0 120 100" aria-hidden="true"></svg><p class="fal-yazi" id="fal-yazi">Fincanlar temiz, kimse fal baktırmadı.</p></div>
         <p class="kim" id="kim-fal"></p>
         <button class="kap" data-bolge="fal" data-k="fincan" data-m="3"><span class="jtn">3</span>Fincanı kapat</button></div>
-      <div class="mini derbi-k"><div class="mini-bas"><h3>Mahalle derbisi</h3><span class="fiyat">token = gol</span></div>
-        <div class="skor" id="skor"><div class="takim t-ust"><span>Üst Mahalle</span><b class="sayi" id="skor-ust">0</b></div><div class="takim t-alt"><span>Alt Mahalle</span><b class="sayi" id="skor-alt">0</b></div></div>
-        <p class="gol" id="gol" hidden>GOOOL!</p>
-        <p class="kim" id="kim-derbi"></p>
-        <div class="kumbara-dugme"><button class="kap kap-ust" data-bolge="derbi" data-k="ust" data-m="1"><span class="jtn">1</span>Üst’e gol</button><button class="kap kap-alt" data-bolge="derbi" data-k="alt" data-m="1"><span class="jtn">1</span>Alt’a gol</button></div></div>
       <div class="mini ikram-k"><div class="mini-bas"><h3>İkram</h3><span class="fiyat"><span class="jtn">2</span></span></div><p class="mini-su" id="su-ikram">Tepsi boş.</p><p class="kim" id="kim-ikram"></p><button class="kap" data-bolge="ikram"><span class="jtn">2</span>Herkese ısmarla</button></div>
       <div class="mini lider-k"><div class="mini-bas"><h3>Bugünün mahallelisi</h3></div><div id="lider"></div></div>
     </div>
@@ -713,7 +764,17 @@ BOLGE.cark = { ad: 'Çarkıfelek', taban: 2, tur: 'cark', ozel: true, aciklama: 
 BOLGE.kumbara = { ad: 'Ortak kumbara', taban: 1, tur: 'kumbara', ozel: true, aciklama: 'Herkes birlikte doldurur; dolunca bütün mahallede şenlik başlar.' };
 const KUMBARA_HEDEF = 30;
 BOLGE.fal = { ad: 'Kahve falı', taban: 3, tur: 'fal', ozel: true, aciklama: 'Fincanı kapatırsın, falın bütün mahalleye okunur.' };
-BOLGE.derbi = { ad: 'Mahalle derbisi', taban: 1, tur: 'derbi', ozel: true, aciklama: 'Her token takımına bir gol. Maç 6 saat sürer.' };
+BOLGE.lig = { ad: 'Mahalle Ligi', taban: 1, tur: 'lig', ozel: true, aciklama: 'Her token, sahadaki takımına bir gol.' };
+const LIG_TAKIM = {
+  gs: { ad: 'Galatasaray', kisa: 'GS', r: ['#a90432', '#fdb912'] },
+  fb: { ad: 'Fenerbahçe', kisa: 'FB', r: ['#0b2c6b', '#f7e01b'] },
+  bjk: { ad: 'Beşiktaş', kisa: 'BJK', r: ['#111111', '#ffffff'] },
+  ts: { ad: 'Trabzonspor', kisa: 'TS', r: ['#7a1c33', '#5aa3d8'] },
+};
+const MAC_SURE = 30 * 60 * 1000;
+const FIKSTUR = [['gs', 'fb'], ['bjk', 'ts'], ['gs', 'bjk'], ['fb', 'ts'], ['ts', 'gs'], ['fb', 'bjk']];
+const macNo = (t) => Math.floor(t / MAC_SURE);
+const macTakim = (n) => { const [a, b] = FIKSTUR[((n % 6) + 6) % 6]; return Math.floor(n / 6) % 2 ? [b, a] : [a, b]; };
 BOLGE.ikram = { ad: 'İkram', taban: 2, tur: 'ikram', sure: 10, aciklama: 'Bütün mahalleye ikram edersin; herkesin ekranına 10 saniye yağar.' };
 const FAL = [
   'Fincanında bir yol görünüyor: kantine gideceksin.', 'Bir kuş var: yakında güzel bir mesaj alacaksın.', 'Üç vakte kadar kumanda senin ellerinde.',
@@ -843,7 +904,7 @@ const KATALOG = {
   cark: { cevir: { ad: 'Çarkı çevir' } },
   kumbara: { at: { ad: 'Kumbaraya at' } },
   fal: { fincan: { ad: 'Fincanı kapat' } },
-  derbi: { ust: TAKIM.ust, alt: TAKIM.alt },
+  lig: LIG_TAKIM,
   ikram: Object.fromEntries(IKRAM.map((s) => [s.id, s])),
 };
 const LAKAP_AD = Object.fromEntries(LAKAP.map((l) => [l.id, l.ad]));
@@ -861,7 +922,7 @@ let saatFarki = 0;
 function suan() { return Date.now() - saatFarki; }
 
 // Hamleler sunucuda kurallarla doğrulanır (bakiye, zaman, sahiplik). Burada yalnız listede olmayanları eleriz.
-let hamleListesi = [], cuzdanlar = {}, oylarListesi = [], benimDenemeler = new Set();
+let hamleListesi = [], cuzdanlar = {}, oylarListesi = [];
 function gecerliHamleler(simdi) {
   const out = [];
   for (const h of hamleListesi) {
@@ -888,14 +949,14 @@ function yayinHesapla(simdi) {
       st.su = s ? { ...s, baslangic: onceki, bitis: onceki + ogeSure(z, s.k) } : null;
     }
   };
-  const duvar = {}, carklar = [], kumbara = [], fallar = [], derbi = [];
+  const duvar = {}, carklar = [], kumbara = [], fallar = [], lig = [];
   for (const h of hamleler) {
     if (BOLGE[h.z].ozel) {
       const tur = BOLGE[h.z].tur;
       if (tur === 'piksel') duvar[h.y * DUVAR_G + h.x] = h;
       else if (tur === 'cark') { carklar.push(h); olaylar.push({ ...h, sonuc: 'yayin', not: CARK[carkSonuc(h)].ad }); }
       else if (tur === 'fal') { fallar.push(h); olaylar.push({ ...h, sonuc: 'yayin', not: falSonuc(h) }); }
-      else if (tur === 'derbi') { derbi.push(h); olaylar.push({ ...h, sonuc: 'yayin' }); }
+      else if (tur === 'lig') { if (macTakim(macNo(h.t)).includes(h.k)) { lig.push(h); olaylar.push({ ...h, sonuc: 'yayin' }); } }
       else if (tur === 'kumbara') { if (pencereNo(h.t) === pencereNo(simdi)) kumbara.push(h); olaylar.push({ ...h, sonuc: 'yayin' }); }
       continue;
     }
@@ -913,7 +974,7 @@ function yayinHesapla(simdi) {
   const lider = { comert: {}, ezen: {}, ressam: {} };
   for (const h of hamleler) if (Math.floor((h.t + TR_FARK) / 86400000) === gun) { lider.comert[h.uid] = (lider.comert[h.uid] || 0) + h.m; if (h.z === 'piksel') lider.ressam[h.uid] = (lider.ressam[h.uid] || 0) + 1; }
   for (const o of olaylar) if (o.sonuc === 'ezdi' && Math.floor((o.t + TR_FARK) / 86400000) === gun) lider.ezen[o.uid] = (lider.ezen[o.uid] || 0) + 1;
-  return { bolgeler, olaylar: olaylar.reverse().slice(0, 30), duvar, carklar, kumbara, fallar, derbi, lider };
+  return { bolgeler, olaylar: olaylar.reverse().slice(0, 30), duvar, carklar, kumbara, fallar, lig, lider };
 }
 
 // =====================================================================
@@ -940,6 +1001,7 @@ const isimYalin = (uid) => {
 
 const FB_SURUM = '10.12.2';
 const YONETICI_EPOSTA = 'batuhangelegen44@gmail.com';
+const TEST_BAKIYE = 300;
 let altyapi = 'demo', HESAP = 'Google hesabınla', fb = null;
 const kisaAd = (ad) => { const p = String(ad || '').trim().split(/\s+/).filter(Boolean); return p.length ? (p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}.` : p[0]).slice(0, 24) : 'Komşu'; };
 const avatarYap = (ad, renk = '#cf3f93') => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="${renk}"/><text x="20" y="27" font-family="Arial" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">${String(ad || '?')[0].toUpperCase().replace(/[<&]/g, '')}</text></svg>`);
@@ -999,42 +1061,48 @@ function firebaseSunucu() {
     },
     benimleDinle(uid) {
       if (denemeBirak) { denemeBirak(); denemeBirak = null; }
-      benimDenemeler = new Set();
-      if (uid) denemeBirak = F.onSnapshot(F.query(F.collection(fs, 'deneme'), F.where('uid', '==', uid)), (snap) => { benimDenemeler = new Set(snap.docs.map((d) => d.data().p)); ciz(true); }, () => {});
+      sonDeneme = null;
+      if (uid) denemeBirak = F.onSnapshot(F.doc(fs, 'deneme', uid), (d) => { sonDeneme = d.exists() ? zamanMs(d.data({ serverTimestamps: 'estimate' }).t) : null; ciz(true); }, () => {});
     },
     async cuzdanHazirla(ad) {
       const v = await F.getDoc(cuzdanRef());
       if (!v.exists()) await F.setDoc(cuzdanRef(), { ad, bakiye: BASLANGIC, dolum: F.serverTimestamp() });
-      else if (v.data().ad !== ad) await this.dolum(ad);
+      else if (v.data().ad !== ad && !this.yoneticiMi()) await this.dolum(ad);
+      if (this.yoneticiMi()) await F.updateDoc(cuzdanRef(), { ad, bakiye: TEST_BAKIYE });
     },
     async dolum(ad) {
+      let sonuc = (cuzdanlar[benimId] || {}).bakiye || 0;
       await F.runTransaction(fs, async (tx) => {
         const v = await tx.get(cuzdanRef()); if (!v.exists()) return;
         const c = v.data(), b = c.bakiye, d = zamanMs(c.dolum);
         const saat = Math.floor((suan() - 90000) / SAAT) - Math.floor(d / SAAT);
         const yeni = b < TAVAN && saat > 0 ? Math.min(TAVAN, b + saat) : b;
+        sonuc = yeni;
         if (yeni === b && (!ad || ad === c.ad)) return;
         tx.update(cuzdanRef(), { bakiye: yeni, dolum: F.serverTimestamp(), ...(ad ? { ad } : {}) });
       });
+      return sonuc;
     },
     async harca(h) {
-      await this.dolum().catch(() => {});
+      // Gecikmesiz: toplu yazma, sonuç sunucudan beklenmeden ekrana yansır; kurallar sunucuda doğrular.
+      const yonetici = this.yoneticiMi();
+      let c = cuzdanlar[benimId];
+      if (!c) throw Object.assign(new Error('cüzdan yok'), { code: 'cuzdan-yok' });
+      let b = c.bakiye;
+      if (!yonetici && b < TAVAN && bakiye() > b) b = await this.dolum();
+      if (!yonetici && b < h.m) throw Object.assign(new Error('yetersiz'), { code: 'yetersiz' });
       const hRef = F.doc(F.collection(fs, 'hamle'));
-      await F.runTransaction(fs, async (tx) => {
-        const v = await tx.get(cuzdanRef());
-        if (!v.exists()) throw Object.assign(new Error('cüzdan yok'), { code: 'cuzdan-yok' });
-        const b = v.data().bakiye;
-        if (b < h.m) throw Object.assign(new Error('yetersiz'), { code: 'yetersiz' });
-        tx.set(hRef, { uid: benimId, z: h.z, k: h.k, m: h.m, t: F.serverTimestamp(), ...(Number.isInteger(h.x) ? { x: h.x, y: h.y } : {}), ...(h.hedef ? { hedef: h.hedef } : {}) });
-        tx.update(cuzdanRef(), { bakiye: b - h.m, son: hRef.id, ...(b >= TAVAN ? { dolum: F.serverTimestamp() } : {}) });
-      });
+      const yb = F.writeBatch(fs);
+      yb.set(hRef, { uid: benimId, z: h.z, k: h.k, m: h.m, t: F.serverTimestamp(), ...(Number.isInteger(h.x) ? { x: h.x, y: h.y } : {}), ...(h.hedef ? { hedef: h.hedef } : {}) });
+      yb.update(cuzdanRef(), { bakiye: yonetici ? TEST_BAKIYE : b - h.m, son: hRef.id, ...(!yonetici && b >= TAVAN ? { dolum: F.serverTimestamp() } : {}) });
+      return yb.commit();
     },
     async quizBaslat(p) {
       const q = await F.getDoc(F.doc(fs, 'sorular', String(p)));
       if (!q.exists()) return { durum: 'yok' };
-      try { await F.setDoc(F.doc(fs, 'deneme', `${benimId}_${p}`), { uid: benimId, p, t: F.serverTimestamp() }); }
+      try { await F.setDoc(F.doc(fs, 'deneme', benimId), { p, t: F.serverTimestamp() }); }
       catch { return { durum: 'kullanildi' }; }
-      benimDenemeler.add(p);
+      sonDeneme = suan();
       return { durum: 'tamam', sorular: q.data().sorular };
     },
     async quizBitir(p, cevaplar) {
@@ -1082,10 +1150,10 @@ function demoKur() {
   for (const k of KOMSU) cuzdanlar[k.id] = { ad: k.ad, bakiye: 9999, dolum: suan() };
   const benimki = oku('kk-demo-cuzdan', null);
   if (benimki) cuzdanlar.d_sen = benimki;
-  benimDenemeler = new Set(oku('kk-demo-deneme', []));
+  sonDeneme = oku('kk-demo-sondeneme', null);
   let degisti = () => {};
   const kimlik = () => Math.random().toString(36).slice(2, 12);
-  const kaydet = () => { yaz('kk-demo-cuzdan', cuzdanlar.d_sen); yaz('kk-demo-deneme', [...benimDenemeler].slice(-8)); };
+  const kaydet = () => { yaz('kk-demo-cuzdan', cuzdanlar.d_sen); yaz('kk-demo-sondeneme', sonDeneme); };
   const acik = {};
   S = {
     dinle(f) { degisti = f; setTimeout(() => f(false), 0); },
@@ -1101,8 +1169,8 @@ function demoKur() {
       kaydet(); degisti(false);
     },
     async quizBaslat(p) {
-      if (benimDenemeler.has(p)) return { durum: 'kullanildi' };
-      benimDenemeler.add(p); kaydet();
+      if (!quizHakki()) return { durum: 'kullanildi' };
+      sonDeneme = suan(); kaydet();
       const set = soruSeti(seedRng('tur' + p));
       acik[p] = set.map((q) => q.dogru);
       return { durum: 'tamam', sorular: set.map((q) => ({ soru: q.soru, sec: q.sec })) };
@@ -1116,17 +1184,17 @@ function demoKur() {
     yoneticiMi() { return false; },
   };
   oda = { presence: async () => {}, peers: () => [1, 2, 3, 4].map((i) => ({ presence: { rol: i < 4 ? 'oyuncu' : 'izleyici' } })), onPeers: () => () => {} };
-  const BOLGELER = ['fal', 'derbi', 'derbi', 'ikram', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'gok', 'anons', 'cark', 'kumbara', 'kumbara', 'radyo', 'radyo', 'c1', 'c2', 'kenar', 'efekt', 'bant', 'tema', 'soz', 'piksel', 'piksel', 'piksel', 'anket', 'maskot', 'afis', 'ekran', 'tac', 'ithaf'];
+  const BOLGELER = ['fal', 'lig', 'lig', 'lig', 'ikram', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'gok', 'anons', 'cark', 'kumbara', 'kumbara', 'radyo', 'radyo', 'c1', 'c2', 'kenar', 'efekt', 'bant', 'tema', 'soz', 'piksel', 'piksel', 'piksel', 'anket', 'maskot', 'afis', 'ekran', 'tac', 'ithaf'];
   const hamle = () => {
     const k = KOMSU[Math.floor(Math.random() * KOMSU.length)];
     const z = BOLGELER[Math.floor(Math.random() * BOLGELER.length)];
-    const sec = Object.keys(ogeler(z));
+    const sec = z === 'lig' ? macTakim(macNo(suan())) : Object.keys(ogeler(z));
     const f = fiyatlar(z);
     const ek = {};
     if (z === 'piksel') { ek.x = Math.floor(Math.random() * DUVAR_G); ek.y = Math.floor(Math.random() * DUVAR_Y); }
     if (z === 'ithaf') { const kim = Object.keys(cuzdanlar).filter((u) => u !== k.id); ek.hedef = kim[Math.floor(Math.random() * kim.length)]; }
     if (z === 'ekran' && yayin.bolgeler.ekran.su) return;
-    const m = z === 'piksel' || z === 'cark' || z === 'fal' ? BOLGE[z].taban : z === 'derbi' ? [1, 1, 2, 3][Math.floor(Math.random() * 4)] : z === 'kumbara' ? [1, 3, 5][Math.floor(Math.random() * 3)] : (f.sira && Math.random() < .7 ? f.sira : f.hemen);
+    const m = z === 'piksel' || z === 'cark' || z === 'fal' ? BOLGE[z].taban : z === 'lig' ? [1, 1, 2][Math.floor(Math.random() * 3)] : z === 'kumbara' ? [1, 3, 5][Math.floor(Math.random() * 3)] : (f.sira && Math.random() < .7 ? f.sira : f.hemen);
     hamleListesi.push({ h: kimlik(), uid: k.id, z, k: sec[Math.floor(Math.random() * sec.length)], m, t: suan(), ...ek });
     degisti(false);
   };
@@ -1230,7 +1298,7 @@ $('#cikis').onclick = async () => { modKaydet('izleyici'); await hesapCikis(); m
 $('#yonetim-ac').onclick = async () => {
   const d = $('#quiz');
   d.innerHTML = `<div class="giris-ic"><h2 id="quiz-baslik">Yönetim</h2><p id="y-durum">Hazır turlar kontrol ediliyor…</p>
-    <p class="kucuk">Hızlı soruların cevapları yalnız sunucuda saklanır; oyuncular sayfanın kodundan göremez. Her tur için yeni sorular rastgele üretilir.</p>
+    <p class="kucuk">Yönetici hesabında test cüzdanı açıktır: bakiye hep ${TEST_BAKIYE} token kalır.</p><p class="kucuk">Hızlı soruların cevapları yalnız sunucuda saklanır; oyuncular sayfanın kodundan göremez. Her tur için yeni sorular rastgele üretilir.</p>
     <div class="giris-eylem"><button class="g-oyna" id="y-30">30 günlük soruları hazırla</button><button class="g-izle" id="y-kapat">Kapat</button></div></div>`;
   d.querySelector('#y-kapat').onclick = () => d.close();
   const durum = d.querySelector('#y-durum');
@@ -1251,7 +1319,9 @@ function bakiye() {
 }
 const sonrakiDolum = () => Math.ceil((suan() + 1) / SAAT) * SAAT;
 const sonrakiTur = () => (pencereNo(suan()) + 1) * ALTI_SAAT - TR_FARK;
-const quizHakki = () => !benimDenemeler.has(pencereNo(suan()));
+let sonDeneme = null;
+const quizYenilenme = () => (sonDeneme ? sonDeneme + ALTI_SAAT : suan());
+const quizHakki = () => !sonDeneme || suan() >= sonDeneme + ALTI_SAAT;
 let yaziyor = false;
 function fiyatlar(z) {
   const su = yayin.bolgeler[z].su;
@@ -1263,8 +1333,10 @@ async function jetonAt(z, k, m, ek = {}) {
   if (m > bakiye()) { yetmiyor(m); return; }
   yaziyor = true;
   try {
-    await S.harca({ z, k, m, ...ek });
+    const is = S.harca({ z, k, m, ...ek });
     $('#kumanda').close(); ses.jeton(); tost(`${m} token atıldı.`);
+    yaziyor = false;
+    await is;
   } catch (e) {
     tost(e && e.code === 'yetersiz' ? 'Cüzdanın yetmiyor.' : e && e.code === 'permission-denied' ? 'Sunucu bu hamleyi kabul etmedi. Sayfayı yenileyip tekrar dene.' : 'Jeton atılamadı, birazdan yeniden dene.');
   } finally { yaziyor = false; }
@@ -1317,7 +1389,7 @@ function yetmiyor(gereken) {
   d.innerHTML = `<div class="patron"><h2 id="kmd-baslik">${bal > 0 ? 'Cüzdan yetmiyor' : 'Cüzdan boş'}</h2>
     <p>Bu hamle için ${gereken} token lazım, cüzdanında ${bal} var.</p>
     <p>${bal < TAVAN ? `Her saat başı herkese +1 token gelir, ${TAVAN}’a kadar dolar. Sıradaki dolum ${saatYaz(sonrakiDolum())}’de.` : `Enerjin dolu (${TAVAN}). Daha fazlası için hızlı soruları bil.`}</p>
-    <p>${hak ? `Hızlı sorulardaki ${SORU_SAYISI} soruyu da bilirsen +${ODUL} token kazanırsın.` : `Bu turun hızlı sorularını kullandın. Yeni tur ${saatYaz(sonrakiTur())}’de.`}</p>
+    <p>${hak ? `Hızlı sorulardaki ${SORU_SAYISI} soruyu da bilirsen +${ODUL} token kazanırsın.` : `Hızlı soru hakkını kullandın. Yeni hakkın ${saatYaz(quizYenilenme())}’de.`}</p>
     <div class="giris-eylem">${hak ? '<button class="g-oyna" id="quiz-git">Hızlı sorulara geç</button>' : ''}<button class="g-izle" id="vazgec">Kapat</button></div></div>`;
   d.querySelector('#vazgec').onclick = () => d.close();
   const q = d.querySelector('#quiz-git'); if (q) q.onclick = () => { d.close(); quizAc(); };
@@ -1348,10 +1420,10 @@ function quizAc() {
   const d = $('#quiz');
   const p = pencereNo(suan());
   clearInterval(quizZaman);
-  if (!quizHakki()) { quizMesaj('Bu tur bitti', `Bu turun sorularını kullandın. Yeni sorular ${saatYaz(sonrakiTur())}’de gelir.`); return; }
+  if (!quizHakki()) { quizMesaj('Bu tur bitti', `Hızlı soru hakkını kullandın. Yeni hakkın ${saatYaz(quizYenilenme())}’de gelir (her 6 saatte bir).`); return; }
   d.innerHTML = `<div class="giris-ic"><h2 id="quiz-baslik">Hızlı sorular</h2>
     <p>${SORU_SAYISI} hızlı soru, her biri için yalnız ${SORU_SURE} saniye. Hepsini doğru bilirsen cüzdanına <b>+${ODUL} token</b> eklenir.</p>
-    <p class="kucuk">Her 6 saatte bir tur gelir ve her tur için tek hakkın var. Cevapları sunucu kontrol eder; sonucu en sonda öğrenirsin. Başladıktan sonra pencereyi kapatırsan bu turu kaybedersin.</p>
+    <p class="kucuk">Hızlı soru hakkın 6 saatte bir yenilenir. Cevapları sunucu kontrol eder; sonucu en sonda öğrenirsin. Başladıktan sonra pencereyi kapatırsan bu turu kaybedersin.</p>
     <div class="giris-eylem"><button class="g-oyna" id="q-basla">Başla</button><button class="g-izle" id="q-kapat">Sonra</button></div></div>`;
   d.querySelector('#q-kapat').onclick = () => d.close();
   d.querySelector('#q-basla').onclick = async () => {
@@ -1359,7 +1431,7 @@ function quizAc() {
     let r;
     try { r = await S.quizBaslat(p); } catch { r = { durum: 'hata' }; }
     if (r.durum === 'yok') { quizMesaj('Sorular hazır değil', 'Bu turun soruları henüz hazırlanmadı. Biraz sonra yeniden dene.'); return; }
-    if (r.durum === 'kullanildi') { quizMesaj('Bu tur bitti', `Bu turun sorularını kullandın. Yeni sorular ${saatYaz(sonrakiTur())}’de gelir.`); return; }
+    if (r.durum === 'kullanildi') { quizMesaj('Bu tur bitti', `Hızlı soru hakkını kullandın. Yeni hakkın ${saatYaz(quizYenilenme())}’de gelir (her 6 saatte bir).`); return; }
     if (r.durum !== 'tamam') { quizMesaj('Bağlantı sorunu', 'Sorular alınamadı. Biraz sonra yeniden dene.'); return; }
     ciz(true);
     soruGoster(r.sorular, 0, p, []);
@@ -1381,7 +1453,7 @@ function soruGoster(sorular, i, p, cevaplar) {
   const sec = (secim, dugme) => {
     if (bitti) return; bitti = true; clearInterval(quizZaman);
     d.querySelectorAll('.q-secenek button').forEach((b) => { b.disabled = true; });
-    if (secim == null) { quizMesaj('Süre doldu', `5 saniyede cevap vermen gerekiyordu. Bu tur kaçtı; yeni sorular ${saatYaz(sonrakiTur())}’de.`); return; }
+    if (secim == null) { quizMesaj('Süre doldu', `5 saniyede cevap vermen gerekiyordu. Bu hak kaçtı; yeni hakkın ${saatYaz(quizYenilenme())}’de.`); return; }
     if (dugme) dugme.classList.add('q-secili');
     const yeni = [...cevaplar, secim];
     if (i + 1 < sorular.length) { setTimeout(() => soruGoster(sorular, i + 1, p, yeni), 350); return; }
@@ -1390,7 +1462,7 @@ function soruGoster(sorular, i, p, cevaplar) {
       let ok = false;
       try { ok = await S.quizBitir(p, yeni); } catch { quizMesaj('Bağlantı sorunu', 'Cevapların gönderilemedi.'); return; }
       if (ok) { quizMesaj(`Hepsi doğru! +${ODUL} token`, `Cüzdanında artık ${bakiye() + (altyapi === 'firebase' ? ODUL : 0)} token var. Git bir şeyler ez.`, 'Harika'); ses.jeton(); ses.efekt('kalp'); }
-      else quizMesaj('Olmadı', `En az bir cevabın yanlıştı. Yeni sorular ${saatYaz(sonrakiTur())}’de gelir.`);
+      else quizMesaj('Olmadı', `En az bir cevabın yanlıştı. Yeni hakkın ${saatYaz(quizYenilenme())}’de gelir.`);
     }, 350);
   };
   d.querySelectorAll('.q-secenek button').forEach((b) => { b.onclick = () => sec(b.textContent, b); });
@@ -1476,6 +1548,7 @@ function ciz(zorla) {
   $('#calan').textContent = ist ? ist.ad : 'Sessiz';
   $('#frekans').textContent = ist ? `FM ${ist.fm.toFixed(1)}` : 'FM —';
   $('#ibre').style.left = ist ? `calc(8px + (100% - 19px) * ${(ist.fm - 87.5) / 20.5})` : '8px';
+  $('#ibre').style.opacity = ist ? 1 : 0;
   kimYaz('#kim-radyo', 'radyo', r, simdi);
   if (r && tv) $('#kim-radyo').innerHTML += ' · <b>ekran yüzünden susturuldu</b>';
   // afiş & çıkartmalar
@@ -1510,6 +1583,7 @@ function ciz(zorla) {
   kimYaz('#kim-maskot', 'maskot', mk, simdi);
   apartmanPanel(simdi);
   kahvePanel(simdi);
+  ligPanel(simdi);
   // şarkı ithafı
   const it = B.ithaf.su;
   const itEl = $('#ithaf');
@@ -1566,7 +1640,7 @@ function ciz(zorla) {
     $('#plan').textContent = bal < TAVAN ? `+1 token ${saatYaz(sonrakiDolum())}’de` : 'Enerji dolu';
     const hak = quizHakki();
     const qb = $('#quiz-ac');
-    const ipucu = hak ? `Hızlı soruları bil, +${ODUL} token kazan` : `Hızlı sorular hakkın ${saatYaz(sonrakiTur())}’de yenilenecek`;
+    const ipucu = hak ? `Hızlı soruları bil, +${ODUL} token kazan` : `Hızlı sorular hakkın ${saatYaz(quizYenilenme())}’de yenilenecek`;
     if (qb.dataset.durum !== String(hak)) {
       qb.dataset.durum = String(hak);
       qb.innerHTML = hak ? `+${ODUL} token` : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 19.5h6l-3-2.5z" fill="currentColor"/></svg>';
@@ -1584,7 +1658,7 @@ function ciz(zorla) {
       const b = BOLGE[o.z];
       const et = o.sonuc === 'ezdi' ? `<span class="etiket e-ezdi">${ESC(isim(o.ezilen))} ezildi</span>` : o.sonuc === 'sira' ? '<span class="etiket e-sira">sırada</span>' : '<span class="etiket e-yayin">yayında</span>';
       const sa = new Date(o.t).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-      const ne = b.tur === 'fal' ? `fincanı kapattı: “${o.not}”` : b.tur === 'derbi' ? `${TAKIM[o.k].ad} için ${o.m} gol attı` : b.tur === 'ikram' ? `bütün mahalleye ${ogeAd(o.z, o.k).toLowerCase()} ısmarladı` : b.tur === 'cark' ? `çarkı çevirdi, “${o.not}” çıktı` : b.tur === 'kumbara' ? `ortak kumbaraya ${o.m} token attı` : `${b.ad.toLowerCase()}: ${ogeAd(o.z, o.k)} ${fiil[b.tur]}`;
+      const ne = b.tur === 'fal' ? `fincanı kapattı: “${o.not}”` : b.tur === 'lig' ? `${LIG_TAKIM[o.k].ad} için ${o.m} gol attı` : b.tur === 'ikram' ? `bütün mahalleye ${ogeAd(o.z, o.k).toLowerCase()} ısmarladı` : b.tur === 'cark' ? `çarkı çevirdi, “${o.not}” çıktı` : b.tur === 'kumbara' ? `ortak kumbaraya ${o.m} token attı` : `${b.ad.toLowerCase()}: ${ogeAd(o.z, o.k)} ${fiil[b.tur]}`;
       return `<li><span class="jtn">${o.m}</span><span><b>${ESC(isim(o.uid))}</b> ${ESC(ne)}${b.ozel ? '' : et}</span><time>${sa}</time></li>`;
     }).join('') || '<li class="bos">Henüz kimse jeton atmadı.</li>';
     if (html !== sonCizim) { ol.innerHTML = html; sonCizim = html; }
@@ -1715,6 +1789,7 @@ const CIZ = {
 };
 function tvKare() {
   requestAnimationFrame(tvKare);
+  if (gorunur.tv === false) return;
   const simdi = suan();
   const tv = yayin.bolgeler.ekran.su;
   const r = yayin.bolgeler.radyo.su;
@@ -1766,10 +1841,12 @@ function gokSvg(k, w, h, t) {
   if (k === 'kar') for (let i = 0; i < 50; i++) { const x = r() * w + 8 * Math.sin(t + i), y = ((r() * h + t * 40) % h); s += `<circle cx="${x}" cy="${y}" r="${2 + (i % 3)}" fill="#fff"/>`; }
   return s;
 }
-const PENCERE_YER = [[150, 410], [370, 410], [150, 280], [370, 280], [150, 150], [370, 150]];
+const PENCERE_YER = [[150, 475], [370, 475], [150, 345], [370, 345], [150, 215], [370, 215]];
 let aptSon = 0;
+const gorunur = {};
+const gozcu = new IntersectionObserver((ks) => { for (const k of ks) gorunur[k.target.id] = k.isIntersecting; }, { rootMargin: '100px' });
 function apartmanCiz(simdi) {
-  if (simdi - aptSon < 90) return; aptSon = simdi;
+  if ((aptSon && !gorunur.apt) || simdi - aptSon < 120) return; aptSon = simdi;
   const t = simdi / 1000;
   const svg = $('#apt'); if (!svg) return;
   const g = yayin.bolgeler.gok.su;
@@ -1778,14 +1855,14 @@ function apartmanCiz(simdi) {
   s += `<rect x="0" y="490" width="640" height="30" fill="#8a8aa0"/><rect x="100" y="110" width="440" height="390" fill="#e9c9a8" stroke="#5a3a28" stroke-width="4"/>`;
   s += `<path d="M84 112 L320 40 L556 112 Z" fill="#b5512a" stroke="#5a3a28" stroke-width="4" stroke-linejoin="round"/><rect x="420" y="50" width="26" height="46" fill="#8a4b2a"/>`;
   s += `<rect x="250" y="62" width="140" height="30" rx="6" fill="#2b2645"/><text x="320" y="83" text-anchor="middle" font-family="Bungee, sans-serif" font-size="13" fill="#f2c230">KUMANDA APT.</text>`;
-  for (let f = 0; f < 3; f++) s += `<rect x="100" y="${232 + f * 130}" width="440" height="6" fill="#d4ae8a"/>`;
-  s += `<rect x="285" y="420" width="70" height="80" rx="4" fill="#5a3a28"/><circle cx="342" cy="462" r="4" fill="#f2c230"/><rect x="280" y="404" width="80" height="14" rx="3" fill="#b5512a"/>`;
-  s += `<g transform="translate(250 ${470 + Math.abs(Math.sin(t * 2)) * -2})"><circle cx="0" cy="-30" r="12" fill="#f2c9a0"/><path d="M-10 -38 q10 -10 20 0" fill="#1d1a36"/><rect x="-12" y="-18" width="24" height="34" rx="6" fill="#3550d6"/><rect x="10" y="-14" width="10" height="12" rx="2" fill="#fff"/></g>`;
+  for (let f = 0; f < 2; f++) s += `<rect x="102" y="${244 + f * 130}" width="436" height="6" fill="#d4ae8a"/>`;
+  s += `<rect x="285" y="408" width="70" height="90" rx="4" fill="#5a3a28"/><circle cx="342" cy="456" r="4" fill="#f2c230"/><rect x="278" y="394" width="84" height="14" rx="3" fill="#b5512a"/>`;
+  s += `<g transform="translate(320 ${486 + Math.abs(Math.sin(t * 2)) * -2})"><circle cx="0" cy="-30" r="12" fill="#f2c9a0"/><path d="M-10 -38 q10 -10 20 0" fill="#1d1a36"/><rect x="-12" y="-18" width="24" height="34" rx="6" fill="#3550d6"/><rect x="10" y="-14" width="10" height="12" rx="2" fill="#fff"/></g>`;
   for (let i = 0; i < 6; i++) {
     const z = 'p' + (i + 1), su = yayin.bolgeler[z].su;
     const [x, y] = PENCERE_YER[i];
     const ic = su ? pencereSvg(su.k, t) : `<rect width="120" height="100" fill="${gece ? '#1e2a55' : '#a9d3ea'}"/><path d="M10 90 L60 10" stroke="#fff" stroke-width="6" opacity=".35"/>`;
-    s += `<g class="apt-pencere" data-bolge="${z}" aria-label="${ESC(BOLGE[z].ad)}${su ? ': ' + ESC(ogeAd(z, su.k)) : ''}"><svg x="${x}" y="${y - 90}" width="120" height="100" viewBox="0 0 120 100">${ic}</svg><rect class="cerceve" x="${x}" y="${y - 90}" width="120" height="100" fill="none" stroke="#5a3a28" stroke-width="5"/><path d="M${x + 60} ${y - 90} v100 M${x} ${y - 40} h120" stroke="#5a3a28" stroke-width="3" opacity=".6"/><rect x="${x - 8}" y="${y + 10}" width="136" height="8" rx="2" fill="#b5512a"/>${su ? `<text x="${x + 60}" y="${y + 34}" text-anchor="middle" font-size="12" font-weight="700" fill="#5a3a28" font-family="Atkinson Hyperlegible, sans-serif">${ESC(isimYalin(su.uid))}</text>` : ''}</g>`;
+    s += `<g class="apt-pencere" data-bolge="${z}" aria-label="${ESC(BOLGE[z].ad)}${su ? ': ' + ESC(ogeAd(z, su.k)) : ''}"><svg x="${x}" y="${y - 90}" width="120" height="100" viewBox="0 0 120 100">${ic}</svg><rect class="cerceve" x="${x}" y="${y - 90}" width="120" height="100" fill="none" stroke="#5a3a28" stroke-width="5"/><path d="M${x + 60} ${y - 90} v100 M${x} ${y - 40} h120" stroke="#5a3a28" stroke-width="3" opacity=".6"/><rect x="${x - 8}" y="${y + 10}" width="136" height="8" rx="2" fill="#b5512a"/>${su ? `<text x="${x + 60}" y="${y + 31}" text-anchor="middle" font-size="12" font-weight="700" fill="#5a3a28" font-family="Atkinson Hyperlegible, sans-serif">${ESC(isimYalin(su.uid))}</text>` : ''}</g>`;
   }
   svg.innerHTML = s;
 }
@@ -1820,11 +1897,20 @@ function apartmanPanel(simdi) {
   if ($('#cark-son').dataset.h !== html) { $('#cark-son').dataset.h = html; $('#cark-son').innerHTML = html; }
   const donuyor = son && simdi - son.t < 3500;
   $('#su-cark').textContent = son ? (donuyor ? 'Dönüyor…' : `${isimYalin(son.uid)}: ${CARK[carkSonuc(son)].ad}`) : 'Çark seni bekliyor.';
+  carkCiz(simdi, true);
+}
+let carkAci = null;
+function carkCiz(simdi, zorla) {
+  const son = yayin.carklar[yayin.carklar.length - 1];
   const dilim = 360 / CARK.length;
   const hedef = son ? 360 * 5 - (carkSonuc(son) * dilim + dilim / 2) : 0;
   const k = son ? Math.min(1, (simdi - son.t) / 3500) : 1;
-  const aci = hedef * (1 - Math.pow(1 - k, 3));
-  $('#cark').innerHTML = `<g transform="rotate(${aci})">${CARK.map((c, i) => { const a0 = (i * dilim - 90) * Math.PI / 180, a1 = ((i + 1) * dilim - 90) * Math.PI / 180; return `<path d="M0 0 L${100 * Math.cos(a0)} ${100 * Math.sin(a0)} A100 100 0 0 1 ${100 * Math.cos(a1)} ${100 * Math.sin(a1)} Z" fill="${c.renk}" stroke="#fff" stroke-width="3"/>`; }).join('')}</g><circle r="14" fill="#fff" stroke="#1d1a36" stroke-width="3"/><path d="M0 -112 l-10 -0 l10 22 l10 -22z" fill="#1d1a36"/>`;
+  const aci = Math.round(hedef * (1 - Math.pow(1 - k, 3)) * 10) / 10;
+  if (aci === carkAci && !zorla) return;
+  const el = $('#cark');
+  if (!el.firstChild) el.innerHTML = `<g id="cark-g">${CARK.map((c, i) => { const a0 = (i * dilim - 90) * Math.PI / 180, a1 = ((i + 1) * dilim - 90) * Math.PI / 180; return `<path d="M0 0 L${100 * Math.cos(a0)} ${100 * Math.sin(a0)} A100 100 0 0 1 ${100 * Math.cos(a1)} ${100 * Math.sin(a1)} Z" fill="${c.renk}" stroke="#fff" stroke-width="3"/>`; }).join('')}</g><circle r="14" fill="#fff" stroke="#1d1a36" stroke-width="3"/><path d="M0 -112 l-10 -0 l10 22 l10 -22z" fill="#1d1a36"/>`;
+  el.firstChild.setAttribute('transform', `rotate(${aci})`);
+  carkAci = aci;
 }
 let senlik = null;
 function ikramSvg(k) {
@@ -1838,6 +1924,42 @@ function ikramSvg(k) {
   };
   return S[k] || '';
 }
+const armaCss = (k) => `linear-gradient(90deg, ${LIG_TAKIM[k].r[0]} 50%, ${LIG_TAKIM[k].r[1]} 50%)`;
+let ligSonGol = '', ligDugmeMac = -1;
+function ligPanel(simdi) {
+  const n = macNo(simdi), [ev, dep] = macTakim(n);
+  const skor = { [ev]: 0, [dep]: 0 };
+  let sonGol = null;
+  const tablo = Object.fromEntries(Object.keys(LIG_TAKIM).map((k) => [k, { o: 0, g: 0, b: 0, m: 0, at: 0, ye: 0, p: 0 }]));
+  const maclar = {};
+  for (const h of yayin.lig) { const mn = macNo(h.t); (maclar[mn] ||= {})[h.k] = ((maclar[mn] || {})[h.k] || 0) + h.m; if (mn === n) { skor[h.k] += h.m; sonGol = h; } }
+  for (const [mn, gol] of Object.entries(maclar)) {
+    if (+mn >= n) continue;
+    const [a, b] = macTakim(+mn), ga = gol[a] || 0, gb = gol[b] || 0;
+    for (const [x, gx, gy] of [[a, ga, gb], [b, gb, ga]]) { const t = tablo[x]; t.o++; t.at += gx; t.ye += gy; if (gx > gy) { t.g++; t.p += 3; } else if (gx === gy) { t.b++; t.p += 1; } else t.m++; }
+  }
+  const kalanMs = (n + 1) * MAC_SURE - simdi;
+  $('#mac-dk').textContent = `${Math.min(90, Math.floor((simdi - n * MAC_SURE) / MAC_SURE * 90) + 1)}′`;
+  $('#mac-bilgi').textContent = `Maç ${saatYaz((n + 1) * MAC_SURE)}’de biter`;
+  for (const [yer, k] of [['ev', ev], ['dep', dep]]) {
+    $(`#${yer}-arma`).style.background = armaCss(k);
+    $(`#${yer}-ad`).textContent = LIG_TAKIM[k].ad;
+    $(`#${yer}-gol`).textContent = skor[k];
+  }
+  const golVar = sonGol && simdi - sonGol.t < 3500;
+  $('#lig-gol').hidden = !golVar;
+  if (sonGol && sonGol.uid + sonGol.h !== ligSonGol) { ligSonGol = sonGol.uid + sonGol.h; if (golVar) ses.efekt('alkis'); }
+  $('#kim-lig').textContent = sonGol ? `Son golü ${isimYalin(sonGol.uid)} attı (${LIG_TAKIM[sonGol.k].ad}).` : 'Henüz gol yok. İlk golü sen at!';
+  if (ligDugmeMac !== n) {
+    ligDugmeMac = n;
+    $('#lig-dugme').innerHTML = [ev, dep].map((k) => `<button class="kap" data-bolge="lig" data-k="${k}" data-m="1" style="background:${LIG_TAKIM[k].r[0]}"><span class="jtn">1</span>${LIG_TAKIM[k].kisa} için gol</button>`).join('');
+  }
+  const [sev, sdep] = macTakim(n + 1);
+  $('#sonraki-mac').textContent = `Sıradaki maç: ${LIG_TAKIM[sev].ad} – ${LIG_TAKIM[sdep].ad}, ${saatYaz((n + 1) * MAC_SURE)}. Maçlar 30 dakika sürer; galibiyet 3, beraberlik 1 puan.`;
+  const sira = Object.entries(tablo).sort((a, b) => b[1].p - a[1].p || (b[1].at - b[1].ye) - (a[1].at - a[1].ye) || b[1].at - a[1].at);
+  const html = sira.map(([k, t], i) => `<tr class="${i === 0 && t.p > 0 ? 'lider-satir' : ''}"><td><span class="takim-ad"><i class="arma" style="background:${armaCss(k)}"></i>${LIG_TAKIM[k].ad}</span></td><td>${t.o}</td><td>${t.g}</td><td>${t.b}</td><td>${t.m}</td><td>${t.at - t.ye > 0 ? '+' : ''}${t.at - t.ye}</td><td>${t.p}</td></tr>`).join('');
+  if ($('#tablo').dataset.h !== html) { $('#tablo').dataset.h = html; $('#tablo').innerHTML = html; }
+}
 function kahvePanel(simdi) {
   // fal
   const fl = yayin.fallar[yayin.fallar.length - 1];
@@ -1846,17 +1968,6 @@ function kahvePanel(simdi) {
   $('#kim-fal').textContent = fl ? `${yayin.fallar.length} fincan kapandı (son 48 saat).` : 'Fal herkese açık okunur.';
   const egim = taze ? 180 * Math.min(1, (simdi - fl.t) / 1200) : fl ? 180 : 0;
   $('#fincan').innerHTML = `<ellipse cx="60" cy="88" rx="46" ry="8" fill="#e2d3a8"/><g transform="rotate(${egim} 60 55)"><path d="M30 34 h60 q-4 40 -30 40 q-26 0 -30 -40z" fill="#fff" stroke="#1d1a36" stroke-width="3"/><path d="M88 42 q14 2 10 16 q-4 8 -14 6" fill="none" stroke="#1d1a36" stroke-width="3"/><path d="M34 34 h52" stroke="#6b3a1e" stroke-width="5"/><path d="M40 52 q10 -6 20 0 t20 0" stroke="#cf3f93" stroke-width="2" fill="none"/></g>`;
-  // derbi
-  const pn = pencereNo(simdi);
-  const skor = { ust: 0, alt: 0 }, onceki = { ust: 0, alt: 0 };
-  let sonGol = null;
-  for (const h of yayin.derbi) { const w = pencereNo(h.t); if (w === pn) { skor[h.k] += h.m; sonGol = h; } else if (w === pn - 1) onceki[h.k] += h.m; }
-  $('#skor-ust').textContent = skor.ust; $('#skor-alt').textContent = skor.alt;
-  const golVar = sonGol && simdi - sonGol.t < 3500;
-  $('#gol').hidden = !golVar;
-  if (sonGol && sonGol.uid + sonGol.h !== sonGolAnahtar) { sonGolAnahtar = sonGol.uid + sonGol.h; if (golVar) ses.efekt('alkis'); }
-  const gecen = onceki.ust + onceki.alt ? (onceki.ust === onceki.alt ? `Geçen maç ${onceki.ust}–${onceki.alt} berabere bitti.` : `Geçen maçı ${onceki.ust > onceki.alt ? 'Üst' : 'Alt'} Mahalle ${Math.max(onceki.ust, onceki.alt)}–${Math.min(onceki.ust, onceki.alt)} kazandı.`) : '';
-  $('#kim-derbi').textContent = `${sonGol ? `Son golü ${isimYalin(sonGol.uid)} attı. ` : ''}Maç ${saatYaz(sonrakiTur())}’de biter. ${gecen}`;
   // ikram
   const ik = yayin.bolgeler.ikram.su;
   $('#su-ikram').textContent = ik ? `${isimYalin(ik.uid)} herkese ${KATALOG.ikram[ik.k].ad.toLowerCase()} ısmarladı!` : 'Tepsi boş.';
@@ -1913,10 +2024,13 @@ function ikramResim(k) {
 // Efekt: bütün sayfanın üstünde 7 saniye
 const ET = $('#efekt-tuval'), ex = ET.getContext('2d');
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let sonEfekt = '';
+let sonEfekt = '', efektKirli = false;
 function efektKare(simdi) {
   const ef = yayin.bolgeler.efekt.su;
   const w = innerWidth, h = innerHeight;
+  const ikVar = yayin.bolgeler.ikram.su;
+  if (!ef && !senlik && !ikVar) { if (efektKirli) { ex.clearRect(0, 0, ET.width, ET.height); efektKirli = false; } return; }
+  efektKirli = true;
   if (ET.width !== w || ET.height !== h) { ET.width = w; ET.height = h; }
   ex.clearRect(0, 0, w, h);
   if (!ef && senlik && !azHareket) {
@@ -1981,6 +2095,8 @@ function efektKare(simdi) {
   requestAnimationFrame(sayfaKare);
   const simdi = suan();
   maskotKare(simdi); efektKare(simdi); apartmanCiz(simdi);
+  const sc = yayin.carklar[yayin.carklar.length - 1];
+  if (sc && simdi - sc.t < 3600) carkCiz(simdi);
 })();
 
 // =====================================================================
@@ -2038,7 +2154,8 @@ const ses = (() => {
   setInterval(zamanla, 80);
   return {
     get acik() { return acik; },
-    async ac() { if (!ac) kur(); await ac.resume(); acik = true; ana.gain.setTargetAtTime(.5, ac.currentTime, .05); },
+    async ac() { if (!ac) kur(); acik = true; ana.gain.setTargetAtTime(.5, ac.currentTime, .05); await ac.resume(); },
+    get calisiyor() { return !!ac && ac.state === 'running'; },
     kapat() { acik = false; calan = null; if (ana) ana.gain.setTargetAtTime(0, ac.currentTime, .05); },
     jeton() { if (!acik) return; const t = ac.currentTime; nota(95, t, .25, 'triangle', .12); nota(100, t + .06, .3, 'triangle', .08); },
     dingdong() { if (!acik || !ac) return; const t = ac.currentTime; nota(76, t, 1.2, 'sine', .14); nota(72, t + .45, 1.6, 'sine', .14); },
@@ -2056,12 +2173,23 @@ const ses = (() => {
   };
 })();
 function sesGuncelle() {}
+// Ses varsayılan olarak açıktır. Tarayıcılar sesi ilk dokunuşa kadar beklettiği için ilk tıklamada kendiliğinden başlar.
+let sesTercih = true;
+try { sesTercih = localStorage.getItem('kk-ses') !== 'kapali'; } catch { /* özel pencere */ }
+function sesDugme() { const b = $('#ses'); b.setAttribute('aria-pressed', String(sesTercih)); b.textContent = sesTercih ? 'Sesi kapat' : 'Sesi aç'; }
+sesDugme();
+const ilkDokunus = () => { if (sesTercih && !ses.calisiyor) ses.ac().catch(() => {}); };
+addEventListener('pointerdown', ilkDokunus, { capture: true });
+addEventListener('keydown', ilkDokunus, { capture: true });
+if (sesTercih) { ses.ac().catch(() => {}); }
 $('#ses').onclick = async () => {
-  const b = $('#ses');
-  if (ses.acik) { ses.kapat(); b.setAttribute('aria-pressed', 'false'); b.textContent = 'Sesi aç'; }
-  else { try { await ses.ac(); b.setAttribute('aria-pressed', 'true'); b.textContent = 'Sesi kapat'; } catch { tost('Tarayıcı sesi açmaya izin vermedi.'); } }
+  sesTercih = !sesTercih;
+  try { localStorage.setItem('kk-ses', sesTercih ? 'acik' : 'kapali'); } catch { /* özel pencere */ }
+  if (sesTercih) { try { await ses.ac(); } catch { tost('Tarayıcı sesi açmaya izin vermedi.'); } } else ses.kapat();
+  sesDugme();
 };
 
+for (const id of ['apt', 'tv']) gozcu.observe(document.getElementById(id));
 ciz(true);
 baglan().catch(() => duyuru('Yayına bağlanılamadı.'));
 </script>

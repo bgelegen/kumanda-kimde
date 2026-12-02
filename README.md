@@ -42,7 +42,7 @@ hazır listelerden seçilir.
 | Çarkıfelek | 2 | Çarkı çevirirsin; ne çıktığını bütün mahalle görür. Sonuç hamleden hesaplanır, herkeste aynıdır. |
 | Ortak kumbara | 1 / 3 / 5 | Herkes birlikte doldurur. 6 saat içinde 30 token dolarsa bütün mahallede 20 saniyelik şenlik başlar. |
 | Kahve falı | 3 | Fincanı kapatırsın; falın (hamleden hesaplanır) bütün mahalleye okunur. |
-| Mahalle derbisi | 1 / gol | Üst Mahalle ile Alt Mahalle; her token takımına bir gol. Maç 6 saat sürer, gol anında herkesin ekranında “GOOOL!”. |
+| Mahalle Ligi | 1 / gol | Galatasaray, Fenerbahçe, Beşiktaş ve Trabzonspor. Maçlar 30 dakika sürer; sahadaki takıma her token bir gol. Son 48 saatin puan durumu (galibiyet 3, beraberlik 1). |
 | İkram | 2 | Bütün mahalleye çay, simit, lokum, dondurma, kolonya ya da pişmaniye ısmarlarsın; 10 saniye herkesin ekranına yağar. |
 | Bugünün mahallelisi | — | Günün en cömerti, ezme ustası ve piksel ressamı sıralaması. |
 
@@ -52,7 +52,7 @@ hazır listelerden seçilir.
 
 - **Başlangıç:** Herkes 10 tokenla başlar.
 - **Saat başı enerji:** Her saat başı herkese +1 token gelir, siteye girmese bile. Cüzdan en fazla 10'a kadar dolar.
-- **Hızlı sorular:** Profil fotoğrafının altındaki yeşil **+5 token** düğmesi. Günde 4 tur, 6 saatte bir (00:00, 06:00, 12:00, 18:00, Türkiye saati). Herkese aynı 5 hızlı soru
+- **Hızlı sorular:** Profil fotoğrafının altındaki yeşil **+5 token** düğmesi. Hak, son denemeden 6 saat sonra yenilenir (kullanınca kum saati çıkar). O 6 saatlik dilimdeki herkese aynı 5 hızlı soru
   (işlem, başkent, plaka, zıt anlam, hayvan sesleri, atasözü, genel kültür…), her biri 5 saniye. Hepsini doğru bilen +5 token alır; cevaplar sunucuda kontrol edilir. Her tur için tek hak vardır. Soru ödülü 10 sınırına
   takılmaz; ekranı (20 token) kapmanın yolu budur.
 
@@ -70,7 +70,7 @@ Token oyun parasıdır; satın alınamaz, gerçek ödeme yoktur.
     aynı anda yazılan bir hamle kadar harcama, doğru cevaplı bir hızlı soru ödülüyle tam +5.
   - Hamleler (`hamle/…`) sunucu saatiyle ve cüzdandan düşülerek yazılır; kimse başkası adına ya da bakiyesini aşarak hamle yapamaz.
   - Hızlı soruların cevap anahtarı (`anahtar/…`) kimseye açık değildir; cevaplar sunucuda karşılaştırılır.
-    Her tur için tek deneme hakkı vardır ve deneme 45 saniye içinde bitmelidir.
+    Yeni deneme son denemeden 6 saat sonra açılır ve deneme 45 saniye içinde bitmelidir.
   - Aynı hesap iki sekmede aynı anda jeton atsa bile bakiye hesabı bozulmaz (işlemler sunucuda sırayla doğrulanır).
 - **Yayın durumu:** Bir sunucuda tutulmaz; her izleyici bütün hamlelerden aynı kurallarla aynı yayını hesaplar
   (sıra, ezme, süre dolumu). Listede olmayan bir öğe yayına çıkmaz.
@@ -88,7 +88,7 @@ Token oyun parasıdır; satın alınamaz, gerçek ödeme yoktur.
    `firebase-config.js` içine yaz. Bu değerler gizli değildir; erişimi kurallar korur.
 4. GitHub'da **Settings → Pages → Deploy from a branch → main / (root)**.
 5. Yönetici hesabıyla siteye girip üstteki **Yönetim** düğmesinden **30 günlük soruları hazırla**'ya bas.
-   Hızlı sorular her ay bir kez böyle hazırlanır.
+   Hızlı sorular her ay bir kez böyle hazırlanır. Yönetici hesabının cüzdanı test için hep 300 token kalır.
 
 ## Yerelde deneme
 

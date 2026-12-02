@@ -49,7 +49,7 @@ service cloud.firestore {
         && n().keys().hasOnly(['ad', 'bakiye', 'dolum', 'son', 'odul'])
         && n().ad is string && n().ad.size() <= 24
         && n().bakiye is int && n().bakiye >= 0
-        && (dolumYolu() || harcamaYolu() || odulYolu());
+        && (dolumYolu() || harcamaYolu() || odulYolu() || (yonetici() && n().bakiye <= 300));
       allow delete: if false;
     }
 
@@ -64,7 +64,7 @@ service cloud.firestore {
         && request.resource.data.k is string && request.resource.data.k.size() <= 16
         && request.resource.data.m is int && request.resource.data.m >= 1 && request.resource.data.m <= 100
         && getAfter(yol('cuzdan', request.auth.uid)).data.son == id
-        && getAfter(yol('cuzdan', request.auth.uid)).data.bakiye == get(yol('cuzdan', request.auth.uid)).data.bakiye - request.resource.data.m;
+        && (yonetici() || getAfter(yol('cuzdan', request.auth.uid)).data.bakiye == get(yol('cuzdan', request.auth.uid)).data.bakiye - request.resource.data.m);
       allow update, delete: if false;
     }
 
@@ -77,17 +77,19 @@ service cloud.firestore {
       allow read: if false;
       allow write: if yonetici();
     }
-    // Deneme: her tur için tek hak; ancak o turun içinde ve sorular hazırsa açılır.
-    match /deneme/{id} {
+    // Deneme: kişi başı tek kayıt; yeni deneme ancak son denemeden 6 saat sonra açılır.
+    match /deneme/{uid} {
+      function gecerliDeneme() {
+        return girisli() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['p', 't'])
+          && request.resource.data.p == turNo(request.time)
+          && request.resource.data.t == request.time
+          && exists(yol('sorular', string(request.resource.data.p)));
+      }
       allow read: if true;
-      allow create: if girisli()
-        && id == request.auth.uid + '_' + string(request.resource.data.p)
-        && request.resource.data.keys().hasOnly(['uid', 'p', 't'])
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.p == turNo(request.time)
-        && request.resource.data.t == request.time
-        && exists(yol('sorular', string(request.resource.data.p)));
-      allow update, delete: if false;
+      allow create: if gecerliDeneme();
+      allow update: if gecerliDeneme() && request.time >= resource.data.t + duration.value(6, 'h');
+      allow delete: if false;
     }
     // Ödül: cevaplar anahtarla birebir aynıysa ve deneme 45 saniye içinde bittiyse.
     match /odul/{id} {
@@ -97,11 +99,11 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 'p', 'cevaplar', 't'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.t == request.time
-        && exists(yol('deneme', id))
-        && request.time < get(yol('deneme', id)).data.t + duration.value(45, 's')
+        && get(yol('deneme', request.auth.uid)).data.p == request.resource.data.p
+        && request.time < get(yol('deneme', request.auth.uid)).data.t + duration.value(45, 's')
         && request.resource.data.cevaplar == get(yol('anahtar', string(request.resource.data.p))).data.cevaplar
         && getAfter(yol('cuzdan', request.auth.uid)).data.odul == id
-        && getAfter(yol('cuzdan', request.auth.uid)).data.bakiye == get(yol('cuzdan', request.auth.uid)).data.bakiye + 5;
+        && (yonetici() || getAfter(yol('cuzdan', request.auth.uid)).data.bakiye == get(yol('cuzdan', request.auth.uid)).data.bakiye + 5);
       allow update, delete: if false;
     }
 
