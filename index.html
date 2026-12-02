@@ -278,16 +278,22 @@ header .logo p { opacity: .8; }
 .kisiler label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--cizgi); cursor: pointer; font-weight: 700; font-size: 14px; }
 .kisiler label:has(input:checked) { border-color: var(--pembe); background: #fdeaf4; }
 dialog#giris, dialog#quiz { width: min(560px, calc(100% - 24px)); }
-.profil { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.arti { border: 0; border-radius: 999px; padding: 2px 8px; font: 700 11px/1.4 var(--govde); background: var(--yesil); color: #fff; cursor: pointer; white-space: nowrap; animation: arti 2.4s ease-in-out infinite; }
+.profil { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.cuzdan .avatar { width: 34px; height: 34px; }
+.arti { border: 0; border-radius: 999px; padding: 3px 9px; font: 700 12px/1.4 var(--govde); min-width: 56px; display: inline-flex; align-items: center; justify-content: center; background: var(--yesil); color: #fff; cursor: pointer; white-space: nowrap; animation: arti 2.4s ease-in-out infinite; }
 .arti:hover { background: #2f8747; }
-.arti.q-bekle { background: rgba(255,255,255,.14); color: #f2c230; animation: none; padding: 2px 10px; line-height: 0; }
-.arti svg { width: 14px; height: 14px; }
+.arti.q-bekle { background: rgba(242, 194, 48, .16); box-shadow: inset 0 0 0 1.5px rgba(242, 194, 48, .6); color: #f2c230; animation: none; padding: 3px 9px; height: 24px; }
+.arti.q-bekle:hover { background: rgba(242, 194, 48, .28); }
+.arti svg { width: 17px; height: 17px; display: block; animation: kum 4s ease-in-out infinite; }
+@keyframes kum { 0%, 72% { transform: rotate(0); } 88%, 100% { transform: rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { .arti svg { animation: none; } }
 .arti { position: relative; }
 .arti::after { content: attr(data-ipucu); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--murekkep); color: #fff; font: 700 12px/1.35 var(--govde);
   padding: 7px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; z-index: 30; box-shadow: 0 8px 20px -8px rgba(0,0,0,.5); }
 .arti:hover::after, .arti:focus-visible::after { opacity: 1; }
 @keyframes arti { 50% { box-shadow: 0 0 0 4px rgba(58, 158, 85, .35); } }
+.yonetim-btn { border: 1.5px solid var(--cizgi); background: var(--kart); color: var(--murekkep); border-radius: 999px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+.q-secenek .q-secili { background: #e9edff; border-color: var(--mavi); }
 .quiz-btn { border: 0; border-radius: 999px; padding: 9px 16px; background: var(--yesil); color: #fff; font-weight: 700; cursor: pointer; }
 .quiz-btn:hover { background: #2f8747; }
 .quiz-btn.q-bekle { background: var(--kart); color: var(--soluk); box-shadow: inset 0 0 0 1.5px var(--cizgi); }
@@ -355,6 +361,7 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
     <span class="canli"><b></b><span id="izleyen">Canlı</span></span>
     <button class="ses-btn" id="ses" aria-pressed="false">Sesi aç</button>
     <button class="giris-btn" id="giris-ac">Giriş yap</button>
+    <button class="yonetim-btn" id="yonetim-ac" hidden>Yönetim</button>
     <div class="cuzdan" id="cuzdan" hidden><div class="profil"><img class="avatar" id="avatar" alt=""><button class="arti" id="quiz-ac" title="Hızlı soruları bil, +5 token kazan">+5 token</button></div><div><strong class="sayi" id="bakiye">10</strong> <span>token</span><small id="plan">Enerji dolu</small></div><button class="cikis" id="cikis" title="Çıkış yap ve anonim izle">Çıkış</button></div>
   </div>
 </header>
@@ -849,54 +856,28 @@ const resimSvg = (k) => `<svg viewBox="0 0 200 200" role="img" aria-label="${RES
 //    Sunucu yok; her izleyici aynı kurallarla aynı sonuca varır.
 // =====================================================================
 const GUN2 = 48 * 3600 * 1000;
+// Saat farkı: sunucunun saatine göre çalışırız; herkes aynı saniyeyi görür.
+let saatFarki = 0;
+function suan() { return Date.now() - saatFarki; }
 
-// Cüzdan: herkes 10 tokenla başlar; her saat başı +1 (10'a kadar dolar); hızlı soruların hepsini bilen +5 alır.
-// Bakiye yazılmaz, her izleyici aynı kayıtlardan hesaplar; bakiyeyi aşan hamle sayılmaz.
-function cuzdanHesapla(o, simdi) {
-  o = o || {};
-  const hamleler = Array.isArray(o.hamleler) ? o.hamleler.filter((h) => h && typeof h === 'object' && typeof h.t === 'number') : [];
-  const oduller = Array.isArray(o.oduller) ? o.oduller.filter((a) => a && typeof a.t === 'number') : [];
-  const k = o.kontrol && typeof o.kontrol.t === 'number' ? o.kontrol : null;
-  const ilk = Math.min(...hamleler.map((h) => h.t), ...oduller.map((a) => a.t), simdi);
-  const t0 = k ? k.t : typeof o.katilis === 'number' ? Math.min(o.katilis, ilk) : ilk;
-  let bal = k ? Math.max(0, Math.min(300, Math.floor(+k.bakiye || 0))) : BASLANGIC;
-  const olay = [];
-  for (const h of hamleler) if (h.t >= t0 && h.t <= simdi + 10000) olay.push({ tur: 'h', t: h.t, h });
-  const goruldu = new Set();
-  for (const a of oduller) if (a.t >= t0 && a.t <= simdi + 10000 && Number.isInteger(a.p) && (a.p === pencereNo(a.t) || (a.p === pencereNo(a.t) - 1 && a.t - pencereNo(a.t) * ALTI_SAAT + TR_FARK < 120000)) && !goruldu.has(a.p)) { goruldu.add(a.p); olay.push({ tur: 'o', t: a.t }); }
-  olay.sort((a, b) => a.t - b.t);
-  let onceki = t0;
-  const doldur = (t) => { const n = Math.floor(t / SAAT) - Math.floor(onceki / SAAT); if (n > 0 && bal < TAVAN) bal = Math.min(TAVAN, bal + n); if (t > onceki) onceki = t; };
-  const gecerli = [];
-  for (const e of olay) {
-    doldur(e.t);
-    if (e.tur === 'o') { bal += ODUL; continue; }
-    const h = e.h, b = BOLGE[h.z];
+// Hamleler sunucuda kurallarla doğrulanır (bakiye, zaman, sahiplik). Burada yalnız listede olmayanları eleriz.
+let hamleListesi = [], cuzdanlar = {}, oylarListesi = [], benimDenemeler = new Set();
+function gecerliHamleler(simdi) {
+  const out = [];
+  for (const h of hamleListesi) {
+    const b = BOLGE[h.z];
     if (!b || typeof h.k !== 'string' || !Object.hasOwn(ogeler(h.z), h.k)) continue; // listede yoksa yok
-    if (!Number.isInteger(h.m) || h.m < b.taban || h.m > 999 || h.m > bal) continue;
+    if (!Number.isInteger(h.m) || h.m < b.taban || h.m > 100) continue;
+    if (typeof h.t !== 'number' || !Number.isFinite(h.t) || h.t < simdi - GUN2 || h.t > simdi + 10000) continue;
     if (b.tur === 'piksel' && !(Number.isInteger(h.x) && Number.isInteger(h.y) && h.x >= 0 && h.y >= 0 && h.x < DUVAR_G && h.y < DUVAR_Y)) continue;
-    if (b.tur === 'ithaf' && typeof h.hedef !== 'string') continue;
-    bal -= h.m; gecerli.push(h);
+    if (b.tur === 'ithaf' && (typeof h.hedef !== 'string' || h.hedef === h.uid || !Object.hasOwn(cuzdanlar, h.hedef))) continue;
+    out.push(h);
   }
-  doldur(simdi);
-  return { bakiye: bal, gecerli };
+  return out.sort((a, b) => a.t - b.t || (a.h < b.h ? -1 : 1));
 }
 
-function gecerliHamleler(oyuncular, simdi) {
-  const hepsi = [];
-  for (const [uid, o] of Object.entries(oyuncular)) {
-    if (!o || !Array.isArray(o.hamleler)) continue;
-    for (const h of cuzdanHesapla(o, simdi).gecerli) {
-      if (h.t < simdi - GUN2) continue;
-      if (h.z === 'ithaf' && (h.hedef === uid || !Object.hasOwn(oyuncular, h.hedef))) continue;
-      hepsi.push({ uid, z: h.z, k: h.k, m: h.m, t: h.t, h: String(h.h || ''), x: h.x, y: h.y, hedef: h.hedef });
-    }
-  }
-  return hepsi.sort((a, b) => a.t - b.t || (a.uid + a.h < b.uid + b.h ? -1 : 1));
-}
-
-function yayinHesapla(oyuncular, simdi) {
-  const hamleler = gecerliHamleler(oyuncular, simdi);
+function yayinHesapla(simdi) {
+  const hamleler = gecerliHamleler(simdi);
   const bolgeler = {};
   const olaylar = [];
   for (const z of Object.keys(BOLGE)) bolgeler[z] = { su: null, sira: [] };
@@ -936,29 +917,17 @@ function yayinHesapla(oyuncular, simdi) {
 }
 
 // =====================================================================
-// 3. Ortak veri (db), kimlik (user), kim burada (room)
+// 3. Sunucu (Firebase ya da demo), kimlik, kim burada
 // =====================================================================
-let db = null, kullanici = null, oda = null, benimId = null, yazabilir = false, yetkili = false, ben = null, mod = 'izleyici';
-let oyuncular = {};
-let yayin = yayinHesapla({}, Date.now());
-const isimler = {};
+let S = null, oda = null, benimId = null, yazabilir = false, yetkili = false, ben = null, mod = 'izleyici';
+let yayin = yayinHesapla(suan());
 const $ = (s) => document.querySelector(s);
 const ESC = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function duyuru(metin) { const d = $('#duyuru'); d.textContent = metin || ''; d.hidden = !metin; }
 let tostZ;
 function tost(m, sure = 3200) { const t = $('#tost'); t.textContent = m; t.hidden = false; clearTimeout(tostZ); tostZ = setTimeout(() => (t.hidden = true), sure); }
-const eskiOyuncu = () => !!(benimId && oyuncular[benimId]);
-
-async function isimCoz(ids) {
-  const eksik = ids.filter((i) => i && !(i in isimler));
-  if (!eksik.length || !kullanici || altyapi !== 'claude') return;
-  try {
-    const ps = await kullanici.profiles(eksik);
-    for (const i of eksik) isimler[i] = (ps && ps[i] && ps[i].name) || 'Biri';
-  } catch { for (const i of eksik) isimler[i] = 'Biri'; }
-  ciz(true);
-}
+const eskiOyuncu = () => !!(benimId && cuzdanlar[benimId]);
 const isim = (uid) => {
   const tc = yayin && yayin.bolgeler.tac && yayin.bolgeler.tac.su;
   const ad = isimYalin(uid);
@@ -966,18 +935,17 @@ const isim = (uid) => {
 };
 const isimYalin = (uid) => {
   if (uid === benimId) return 'Sen';
-  const ad = altyapi === 'claude' ? (isimler[uid] && isimler[uid] !== 'Biri' ? isimler[uid] : '') : String((oyuncular[uid] || {}).ad || '').slice(0, 24);
-  return ad || 'Biri';
+  return String((cuzdanlar[uid] || {}).ad || '').slice(0, 24) || 'Biri';
 };
 
-// =====================================================================
-// Altyapı: Firebase (herkese açık site), Claude sayfası ya da demo
-// =====================================================================
 const FB_SURUM = '10.12.2';
+const YONETICI_EPOSTA = 'batuhangelegen44@gmail.com';
 let altyapi = 'demo', HESAP = 'Google hesabınla', fb = null;
 const kisaAd = (ad) => { const p = String(ad || '').trim().split(/\s+/).filter(Boolean); return p.length ? (p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}.` : p[0]).slice(0, 24) : 'Komşu'; };
 const avatarYap = (ad, renk = '#cf3f93') => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="${renk}"/><text x="20" y="27" font-family="Arial" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">${String(ad || '?')[0].toUpperCase().replace(/[<&]/g, '')}</text></svg>`);
+const zamanMs = (v) => (v && typeof v.toMillis === 'function' ? v.toMillis() : typeof v === 'number' ? v : NaN);
 
+// ---------- Firebase ----------
 async function firebaseKur(cfg) {
   const kok = `https://www.gstatic.com/firebasejs/${FB_SURUM}`;
   const [U, A, F] = await Promise.all([import(`${kok}/firebase-app.js`), import(`${kok}/firebase-auth.js`), import(`${kok}/firebase-firestore.js`)]);
@@ -987,81 +955,192 @@ async function firebaseKur(cfg) {
   fb = { A, F, auth, fs };
   await new Promise((tamam) => { const birak = A.onAuthStateChanged(auth, () => { birak(); tamam(); }); });
   if (!auth.currentUser) { try { await A.signInAnonymously(auth); } catch { /* anonim kapalıysa yalnız izler */ } }
-  db = { collection: (ad) => ({
-    onSnapshot: (cb, hata) => F.onSnapshot(F.collection(fs, ad), cb, hata),
-    doc: (id) => ({ set: (v) => F.setDoc(F.doc(fs, ad, id), v) }),
-  }) };
+  // kim burada: herkes kendi satırını sunucu saatiyle yazar; buradan saat farkını da öğreniriz
   let rol = 'izleyici', esler = [];
   const dinleyen = [];
-  const nabiz = () => { const u = auth.currentUser; if (u) F.setDoc(F.doc(fs, 'cevrimici', u.uid), { rol, t: Date.now() }).catch(() => {}); };
+  const nabiz = () => { const u = auth.currentUser; if (u) F.setDoc(F.doc(fs, 'cevrimici', u.uid), { rol, t: F.serverTimestamp() }).catch(() => {}); };
   setInterval(nabiz, 30000);
   addEventListener('pagehide', () => { const u = auth.currentUser; if (u) F.deleteDoc(F.doc(fs, 'cevrimici', u.uid)).catch(() => {}); });
   F.onSnapshot(F.query(F.collection(fs, 'cevrimici'), F.orderBy('t', 'desc'), F.limit(300)), (snap) => {
-    const sinir = Date.now() - 75000;
-    esler = snap.docs.map((d) => d.data()).filter((x) => x && x.t > sinir).map((x) => ({ presence: { rol: x.rol } }));
+    const u = auth.currentUser;
+    const ben = u && snap.docs.find((d) => d.id === u.uid && !d.metadata.hasPendingWrites);
+    if (ben) { const t = zamanMs(ben.data().t); if (Number.isFinite(t) && Math.abs(Date.now() - t - saatFarki) > 1500) saatFarki = Date.now() - t - 150; }
+    const sinir = suan() - 75000;
+    esler = snap.docs.map((d) => d.data({ serverTimestamps: 'estimate' })).filter((x) => x && zamanMs(x.t) > sinir).map((x) => ({ presence: { rol: x.rol } }));
     dinleyen.forEach((f) => f(esler));
   }, () => {});
   oda = { presence: async (p) => { rol = p && p.rol === 'oyuncu' ? 'oyuncu' : 'izleyici'; nabiz(); }, peers: () => esler, onPeers: (f) => { dinleyen.push(f); return () => {}; } };
+  S = firebaseSunucu();
 }
 function fbKimlik() {
   const u = fb && fb.auth.currentUser;
   if (!u || u.isAnonymous) return null;
   const ad = kisaAd(u.displayName || (u.email || '').split('@')[0]);
-  return { id: u.uid, name: ad, avatarUrl: u.photoURL || avatarYap(ad) };
+  return { id: u.uid, name: ad, avatarUrl: u.photoURL || avatarYap(ad), eposta: u.email || '' };
+}
+function firebaseSunucu() {
+  const { F, fs } = fb;
+  let denemeBirak = null;
+  const cuzdanRef = () => F.doc(fs, 'cuzdan', benimId);
+  return {
+    dinle(degisti, hata) {
+      F.onSnapshot(F.query(F.collection(fs, 'hamle'), F.where('t', '>', F.Timestamp.fromMillis(Date.now() - GUN2)), F.orderBy('t')), (snap) => {
+        hamleListesi = snap.docs.map((d) => { const x = d.data({ serverTimestamps: 'estimate' }); return { h: d.id, uid: x.uid, z: x.z, k: x.k, m: x.m, t: zamanMs(x.t), x: x.x, y: x.y, hedef: x.hedef }; });
+        degisti(snap.metadata.fromCache);
+      }, hata);
+      F.onSnapshot(F.collection(fs, 'cuzdan'), (snap) => {
+        cuzdanlar = Object.fromEntries(snap.docs.map((d) => { const x = d.data({ serverTimestamps: 'estimate' }); return [d.id, { ad: String(x.ad || '').slice(0, 24), bakiye: Number.isInteger(x.bakiye) ? x.bakiye : 0, dolum: zamanMs(x.dolum) }]; }));
+        degisti(snap.metadata.fromCache);
+      }, hata);
+      F.onSnapshot(F.query(F.collection(fs, 'oy'), F.where('t', '>', F.Timestamp.fromMillis(Date.now() - 6 * SAAT))), (snap) => {
+        oylarListesi = snap.docs.map((d) => { const x = d.data({ serverTimestamps: 'estimate' }); return { uid: x.uid, a: x.a, s: x.s, t: zamanMs(x.t) }; });
+        degisti(snap.metadata.fromCache);
+      }, () => {});
+    },
+    benimleDinle(uid) {
+      if (denemeBirak) { denemeBirak(); denemeBirak = null; }
+      benimDenemeler = new Set();
+      if (uid) denemeBirak = F.onSnapshot(F.query(F.collection(fs, 'deneme'), F.where('uid', '==', uid)), (snap) => { benimDenemeler = new Set(snap.docs.map((d) => d.data().p)); ciz(true); }, () => {});
+    },
+    async cuzdanHazirla(ad) {
+      const v = await F.getDoc(cuzdanRef());
+      if (!v.exists()) await F.setDoc(cuzdanRef(), { ad, bakiye: BASLANGIC, dolum: F.serverTimestamp() });
+      else if (v.data().ad !== ad) await this.dolum(ad);
+    },
+    async dolum(ad) {
+      await F.runTransaction(fs, async (tx) => {
+        const v = await tx.get(cuzdanRef()); if (!v.exists()) return;
+        const c = v.data(), b = c.bakiye, d = zamanMs(c.dolum);
+        const saat = Math.floor((suan() - 90000) / SAAT) - Math.floor(d / SAAT);
+        const yeni = b < TAVAN && saat > 0 ? Math.min(TAVAN, b + saat) : b;
+        if (yeni === b && (!ad || ad === c.ad)) return;
+        tx.update(cuzdanRef(), { bakiye: yeni, dolum: F.serverTimestamp(), ...(ad ? { ad } : {}) });
+      });
+    },
+    async harca(h) {
+      await this.dolum().catch(() => {});
+      const hRef = F.doc(F.collection(fs, 'hamle'));
+      await F.runTransaction(fs, async (tx) => {
+        const v = await tx.get(cuzdanRef());
+        if (!v.exists()) throw Object.assign(new Error('cüzdan yok'), { code: 'cuzdan-yok' });
+        const b = v.data().bakiye;
+        if (b < h.m) throw Object.assign(new Error('yetersiz'), { code: 'yetersiz' });
+        tx.set(hRef, { uid: benimId, z: h.z, k: h.k, m: h.m, t: F.serverTimestamp(), ...(Number.isInteger(h.x) ? { x: h.x, y: h.y } : {}), ...(h.hedef ? { hedef: h.hedef } : {}) });
+        tx.update(cuzdanRef(), { bakiye: b - h.m, son: hRef.id, ...(b >= TAVAN ? { dolum: F.serverTimestamp() } : {}) });
+      });
+    },
+    async quizBaslat(p) {
+      const q = await F.getDoc(F.doc(fs, 'sorular', String(p)));
+      if (!q.exists()) return { durum: 'yok' };
+      try { await F.setDoc(F.doc(fs, 'deneme', `${benimId}_${p}`), { uid: benimId, p, t: F.serverTimestamp() }); }
+      catch { return { durum: 'kullanildi' }; }
+      benimDenemeler.add(p);
+      return { durum: 'tamam', sorular: q.data().sorular };
+    },
+    async quizBitir(p, cevaplar) {
+      const oRef = F.doc(fs, 'odul', `${benimId}_${p}`);
+      try {
+        await F.runTransaction(fs, async (tx) => {
+          const v = await tx.get(cuzdanRef()); const b = v.data().bakiye;
+          tx.set(oRef, { uid: benimId, p, cevaplar, t: F.serverTimestamp() });
+          tx.update(cuzdanRef(), { bakiye: b + ODUL, odul: oRef.id, ...(b >= TAVAN ? { dolum: F.serverTimestamp() } : {}) });
+        });
+        return true;
+      } catch (e) { if (e && e.code === 'permission-denied') return false; throw e; }
+    },
+    async oyVer(a, sec) { await F.setDoc(F.doc(fs, 'oy', `${a}_${benimId}`), { uid: benimId, a, s: sec, t: F.serverTimestamp() }); },
+    yoneticiMi() { return !!(ben && ben.eposta && ben.eposta.toLowerCase() === YONETICI_EPOSTA); },
+    async sonHazirTur() {
+      const q = await F.getDocs(F.query(F.collection(fs, 'sorular'), F.orderBy(F.documentId(), 'desc'), F.limit(1)));
+      return q.empty ? null : +q.docs[0].id;
+    },
+    async sorulariHazirla(gun) {
+      const r = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
+      let p0 = pencereNo(suan());
+      if ((await F.getDoc(F.doc(fs, 'sorular', String(p0)))).exists()) p0++;
+      const turlar = [];
+      for (let p = p0; p < pencereNo(suan()) + gun * 4 + 1; p++) turlar.push(p);
+      for (let i = 0; i < turlar.length; i += 200) {
+        const b = F.writeBatch(fs);
+        for (const p of turlar.slice(i, i + 200)) {
+          const set = soruSeti(r);
+          b.set(F.doc(fs, 'sorular', String(p)), { sorular: set.map((q) => ({ soru: q.soru, sec: q.sec })) });
+          b.set(F.doc(fs, 'anahtar', String(p)), { cevaplar: set.map((q) => q.dogru) });
+        }
+        await b.commit();
+      }
+      return turlar.length;
+    },
+  };
 }
 
+// ---------- Demo: sahte komşular, her şey bu tarayıcıda ----------
 function demoKur() {
   const KOMSU = [{ id: 'd_remzi', ad: 'Çaycı Remzi' }, { id: 'd_pamuk', ad: 'Pamuk Teyze' }, { id: 'd_sinan', ad: 'Bilgisayarcı Sinan' }];
-  const veri = {};
-  const sayac = {};
-  const yeniKomsu = (k) => { sayac[k.id] = (sayac[k.id] || 0) + 1; const id = `${k.id}_${sayac[k.id]}`; veri[id] = { ad: k.ad, kontrol: { t: Date.now() - 1000, bakiye: 60 }, hamleler: [] }; return id; };
-  const aktif = {};
-  for (const k of KOMSU) aktif[k.id] = yeniKomsu(k);
-  try { const b = JSON.parse(localStorage.getItem('kk-demo-ben')); if (b && typeof b === 'object') veri.d_sen = b; } catch { /* özel pencere */ }
-  const dinleyen = [];
-  const snap = () => ({ metadata: { fromCache: false }, docs: Object.entries(veri).map(([id, d]) => ({ id, data: () => structuredClone(d) })) });
-  const yay = () => dinleyen.forEach((f) => f(snap()));
-  db = { collection: () => ({
-    onSnapshot(f) { dinleyen.push(f); setTimeout(() => f(snap()), 0); return () => {}; },
-    doc: (id) => ({ async set(v) { veri[id] = structuredClone(v); if (id === 'd_sen') { try { localStorage.setItem('kk-demo-ben', JSON.stringify(v)); } catch { /* özel pencere */ } } yay(); } }),
-  }) };
+  const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
+  const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* özel pencere */ } };
+  for (const k of KOMSU) cuzdanlar[k.id] = { ad: k.ad, bakiye: 9999, dolum: suan() };
+  const benimki = oku('kk-demo-cuzdan', null);
+  if (benimki) cuzdanlar.d_sen = benimki;
+  benimDenemeler = new Set(oku('kk-demo-deneme', []));
+  let degisti = () => {};
+  const kimlik = () => Math.random().toString(36).slice(2, 12);
+  const kaydet = () => { yaz('kk-demo-cuzdan', cuzdanlar.d_sen); yaz('kk-demo-deneme', [...benimDenemeler].slice(-8)); };
+  const acik = {};
+  S = {
+    dinle(f) { degisti = f; setTimeout(() => f(false), 0); },
+    benimleDinle() {},
+    async cuzdanHazirla(ad) { if (!cuzdanlar.d_sen) { cuzdanlar.d_sen = { ad, bakiye: BASLANGIC, dolum: suan() }; kaydet(); degisti(false); } },
+    async dolum() { const c = cuzdanlar.d_sen; if (!c) return; const saat = Math.floor(suan() / SAAT) - Math.floor(c.dolum / SAAT); if (c.bakiye < TAVAN && saat > 0) { c.bakiye = Math.min(TAVAN, c.bakiye + saat); c.dolum = suan(); } },
+    async harca(h) {
+      await this.dolum(); const c = cuzdanlar.d_sen;
+      if (!c || c.bakiye < h.m) throw Object.assign(new Error('yetersiz'), { code: 'yetersiz' });
+      if (c.bakiye >= TAVAN) c.dolum = suan();
+      c.bakiye -= h.m;
+      hamleListesi.push({ h: kimlik(), uid: 'd_sen', ...h, t: suan() });
+      kaydet(); degisti(false);
+    },
+    async quizBaslat(p) {
+      if (benimDenemeler.has(p)) return { durum: 'kullanildi' };
+      benimDenemeler.add(p); kaydet();
+      const set = soruSeti(seedRng('tur' + p));
+      acik[p] = set.map((q) => q.dogru);
+      return { durum: 'tamam', sorular: set.map((q) => ({ soru: q.soru, sec: q.sec })) };
+    },
+    async quizBitir(p, cevaplar) {
+      const ok = JSON.stringify(acik[p]) === JSON.stringify(cevaplar);
+      if (ok) { const c = cuzdanlar.d_sen; if (c.bakiye >= TAVAN) c.dolum = suan(); c.bakiye += ODUL; kaydet(); degisti(false); }
+      return ok;
+    },
+    async oyVer(a, sec) { oylarListesi = oylarListesi.filter((v) => !(v.a === a && v.uid === 'd_sen')); oylarListesi.push({ uid: 'd_sen', a, s: sec, t: suan() }); degisti(false); },
+    yoneticiMi() { return false; },
+  };
   oda = { presence: async () => {}, peers: () => [1, 2, 3, 4].map((i) => ({ presence: { rol: i < 4 ? 'oyuncu' : 'izleyici' } })), onPeers: () => () => {} };
   const BOLGELER = ['fal', 'derbi', 'derbi', 'ikram', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'gok', 'anons', 'cark', 'kumbara', 'kumbara', 'radyo', 'radyo', 'c1', 'c2', 'kenar', 'efekt', 'bant', 'tema', 'soz', 'piksel', 'piksel', 'piksel', 'anket', 'maskot', 'afis', 'ekran', 'tac', 'ithaf'];
   const hamle = () => {
     const k = KOMSU[Math.floor(Math.random() * KOMSU.length)];
-    let id = aktif[k.id];
-    if (cuzdanHesapla(veri[id], Date.now()).bakiye < 25) id = aktif[k.id] = yeniKomsu(k);
     const z = BOLGELER[Math.floor(Math.random() * BOLGELER.length)];
     const sec = Object.keys(ogeler(z));
     const f = fiyatlar(z);
     const ek = {};
     if (z === 'piksel') { ek.x = Math.floor(Math.random() * DUVAR_G); ek.y = Math.floor(Math.random() * DUVAR_Y); }
-    if (z === 'ithaf') { const kim = Object.keys(veri).filter((u) => u !== id); if (!kim.length) return; ek.hedef = kim[Math.floor(Math.random() * kim.length)]; }
+    if (z === 'ithaf') { const kim = Object.keys(cuzdanlar).filter((u) => u !== k.id); ek.hedef = kim[Math.floor(Math.random() * kim.length)]; }
     if (z === 'ekran' && yayin.bolgeler.ekran.su) return;
     const m = z === 'piksel' || z === 'cark' || z === 'fal' ? BOLGE[z].taban : z === 'derbi' ? [1, 1, 2, 3][Math.floor(Math.random() * 4)] : z === 'kumbara' ? [1, 3, 5][Math.floor(Math.random() * 3)] : (f.sira && Math.random() < .7 ? f.sira : f.hemen);
-    veri[id].hamleler.push({ h: Math.random().toString(36).slice(2, 10), z, k: sec[Math.floor(Math.random() * sec.length)], m, t: Date.now(), ...ek });
-    yay();
+    hamleListesi.push({ h: kimlik(), uid: k.id, z, k: sec[Math.floor(Math.random() * sec.length)], m, t: suan(), ...ek });
+    degisti(false);
   };
   [600, 1200, 1800, 2400, 3000, 3600, 4200].forEach((t) => setTimeout(hamle, t));
   (function dongu() { setTimeout(() => { hamle(); dongu(); }, 12000 + Math.random() * 20000); })();
 }
 
 async function kimlikYenile() {
-  if (altyapi === 'claude') {
-    if (kullanici) {
-      benimId = await kullanici.id();
-      const can = await kullanici.can('data.write');
-      yetkili = !!benimId && can !== false && !!db;
-      try { ben = await kullanici.me(); } catch { ben = null; }
-    }
-  } else if (altyapi === 'firebase') {
-    ben = fbKimlik(); benimId = ben ? ben.id : null; yetkili = !!ben;
-  } else {
-    benimId = 'd_sen'; yetkili = true;
-    ben = { id: 'd_sen', name: 'Sen', avatarUrl: avatarYap('S') };
-  }
+  if (altyapi === 'firebase') { ben = fbKimlik(); benimId = ben ? ben.id : null; yetkili = !!ben; }
+  else { benimId = 'd_sen'; yetkili = true; ben = { id: 'd_sen', name: 'Sen', avatarUrl: avatarYap('S') }; }
+  if (S) S.benimleDinle(benimId);
+  $('#yonetim-ac').hidden = !(S && S.yoneticiMi && S.yoneticiMi());
 }
-const girisMumkun = () => altyapi !== 'claude' || yetkili;
+const girisMumkun = () => true;
 async function hesapGiris() {
   if (altyapi !== 'firebase' || fbKimlik()) return true;
   const { A, auth } = fb;
@@ -1086,31 +1165,16 @@ async function baglan() {
   if (cfg && cfg.apiKey && cfg.projectId) {
     altyapi = 'firebase'; HESAP = 'Google hesabınla';
     try { await firebaseKur(cfg); } catch { altyapi = 'demo'; duyuru('Canlı mahalleye bağlanılamadı; demo modunda açıldı.'); }
-  } else if (window.claude && typeof window.claude.use === 'function') {
-    altyapi = 'claude'; HESAP = 'Claude hesabınla';
-    [db, kullanici, oda] = await Promise.all([claude.use('db'), claude.use('user'), claude.use('room')]);
   } else altyapi = 'demo';
   if (altyapi === 'demo') { HESAP = 'bu tarayıcıda'; demoKur(); }
   await kimlikYenile();
-  if (!db) {
-    yetkili = false;
-    modUygula('izleyici');
-    duyuru('Canlı yayına bağlanılamadı. Şu an kanalın kapalı hâlini görüyorsun.');
-    return;
-  }
   let kayitli = null;
   try { kayitli = localStorage.getItem('kk-mod'); } catch { /* özel pencere */ }
   modUygula(kayitli === 'oyuncu' && yetkili ? 'oyuncu' : 'izleyici');
+  if (yetkili && ben && altyapi === 'firebase') S.cuzdanHazirla(ben.name).catch(() => {});
   if (!kayitli) girisAc();
   const zaman = setTimeout(() => duyuru('Yayına bağlanılamadı; gördüğün durum eski olabilir.'), 10000);
-  db.collection('oyuncu').onSnapshot((snap) => {
-    if (!snap.metadata.fromCache) clearTimeout(zaman);
-    const yeni = {};
-    for (const d of snap.docs) yeni[d.id] = d.data();
-    oyuncular = yeni;
-    isimCoz(Object.keys(yeni));
-    ciz(true);
-  }, (e) => { clearTimeout(zaman); duyuru(e && e.code === 'revoked' ? 'Bu sayfaya erişimin değişti.' : 'Yayın akışı kesildi. Sayfayı daha sonra yeniden aç.'); });
+  S.dinle((onbellek) => { if (!onbellek) clearTimeout(zaman); ciz(true); }, () => { clearTimeout(zaman); duyuru('Yayın akışı kesildi. Sayfayı daha sonra yeniden aç.'); });
   if (oda) {
     oda.presence({ rol: mod }).catch(() => {});
     const say = () => {
@@ -1129,10 +1193,10 @@ function modUygula(m) {
   document.body.classList.toggle('izleyici', !yazabilir);
   $('#cuzdan').hidden = !yazabilir;
   $('#quiz-ac').hidden = !yazabilir;
-  $('#giris-ac').hidden = yazabilir || !db;
+  $('#giris-ac').hidden = yazabilir;
   if (yazabilir && ben) $('#avatar').src = ben.avatarUrl;
   const demo = altyapi === 'demo' ? 'Demo modu: sahte komşularla oynuyorsun, tokenların yalnız bu tarayıcıda saklanır. ' : '';
-  duyuru(db && !yazabilir ? demo + (eskiOyuncu() && yetkili ? `Anonim izliyorsun. Hesabın, lakabın ve tokenların duruyor; kaldığın yerden devam etmek için sağ üstteki “Giriş yap” düğmesine bas.` : girisMumkun() ? `Anonim izliyorsun: yayını canlı görürsün, kumandaya dokunamazsın. Oynamak için sağ üstteki “Giriş yap” düğmesine bas; şifre yok, ${HESAP} girersin.` : 'Anonim izliyorsun: yayını canlı görürsün. Kumandaya dokunmak için sayfanın sahibinin seni “Katkıda bulunan” olarak eklemesi gerekir.') : demo);
+  duyuru(!yazabilir ? demo + (eskiOyuncu() && yetkili ? 'Anonim izliyorsun. Hesabın ve tokenların duruyor; kaldığın yerden devam etmek için sağ üstteki “Giriş yap” düğmesine bas.' : `Anonim izliyorsun: yayını canlı görürsün, kumandaya dokunamazsın. Oynamak için sağ üstteki “Giriş yap” düğmesine bas; şifre yok, ${HESAP} girersin.`) : demo);
   if (oda) oda.presence({ rol: mod }).catch(() => {});
   ciz(true);
 }
@@ -1143,18 +1207,16 @@ function girisAc() {
   d.innerHTML = `<div class="giris-ic"><h2 id="giris-baslik">${geri ? `Tekrar hoş geldin${ben && ben.name && ben.name !== 'Sen' ? ', ' + ESC(ben.name) : ''}` : 'Kumandaya geçiyor musun?'}</h2>
     <p>${geri ? `Cüzdanında ${bakiye()} token seni bekliyor. Kaldığın yerden devam etmek için aşağıdaki düğmeye bas.` : 'Giriş yapan token atar, yayını değiştirir. Anonim izleyen her şeyi canlı görür ama kumandaya dokunamaz.'}</p>
     <p class="kucuk">${altyapi === 'demo' ? 'Demo modu: giriş bu tarayıcıda tutulur, komşular sahtedir.' : `Şifre yok: giriş ${HESAP} yapılır. Mahallede Google hesabındaki adınla görünürsün (adın ve soyadının baş harfi). Aynı hesapla hangi cihazdan girersen gir, tokenların seninle gelir. “Çıkış” hiçbir şeyini silmez.`}</p>
-    ${girisMumkun() ? `${ben ? `<div class="kimlik"><img alt="" src="${ESC(ben.avatarUrl || '')}"><div><b id="g-ad"></b><div class="kucuk">${altyapi === 'demo' ? 'Demo oyuncusu' : `${HESAP} giriş yapacaksın.`}</div></div></div>` : ''}
-`
-      : '<p class="kucuk">Bu hesapla kumandaya dokunma yetkin yok. Sayfanın sahibinden seni “Katkıda bulunan” olarak eklemesini iste; o zamana kadar anonim izleyebilirsin.</p>'}
-    <div class="giris-eylem"><button class="g-oyna" id="g-oyna" ${girisMumkun() ? '' : 'disabled'}>${geri ? 'Kaldığım yerden devam et' : altyapi === 'firebase' && !ben ? 'Google ile giriş yap ve oyna' : 'Giriş yap ve oyna'}</button><button class="g-izle" id="g-izle">Anonim izle</button></div></div>`;
+    ${ben ? `<div class="kimlik"><img alt="" src="${ESC(ben.avatarUrl || '')}"><div><b id="g-ad"></b><div class="kucuk">${altyapi === 'demo' ? 'Demo oyuncusu' : `${HESAP} giriş yapacaksın.`}</div></div></div>` : ''}
+    <div class="giris-eylem"><button class="g-oyna" id="g-oyna">${geri ? 'Kaldığım yerden devam et' : altyapi === 'firebase' && !ben ? 'Google ile giriş yap ve oyna' : 'Giriş yap ve oyna'}</button><button class="g-izle" id="g-izle">Anonim izle</button></div></div>`;
   const ad = d.querySelector('#g-ad'); if (ad) ad.textContent = (ben && ben.name) || 'Hesabın';
   d.querySelector('#g-izle').onclick = () => { modKaydet('izleyici'); modUygula('izleyici'); d.close(); };
   d.querySelector('#g-oyna').onclick = async () => {
     const btn = d.querySelector('#g-oyna'); btn.disabled = true;
     if (!(await hesapGiris())) { btn.disabled = false; return; }
+    try { await S.cuzdanHazirla(ben.name); }
+    catch { tost('Cüzdanın açılamadı, biraz sonra yeniden dene.'); btn.disabled = false; return; }
     modKaydet('oyuncu'); modUygula('oyuncu');
-    const kayit = oyuncular[benimId] || {};
-    if (!oyuncular[benimId] || (altyapi !== 'claude' && ben && kayit.ad !== ben.name)) { const ok = await benimiYaz((o) => { delete o.lakap; }); if (!ok) { modKaydet('izleyici'); modUygula('izleyici'); btn.disabled = false; return; } }
     d.close(); tost(`Hoş geldin${ben && ben.name && ben.name !== 'Sen' ? ', ' + ben.name : ''}. Cüzdanında ${bakiye()} token var.`);
   };
   if (!d.open) d.showModal();
@@ -1164,57 +1226,48 @@ document.querySelector('.tac-ikon').innerHTML = tacSvg();
 document.querySelector('.tac-buyuk').innerHTML = tacSvg();
 $('#cikis').onclick = async () => { modKaydet('izleyici'); await hesapCikis(); modUygula('izleyici'); tost('Çıkış yaptın. Hesabın ve tokenların duruyor; geri dönmek için sağ üstteki “Giriş yap”a bas.', 7000); };
 
+// Yönetim: hızlı soruları sunucuda hazırlar (cevaplar yalnız sunucuda durur)
+$('#yonetim-ac').onclick = async () => {
+  const d = $('#quiz');
+  d.innerHTML = `<div class="giris-ic"><h2 id="quiz-baslik">Yönetim</h2><p id="y-durum">Hazır turlar kontrol ediliyor…</p>
+    <p class="kucuk">Hızlı soruların cevapları yalnız sunucuda saklanır; oyuncular sayfanın kodundan göremez. Her tur için yeni sorular rastgele üretilir.</p>
+    <div class="giris-eylem"><button class="g-oyna" id="y-30">30 günlük soruları hazırla</button><button class="g-izle" id="y-kapat">Kapat</button></div></div>`;
+  d.querySelector('#y-kapat').onclick = () => d.close();
+  const durum = d.querySelector('#y-durum');
+  const goster = async () => { try { const son = await S.sonHazirTur(); durum.textContent = son != null && son >= pencereNo(suan()) ? `Sorular ${new Date(son * ALTI_SAAT - TR_FARK).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' })} ${saatYaz(son * ALTI_SAAT - TR_FARK)} turuna kadar hazır.` : 'Şu an hazır soru yok; oyuncular hızlı soruları açamaz.'; } catch { durum.textContent = 'Durum okunamadı.'; } };
+  d.querySelector('#y-30').onclick = async (e) => { e.target.disabled = true; durum.textContent = 'Hazırlanıyor…'; try { const n = await S.sorulariHazirla(30); tost(`${n} tur hazırlandı.`); } catch { tost('Hazırlanamadı. Yönetici hesabıyla girdiğinden emin ol.'); } await goster(); e.target.disabled = false; };
+  d.showModal(); goster();
+};
+
 // =====================================================================
 // 4. Jeton atma
 // =====================================================================
-function benimDoc() { return oyuncular[benimId] || { hamleler: [] }; }
-function bakiye() { return cuzdanHesapla(benimDoc(), Date.now()).bakiye; }
-const sonrakiDolum = () => Math.ceil((Date.now() + 1) / SAAT) * SAAT;
-const sonrakiTur = () => (pencereNo(Date.now()) + 1) * ALTI_SAAT - TR_FARK;
-const quizHakki = () => !((benimDoc().denemeler || []).includes(pencereNo(Date.now())));
-let yaziyor = false;
-async function benimiYaz(fn) {
-  if (yaziyor) return false;
-  yaziyor = true;
-  try {
-    const o = structuredClone(benimDoc());
-    if (typeof o.katilis !== 'number' && !o.kontrol) o.katilis = Date.now();
-    fn(o);
-    const sinir = Date.now() - GUN2;
-    const eski = (x) => x && typeof x.t === 'number' && x.t < sinir;
-    if ((o.hamleler || []).some(eski) || (o.oduller || []).some(eski)) {
-      // 48 saatten eski kayıtları özetle: o anki bakiyeyi kontrol noktası olarak yaz, eskileri at
-      const gecmis = { ...o, hamleler: (o.hamleler || []).filter(eski), oduller: (o.oduller || []).filter(eski) };
-      o.kontrol = { t: sinir, bakiye: cuzdanHesapla(gecmis, sinir).bakiye };
-      o.hamleler = (o.hamleler || []).filter((x) => !eski(x));
-      o.oduller = (o.oduller || []).filter((x) => !eski(x));
-      delete o.katilis;
-    }
-    o.hamleler = (o.hamleler || []).slice(-200);
-    o.denemeler = (o.denemeler || []).slice(-8);
-    o.oylar = (o.oylar || []).slice(-20);
-    delete o.plan;
-    if (altyapi !== 'claude' && ben && ben.name) o.ad = ben.name;
-    await db.collection('oyuncu').doc(benimId).set(o);
-    return true;
-  } catch (e) {
-    tost(e && (e.code === 'invalid_argument' || e.code === 'permission-denied') ? 'Kumandaya dokunma yetkin yok.' : 'Jeton atılamadı, birazdan yeniden dene.');
-    return false;
-  } finally { yaziyor = false; }
+function bakiye() {
+  const c = cuzdanlar[benimId];
+  if (!c) return BASLANGIC;
+  let b = c.bakiye;
+  if (b < TAVAN && Number.isFinite(c.dolum)) b = Math.min(TAVAN, b + Math.max(0, Math.floor((suan() - 90000) / SAAT) - Math.floor(c.dolum / SAAT)));
+  return b;
 }
+const sonrakiDolum = () => Math.ceil((suan() + 1) / SAAT) * SAAT;
+const sonrakiTur = () => (pencereNo(suan()) + 1) * ALTI_SAAT - TR_FARK;
+const quizHakki = () => !benimDenemeler.has(pencereNo(suan()));
+let yaziyor = false;
 function fiyatlar(z) {
   const su = yayin.bolgeler[z].su;
   const taban = BOLGE[z].taban;
   return { sira: su ? taban : null, hemen: su ? Math.max(taban, su.m + 1) : taban };
 }
 async function jetonAt(z, k, m, ek = {}) {
-  if (!yazabilir) return;
+  if (!yazabilir || yaziyor) return;
   if (m > bakiye()) { yetmiyor(m); return; }
-  const ok = await benimiYaz((o) => {
-    o.hamleler = o.hamleler || [];
-    o.hamleler.push({ h: Math.random().toString(36).slice(2, 10), z, k, m, t: Date.now(), ...ek });
-  });
-  if (ok) { $('#kumanda').close(); ses.jeton(); tost(`${m} token atıldı.`); }
+  yaziyor = true;
+  try {
+    await S.harca({ z, k, m, ...ek });
+    $('#kumanda').close(); ses.jeton(); tost(`${m} token atıldı.`);
+  } catch (e) {
+    tost(e && e.code === 'yetersiz' ? 'Cüzdanın yetmiyor.' : e && e.code === 'permission-denied' ? 'Sunucu bu hamleyi kabul etmedi. Sayfayı yenileyip tekrar dene.' : 'Jeton atılamadı, birazdan yeniden dene.');
+  } finally { yaziyor = false; }
 }
 
 // =====================================================================
@@ -1272,8 +1325,7 @@ function yetmiyor(gereken) {
 }
 
 // Hızlı sorular: 6 saatte bir tur, 5 soru, soru başına 10 saniye, hepsi doğruysa +5
-function turSorulari(p) {
-  const r = seedRng('tur' + p);
+function soruSeti(r) {
   const cikti = [], gorulen = new Set();
   while (cikti.length < SORU_SAYISI) {
     const q = soruUret(r);
@@ -1284,30 +1336,37 @@ function turSorulari(p) {
   return cikti;
 }
 let quizZaman = null;
+function quizMesaj(baslik, metin, dugme = 'Kapat') {
+  const d = $('#quiz');
+  d.innerHTML = `<div class="giris-ic"><h2 id="quiz-baslik"></h2><p id="q-metin"></p><div class="giris-eylem"><button class="g-izle" id="q-kapat"></button></div></div>`;
+  d.querySelector('#quiz-baslik').textContent = baslik; d.querySelector('#q-metin').textContent = metin; d.querySelector('#q-kapat').textContent = dugme;
+  d.querySelector('#q-kapat').onclick = () => d.close();
+  if (!d.open) d.showModal();
+}
 function quizAc() {
   if (!yazabilir) return;
   const d = $('#quiz');
-  const p = pencereNo(Date.now());
+  const p = pencereNo(suan());
   clearInterval(quizZaman);
-  if (!quizHakki()) {
-    d.innerHTML = `<div class="giris-ic"><h2 id="quiz-baslik">Bu tur bitti</h2><p>Bu turun sorularını kullandın. Yeni sorular ${saatYaz(sonrakiTur())}’de gelir.</p><div class="giris-eylem"><button class="g-izle" id="q-kapat">Kapat</button></div></div>`;
-    d.querySelector('#q-kapat').onclick = () => d.close();
-    if (!d.open) d.showModal(); return;
-  }
+  if (!quizHakki()) { quizMesaj('Bu tur bitti', `Bu turun sorularını kullandın. Yeni sorular ${saatYaz(sonrakiTur())}’de gelir.`); return; }
   d.innerHTML = `<div class="giris-ic"><h2 id="quiz-baslik">Hızlı sorular</h2>
     <p>${SORU_SAYISI} hızlı soru, her biri için yalnız ${SORU_SURE} saniye. Hepsini doğru bilirsen cüzdanına <b>+${ODUL} token</b> eklenir.</p>
-    <p class="kucuk">Her 6 saatte bir tur gelir ve her tur için tek hakkın var. Başladıktan sonra pencereyi kapatırsan bu turu kaybedersin.</p>
+    <p class="kucuk">Her 6 saatte bir tur gelir ve her tur için tek hakkın var. Cevapları sunucu kontrol eder; sonucu en sonda öğrenirsin. Başladıktan sonra pencereyi kapatırsan bu turu kaybedersin.</p>
     <div class="giris-eylem"><button class="g-oyna" id="q-basla">Başla</button><button class="g-izle" id="q-kapat">Sonra</button></div></div>`;
   d.querySelector('#q-kapat').onclick = () => d.close();
   d.querySelector('#q-basla').onclick = async () => {
     const btn = d.querySelector('#q-basla'); btn.disabled = true;
-    const ok = await benimiYaz((o) => { o.denemeler = [...(o.denemeler || []), p]; });
-    if (!ok) { btn.disabled = false; return; }
-    soruGoster(turSorulari(p), 0, p);
+    let r;
+    try { r = await S.quizBaslat(p); } catch { r = { durum: 'hata' }; }
+    if (r.durum === 'yok') { quizMesaj('Sorular hazır değil', 'Bu turun soruları henüz hazırlanmadı. Biraz sonra yeniden dene.'); return; }
+    if (r.durum === 'kullanildi') { quizMesaj('Bu tur bitti', `Bu turun sorularını kullandın. Yeni sorular ${saatYaz(sonrakiTur())}’de gelir.`); return; }
+    if (r.durum !== 'tamam') { quizMesaj('Bağlantı sorunu', 'Sorular alınamadı. Biraz sonra yeniden dene.'); return; }
+    ciz(true);
+    soruGoster(r.sorular, 0, p, []);
   };
   if (!d.open) d.showModal();
 }
-function soruGoster(sorular, i, p) {
+function soruGoster(sorular, i, p, cevaplar) {
   const d = $('#quiz');
   if (!d.open) return;
   const q = sorular[i];
@@ -1317,33 +1376,30 @@ function soruGoster(sorular, i, p) {
     <div class="q-secenek">${q.sec.map((x, j) => `<button data-j="${j}"></button>`).join('')}</div></div>`;
   d.querySelector('.q-soru').textContent = q.soru;
   d.querySelectorAll('.q-secenek button').forEach((b, j) => { b.textContent = q.sec[j]; });
-  const bas = Date.now();
+  const bas = performance.now();
   let bitti = false;
-  const bitir = (secim) => {
+  const sec = (secim, dugme) => {
     if (bitti) return; bitti = true; clearInterval(quizZaman);
-    const dogru = secim === q.dogru;
-    d.querySelectorAll('.q-secenek button').forEach((b) => { b.disabled = true; if (b.textContent === q.dogru) b.classList.add('q-dogru'); else if (b.textContent === secim) b.classList.add('q-yanlis'); });
-    if (dogru && i + 1 < sorular.length) { setTimeout(() => soruGoster(sorular, i + 1, p), 650); return; }
+    d.querySelectorAll('.q-secenek button').forEach((b) => { b.disabled = true; });
+    if (secim == null) { quizMesaj('Süre doldu', `5 saniyede cevap vermen gerekiyordu. Bu tur kaçtı; yeni sorular ${saatYaz(sonrakiTur())}’de.`); return; }
+    if (dugme) dugme.classList.add('q-secili');
+    const yeni = [...cevaplar, secim];
+    if (i + 1 < sorular.length) { setTimeout(() => soruGoster(sorular, i + 1, p, yeni), 350); return; }
     setTimeout(async () => {
-      if (!dogru) {
-        d.innerHTML = `<div class="giris-ic"><h2 id="quiz-baslik">${secim == null ? 'Süre doldu' : 'Olmadı'}</h2><p>Doğru cevap: <b id="q-cevap"></b>. Bu tur kaçtı; yeni sorular ${saatYaz(sonrakiTur())}’de.</p><div class="giris-eylem"><button class="g-izle" id="q-kapat">Kapat</button></div></div>`;
-        d.querySelector('#q-cevap').textContent = q.dogru;
-        d.querySelector('#q-kapat').onclick = () => d.close();
-        return;
-      }
-      const ok = await benimiYaz((o) => { o.oduller = [...(o.oduller || []), { p, t: Date.now() }]; });
-      d.innerHTML = `<div class="giris-ic"><h2 id="quiz-baslik">${ok ? `Hepsi doğru! +${ODUL} token` : 'Ödül yazılamadı'}</h2><p>${ok ? `Cüzdanında artık ${bakiye()} token var. Git bir şeyler ez.` : 'Bağlantı koptu; birazdan yeniden dene.'}</p><div class="giris-eylem"><button class="g-oyna" id="q-kapat">Harika</button></div></div>`;
-      d.querySelector('#q-kapat').onclick = () => d.close();
-      if (ok) { ses.jeton(); ses.efekt('kalp'); }
-    }, 700);
+      quizMesaj('Cevapların kontrol ediliyor…', 'Bir saniye.');
+      let ok = false;
+      try { ok = await S.quizBitir(p, yeni); } catch { quizMesaj('Bağlantı sorunu', 'Cevapların gönderilemedi.'); return; }
+      if (ok) { quizMesaj(`Hepsi doğru! +${ODUL} token`, `Cüzdanında artık ${bakiye() + (altyapi === 'firebase' ? ODUL : 0)} token var. Git bir şeyler ez.`, 'Harika'); ses.jeton(); ses.efekt('kalp'); }
+      else quizMesaj('Olmadı', `En az bir cevabın yanlıştı. Yeni sorular ${saatYaz(sonrakiTur())}’de gelir.`);
+    }, 350);
   };
-  d.querySelectorAll('.q-secenek button').forEach((b) => { b.onclick = () => bitir(b.textContent); });
+  d.querySelectorAll('.q-secenek button').forEach((b) => { b.onclick = () => sec(b.textContent, b); });
   quizZaman = setInterval(() => {
-    const kalanSn = SORU_SURE - (Date.now() - bas) / 1000;
+    const kalanSn = SORU_SURE - (performance.now() - bas) / 1000;
     const c = d.querySelector('#q-cubuk'), n = d.querySelector('#q-sn');
     if (c) c.style.width = `${Math.max(0, kalanSn / SORU_SURE) * 100}%`;
     if (n) n.textContent = Math.max(0, Math.ceil(kalanSn));
-    if (kalanSn <= 0) bitir(null);
+    if (kalanSn <= 0) sec(null);
   }, 100);
 }
 $('#quiz-ac').onclick = quizAc;
@@ -1362,7 +1418,7 @@ function pikselAc(x, y) {
 function ithafAc() {
   const d = $('#kumanda');
   const f = fiyatlar('ithaf'), bal = bakiye();
-  const kisiler = Object.keys(oyuncular).filter((u) => u !== benimId);
+  const kisiler = Object.keys(cuzdanlar).filter((u) => u !== benimId);
   const su = yayin.bolgeler.ithaf.su;
   d.innerHTML = `<div class="kmd-bas"><div><h2 id="kmd-baslik">Şarkı ithafı</h2><p>${su ? `Şu an ${ESC(isim(su.uid))}, ${ESC(isim(su.hedef))} için okunuyor (${su.m} token).` : 'Şu an ithaf yok.'} Cüzdanında ${bal} token var.</p></div><button class="kapat" aria-label="Kapat">×</button></div>
     ${kisiler.length ? `<fieldset class="kisiler"><legend class="kucuk">Kime gönderiyorsun?</legend>${kisiler.map((u, i) => `<label><input type="radio" name="hedef" value="${ESC(u)}" ${i ? '' : 'checked'}><span></span></label>`).join('')}</fieldset>
@@ -1381,9 +1437,7 @@ function ithafAc() {
 async function oyVer(i) {
   const su = yayin.bolgeler.anket.su;
   if (!su || !yazabilir) return;
-  const a = su.uid + ':' + su.h;
-  const ok = await benimiYaz((o) => { o.oylar = [...(o.oylar || []).filter((v) => v.a !== a), { a, s: i, t: Date.now() }]; });
-  if (ok) tost('Oyun sayıldı.');
+  try { await S.oyVer(su.h, i); tost('Oyun sayıldı.'); } catch { tost('Oy verilemedi, biraz sonra yeniden dene.'); }
 }
 document.addEventListener('click', (e) => {
   const pk = e.target.closest('.duvar button');
@@ -1410,8 +1464,8 @@ function kimYaz(id, z, su, simdi) {
 }
 let sonCizim = '';
 function ciz(zorla) {
-  const simdi = Date.now();
-  yayin = yayinHesapla(oyuncular, simdi);
+  const simdi = suan();
+  yayin = yayinHesapla(simdi);
   const B = yayin.bolgeler;
   // ekran
   const tv = B.ekran.su;
@@ -1470,13 +1524,12 @@ function ciz(zorla) {
   // anket
   const an = B.anket.su;
   if (an) {
-    const soru = KATALOG.anket[an.k], a = an.uid + ':' + an.h;
+    const soru = KATALOG.anket[an.k];
     const sayi = soru.sec.map(() => 0);
     let benim = -1;
-    for (const [uid, o] of Object.entries(oyuncular)) {
-      const oy = (Array.isArray(o.oylar) ? o.oylar : []).filter((v) => v && v.a === a && Number.isInteger(v.s) && v.s >= 0 && v.s < sayi.length && v.t >= an.baslangic - 5000 && v.t <= an.bitis).pop();
-      if (oy) { sayi[oy.s]++; if (uid === benimId) benim = oy.s; }
-    }
+    const kisiOyu = {};
+    for (const v of oylarListesi) if (v && v.a === an.h && Number.isInteger(v.s) && v.s >= 0 && v.s < sayi.length && v.t >= an.baslangic - 5000 && v.t <= an.bitis + 5000) kisiOyu[v.uid] = v;
+    for (const [uid, v] of Object.entries(kisiOyu)) { sayi[v.s]++; if (uid === benimId) benim = v.s; }
     const top = sayi.reduce((x, y) => x + y, 0);
     $('#anket-soru').textContent = soru.ad;
     const html = soru.sec.map((m, i) => { const yz = top ? Math.round(sayi[i] / top * 100) : 0; return `<button data-i="${i}" ${yazabilir ? '' : 'disabled'} class="${benim === i ? 'secili' : ''}" style="--y:${yz}%"><span>${ESC(m)}</span><b class="sayi">${sayi[i]}</b></button>`; }).join('');
@@ -1662,7 +1715,7 @@ const CIZ = {
 };
 function tvKare() {
   requestAnimationFrame(tvKare);
-  const simdi = Date.now();
+  const simdi = suan();
   const tv = yayin.bolgeler.ekran.su;
   const r = yayin.bolgeler.radyo.su;
   cx.save();
@@ -1675,7 +1728,7 @@ function tvKare() {
       yaz(`● ${Math.max(0, Math.ceil(p.sure - t))} sn`, W - 137, 56, 24, '#fff');
     } else if (r) {
       radyoEkrani(ISTASYON.find((x) => x.id === r.k), (simdi - r.baslangic) / 1000);
-    } else testKarti(simdi / 1000, db ? 'Kumandayı kap, ekranı sen yönet.' : 'Canlı yayın için giriş yap.');
+    } else testKarti(simdi / 1000, 'Kumandayı kap, ekranı sen yönet.');
   } finally { cx.restore(); }
 }
 requestAnimationFrame(tvKare);
@@ -1926,7 +1979,7 @@ function efektKare(simdi) {
 }
 (function sayfaKare() {
   requestAnimationFrame(sayfaKare);
-  const simdi = Date.now();
+  const simdi = suan();
   maskotKare(simdi); efektKare(simdi); apartmanCiz(simdi);
 })();
 
@@ -1969,7 +2022,7 @@ const ses = (() => {
   }
   function zamanla() {
     if (!acik || !ac) return;
-    const simdi = Date.now();
+    const simdi = suan();
     const tv = yayin.bolgeler.ekran.su, r = yayin.bolgeler.radyo.su;
     let kaynak = null;
     if (tv) { const p = PROGRAM.find((x) => x.id === tv.k); kaynak = { anahtar: 'tv' + tv.uid + tv.h, sp: p.muzik, bas: tv.baslangic, bit: tv.bitis }; }

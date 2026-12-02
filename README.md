@@ -53,27 +53,29 @@ hazır listelerden seçilir.
 - **Başlangıç:** Herkes 10 tokenla başlar.
 - **Saat başı enerji:** Her saat başı herkese +1 token gelir, siteye girmese bile. Cüzdan en fazla 10'a kadar dolar.
 - **Hızlı sorular:** Profil fotoğrafının altındaki yeşil **+5 token** düğmesi. Günde 4 tur, 6 saatte bir (00:00, 06:00, 12:00, 18:00, Türkiye saati). Herkese aynı 5 hızlı soru
-  (işlem, başkent, plaka, zıt anlam, hayvan sesleri, atasözü, genel kültür…), her biri 5 saniye. Hepsini doğru bilen +5 token alır. Her tur için tek hak vardır. Soru ödülü 10 sınırına
+  (işlem, başkent, plaka, zıt anlam, hayvan sesleri, atasözü, genel kültür…), her biri 5 saniye. Hepsini doğru bilen +5 token alır; cevaplar sunucuda kontrol edilir. Her tur için tek hak vardır. Soru ödülü 10 sınırına
   takılmaz; ekranı (20 token) kapmanın yolu budur.
 
 Token oyun parasıdır; satın alınamaz, gerçek ödeme yoktur.
 
 ## Nasıl çalışır?
 
-- **Tek sayfa:** Bütün site `index.html` içinde; dış kütüphane olarak yalnız Google Fonts ve (canlı modda) Firebase kullanılır.
-- **Üç mod:**
-  - **Canlı (Firebase):** `firebase-config.js` doldurulunca site ortak mahalleye bağlanır. Giriş Google hesabıyla
-    yapılır; giriş yapmayan herkes yayını canlı izler.
-  - **Demo:** Ayar yoksa site sahte komşularla (Çaycı Remzi, Pamuk Teyze, Bilgisayarcı Sinan) tek kişilik oynanır;
-    tokenlar yalnız o tarayıcıda saklanır.
-  - **Claude sayfası:** Aynı dosya Claude'un yayınlanmış sayfa altyapısında da çalışır.
-- **Ortak durum:** Her oyuncunun hamleleri kendi kaydına yazılır (`oyuncu/<kimlik>`); kimse başkasının kaydını
-  değiştiremez (`firestore.rules`). Yayın durumu bir sunucuda tutulmaz: her izleyici bütün kayıtlardan aynı
-  kurallarla aynı yayını hesaplar (sıra, ezme, süre dolumu).
-- **Doğrulama:** Listede olmayan bir öğe, bakiyeyi aşan bir hamle ya da geçersiz bir kare yok sayılır. Bakiye
-  yazılmaz, kayıtlardan hesaplanır.
-- **Senkron:** TV programları canvas üzerinde, istasyonlar WebAudio ile, yayının başlangıç anından hesaplanarak
-  çizilir ve çalınır. Bu yüzden herkes aynı saniyeyi görür ve duyar.
+- **Tek sayfa:** Bütün site `index.html` içinde; dışarıdan yalnız Google Fonts ve Firebase yüklenir.
+- **İki mod:**
+  - **Canlı (Firebase):** Giriş Google hesabıyla yapılır; giriş yapmayan herkes yayını canlı izler.
+  - **Demo:** `firebase-config.js` boşsa site sahte komşularla (Çaycı Remzi, Pamuk Teyze, Bilgisayarcı Sinan) tek kişilik
+    oynanır; tokenlar yalnız o tarayıcıda saklanır.
+- **Token hesabı sunucuda:** Bütün kurallar `firestore.rules` içinde, Firebase sunucusunda uygulanır.
+  - Cüzdan (`cuzdan/<kimlik>`) yalnız üç yoldan değişir: saat başı dolum (geçen saat kadar, en fazla 10'a kadar),
+    aynı anda yazılan bir hamle kadar harcama, doğru cevaplı bir hızlı soru ödülüyle tam +5.
+  - Hamleler (`hamle/…`) sunucu saatiyle ve cüzdandan düşülerek yazılır; kimse başkası adına ya da bakiyesini aşarak hamle yapamaz.
+  - Hızlı soruların cevap anahtarı (`anahtar/…`) kimseye açık değildir; cevaplar sunucuda karşılaştırılır.
+    Her tur için tek deneme hakkı vardır ve deneme 45 saniye içinde bitmelidir.
+  - Aynı hesap iki sekmede aynı anda jeton atsa bile bakiye hesabı bozulmaz (işlemler sunucuda sırayla doğrulanır).
+- **Yayın durumu:** Bir sunucuda tutulmaz; her izleyici bütün hamlelerden aynı kurallarla aynı yayını hesaplar
+  (sıra, ezme, süre dolumu). Listede olmayan bir öğe yayına çıkmaz.
+- **Senkron:** TV programları canvas üzerinde, istasyonlar WebAudio ile, yayının sunucu saatindeki başlangıç
+  anından hesaplanarak çizilir ve çalınır; herkes aynı saniyeyi görür ve duyar.
 - **Gizlilik:** Diğer oyuncular yalnız adını ve soyadının baş harfini görür (ör. "Batuhan G.").
 
 ## Canlıya alma (Firebase + GitHub Pages)
@@ -81,25 +83,17 @@ Token oyun parasıdır; satın alınamaz, gerçek ödeme yoktur.
 1. Firebase'de bir proje aç; **Authentication**'da **Google** ve **Anonymous** girişini etkinleştir,
    **Authorized domains**'e `bgelegen.github.io` ekle.
 2. **Firestore Database** oluştur (production mode) ve **Rules** sekmesine `firestore.rules` dosyasını yapıştır.
+   Yönetici e-postası kuralların başındaki `yonetici()` satırında ve `index.html` içindeki `YONETICI_EPOSTA`'dadır.
 3. **Project settings → Your apps → Web** ile bir web uygulaması kaydet; verilen `firebaseConfig` nesnesini
    `firebase-config.js` içine yaz. Bu değerler gizli değildir; erişimi kurallar korur.
 4. GitHub'da **Settings → Pages → Deploy from a branch → main / (root)**.
-
-### Bilinen sınırlar
-
-- Kurallar istemcide hesaplanır. Kimse başkası adına hamle yapamaz ve bakiyesini aşan hamle sayılmaz, ama hızlı
-  soruların cevapları sayfanın içindedir; meraklı biri en fazla 6 saatte bir 5 token kazanabilir.
-- Kendi YouTube videonu ya da radyo yayınını gömmek yerine programlar ve istasyonlar sayfanın içinde çiziliyor ve
-  besteleniyor; böylece her şey listeden seçilmiş ve kontrollü kalıyor.
+5. Yönetici hesabıyla siteye girip üstteki **Yönetim** düğmesinden **30 günlük soruları hazırla**'ya bas.
+   Hızlı sorular her ay bir kez böyle hazırlanır.
 
 ## Yerelde deneme
 
 ```bash
-python3 test/olustur.py         # sahte oyunculu test/test.html üretir
-python3 -m http.server 8000     # http://localhost:8000/test/test.html
+python3 -m http.server 8000     # http://localhost:8000 — firebase-config.js boşsa demo modunda açılır
 ```
-
-`test/mock.js` üç sahte oyuncu ve hamle koyar; ekran görüntüleri bununla alındı. Hiç ayar yapmadan
-`index.html`'i açmak da olur: o zaman site demo modunda açılır.
 
 <p align="center"><img src="docs/telefon.png" width="300" alt="Telefon görünümü"></p>
