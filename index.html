@@ -552,6 +552,35 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
   .ayak { padding: 0 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .canli b { animation: none; } .kadran .ibre { transition: none; } .bant-ic { animation: none; padding-left: 16px; } }
+
+/* Bungee yalnız büyük harf çizer; Türkçe büyütme (i → İ) tarayıcıya bırakılır */
+.logo h1,
+.jtn,
+.bolum-bas h2,
+.calan,
+.soz-pano blockquote,
+.kenar .bolum-bas h3,
+.cikartma-yer h3,
+.kmd-bas h2,
+.secenek .on,
+.patron h2,
+.mini-bas h3,
+.bos-yuva b,
+.borsa tbody th,
+.kelime-ad,
+.ilan-bas,
+.neon,
+.badum,
+.dakika,
+.skor-orta strong,
+.tablo caption,
+.takim b,
+.gol,
+.anons-kutu p,
+.anket-soru,
+.q-sn,
+.giris-ic h2,
+.kenar-bas { text-transform: uppercase; }
 </style>
 
 <div class="test" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -827,6 +856,6 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
 <dialog id="kumanda" aria-labelledby="kmd-baslik"></dialog>
 <div class="tost" id="tost" role="status" hidden></div>
 
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 
 </html>
