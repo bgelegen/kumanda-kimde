@@ -1,16 +1,10 @@
-// Firebase bağlantı ayarı.
-// Boş (null) kalırsa site "demo modu"nda açılır: sahte komşularla tek kişilik oyun.
-// Firebase konsolundaki "Proje ayarları → Uygulamalarınız → Web" bölümündeki firebaseConfig nesnesini
-// buraya yapıştırınca site canlı, ortak mahalleye bağlanır. Bu değerler gizli değildir; erişimi
-// firestore.rules dosyasındaki kurallar korur.
-window.FIREBASE_CONFIG = null;
-/* Örnek:
+// Firebase bağlantı ayarı (Firebase web yapılandırması gizli değildir; erişimi firestore.rules korur).
+// Bu satırı null yaparsan site demo modunda açılır.
 window.FIREBASE_CONFIG = {
-  apiKey: "...",
+  apiKey: "AIzaSyDAX6p0zZIHcQBtzN6tTzlooAAIzAKJ__c",
   authDomain: "kumanda-kimde.firebaseapp.com",
   projectId: "kumanda-kimde",
-  storageBucket: "kumanda-kimde.appspot.com",
-  messagingSenderId: "...",
-  appId: "..."
+  storageBucket: "kumanda-kimde.firebasestorage.app",
+  messagingSenderId: "481404973030",
+  appId: "1:481404973030:web:79d2f4227e1e80878bb027"
 };
-*/
