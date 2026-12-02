@@ -234,6 +234,8 @@ BOLGE.koro = { ad: 'Mahalle korosu', taban: 1, tur: 'koro', ozel: true, eylem: '
 BOLGE.fikra = { ad: 'Fıkra köşesi', taban: 3, tur: 'fikra', sure: 300, aciklama: 'Fıkra 5 dakika anlatılır; espri birkaç saniye sonra patlar.' };
 BOLGE.seyyar = { ad: 'Seyyar satıcı', taban: 2, tur: 'seyyar', sure: 180, aciklama: 'Satıcı 3 dakika sokakta bağırarak dolaşır.' };
 BOLGE.mantar = { ad: 'Raptiyeli not', taban: 1, tur: 'not', ozel: true, eylem: 'Raptiyele', aciklama: 'Sayfanın kenarındaki panoya raptiyeyle not iliştirirsin; biri üstüne asana kadar kalır.' };
+BOLGE.ruzgar = { ad: 'Rüzgâr gülü', taban: 1, tur: 'ruzgar', ozel: true, eylem: 'Tak', aciklama: 'Sayfanın kenarına adınla rengârenk bir rüzgâr gülü takarsın; üstüne fare gelince fırıl fırıl döner.' };
+BOLGE.foto = { ad: 'Polaroid fotoğraf', taban: 1, tur: 'foto', ozel: true, eylem: 'İliştir', aciklama: 'Sayfanın kenarına bantla bir anı fotoğrafı yapıştırırsın; altına komik notu düşülmüştür.' };
 BOLGE.fener = { ad: 'Kâğıt fener', taban: 1, tur: 'fener', ozel: true, eylem: 'As', aciklama: 'Sayfanın kenarına adınla bir kâğıt fener asarsın; biri yenisini asana kadar yanar.' };
 BOLGE.ters = { ad: 'Ters dünya', taban: 4, tur: 'ters', sure: 20, aciklama: 'Bütün sayfa 20 saniye boyunca ters döner.' };
 BOLGE.yazi = { ad: 'Yazı tipi makinesi', taban: 3, tur: 'yazi', sure: 120, aciklama: 'Bütün sitenin yazı tipi 2 dakika değişir.' };
@@ -356,6 +358,19 @@ const NOTLAR = [
   { id: 'n14', metin: 'Asansöre köpeğinizle binebilirsiniz. Köpeğiniz yoksa siz de binebilirsiniz.' },
 ];
 const NOT_RENK = ['#fff07a', '#ffb3d1', '#b8e4ff', '#c6f2b0'];
+const RUZGAR = [
+  { id: 'kiraz', ad: 'Kiraz', r: ['#df3e36', '#ff8fa3', '#b3122a', '#ffd1d9'] }, { id: 'okyanus', ad: 'Okyanus', r: ['#22a9bd', '#3550d6', '#9be3ef', '#1d6fa5'] },
+  { id: 'limon', ad: 'Limon', r: ['#f2c230', '#fff07a', '#3a9e55', '#ffe066'] }, { id: 'lavanta', ad: 'Lavanta', r: ['#9b8cff', '#d6ccff', '#6b5fb0', '#efe9ff'] },
+  { id: 'fistik', ad: 'Fıstık', r: ['#8cc63f', '#c6f2b0', '#3a9e55', '#e7f7c8'] }, { id: 'mandalina', ad: 'Mandalina', r: ['#f08a24', '#ffc98a', '#e8742a', '#fff0d9'] },
+];
+const FOTO = [
+  { id: 'deniz', ad: 'Deniz tatili', not: 'Deniz tatili (hayaldi)' },
+  { id: 'piknik', ad: 'Piknik', not: 'Piknik (yağmur yağdı)' },
+  { id: 'pasta', ad: 'Doğum günü', not: 'Doğum günü (mum söndü)' },
+  { id: 'zirve', ad: 'Zirve', not: 'Zirve! (teleferikle)' },
+  { id: 'kahvalti', ad: 'Serpme kahvaltı', not: 'Kahvaltı (fotoğraf çekerken soğudu)' },
+  { id: 'bisiklet', ad: 'Bisiklet turu', not: 'Bisiklet turu (toplam 2 metre)' },
+];
 const FENER = [
   { id: 'nar', ad: 'Nar çiçeği fener', renk: '#df3e36', sekil: 'yuvarlak' }, { id: 'gece', ad: 'Gece mavisi fener', renk: '#3550d6', sekil: 'silindir' },
   { id: 'yildiz', ad: 'Yıldız fener', renk: '#f2c230', sekil: 'yildiz' }, { id: 'balik', ad: 'Balık fener', renk: '#e8742a', sekil: 'balik' },
@@ -592,6 +607,8 @@ const KATALOG = {
   seyyar: Object.fromEntries(SEYYAR.map((s) => [s.id, s])),
   not: Object.fromEntries(NOTLAR.map((s) => [s.id, s])),
   fener: Object.fromEntries(FENER.map((s) => [s.id, s])),
+  ruzgar: Object.fromEntries(RUZGAR.map((s) => [s.id, s])),
+  foto: Object.fromEntries(FOTO.map((s) => [s.id, s])),
   ters: Object.fromEntries(TERS.map((s) => [s.id, s])),
   yazi: Object.fromEntries(YAZI.map((s) => [s.id, s])),
   kelime: Object.fromEntries(KELIME.map((s) => [s.id, s])),
@@ -638,7 +655,7 @@ function gecerliHamleler(simdi) {
     if (typeof h.k !== 'string' || !ogeler(h.z) || !Object.hasOwn(ogeler(h.z), h.k)) continue; // listede yoksa yok
     if (!Number.isInteger(h.m) || h.m < b.taban || h.m > 100) continue;
     if (typeof h.t !== 'number' || !Number.isFinite(h.t) || h.t < simdi - GUN2 || h.t > simdi + 10000) continue;
-    if ((b.tur === 'fener' || b.tur === 'not') && !(Number.isInteger(h.x) && h.x >= 0 && h.x < YUVA_SAYI && h.y === 0)) continue;
+    if (['fener', 'not', 'ruzgar', 'foto'].includes(b.tur) && !(Number.isInteger(h.x) && h.x >= 0 && h.x < YUVA_SAYI && h.y === 0)) continue;
     if (b.tur === 'piksel' && !(Number.isInteger(h.x) && Number.isInteger(h.y) && h.x >= 0 && h.y >= 0 && h.x < DUVAR_G && h.y < DUVAR_Y)) continue;
     if (b.tur === 'ithaf' && (typeof h.hedef !== 'string' || h.hedef === h.uid || !Object.hasOwn(cuzdanlar, h.hedef))) continue;
     out.push(h);
@@ -660,7 +677,8 @@ function yayinHesapla(simdi) {
   };
   const duvar = {}, carklar = [], kumbara = [], fallar = [], lig = [], tekir = [], ucurtma = [], dilek = [];
   const grup = [], koro = [], mantar = [], fener = [], kule = [];
-  const ozelListe = { grup, koro, not: mantar, fener };
+  const ruzgar = [], foto = [];
+  const ozelListe = { grup, koro, not: mantar, fener, ruzgar, foto };
   let kuleBoy = 0;
   for (const h of hamleler) {
     if (BOLGE[h.z].ozel) {
@@ -697,7 +715,7 @@ function yayinHesapla(simdi) {
   const lider = { comert: {}, ezen: {}, ressam: {} };
   for (const h of hamleler) if (Math.floor((h.t + TR_FARK) / 86400000) === gun) { lider.comert[h.uid] = (lider.comert[h.uid] || 0) + h.m; if (h.z === 'piksel') lider.ressam[h.uid] = (lider.ressam[h.uid] || 0) + 1; }
   for (const o of olaylar) if (o.sonuc === 'ezdi' && Math.floor((o.t + TR_FARK) / 86400000) === gun) lider.ezen[o.uid] = (lider.ezen[o.uid] || 0) + 1;
-  return { bolgeler, olaylar: olaylar.reverse().slice(0, 40), duvar, carklar, kumbara, fallar, lig, tekir, ucurtma, dilek, grup, koro, mantar, fener, kule, lider };
+  return { bolgeler, olaylar: olaylar.reverse().slice(0, 40), duvar, carklar, kumbara, fallar, lig, tekir, ucurtma, dilek, grup, koro, mantar, fener, ruzgar, foto, kule, lider };
 }
 
 // =====================================================================
@@ -950,7 +968,7 @@ function demoKur() {
     yoneticiMi() { return false; },
   };
   oda = { presence: async () => {}, peers: () => [1, 2, 3, 4].map((i) => ({ presence: { rol: i < 4 ? 'oyuncu' : 'izleyici' } })), onPeers: () => () => {} };
-  const BOLGELER = ['grup', 'grup', 'balkon', 'seyyar', 'borsa', 'tabela', 'fikra', 'kayip', 'dolmus', 'kule', 'kule', 'kule', 'koro', 'koro', 'koro', 'fener', 'mantar', 'ters', 'yazi', 'tekir', 'tekir', 'ucurtma', 'ucurtma', 'dilek', 'spot', 'dans', 'fal', 'lig', 'lig', 'lig', 'ikram', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'gok', 'anons', 'cark', 'kumbara', 'kumbara', 'radyo', 'radyo', 'c1', 'c2', 'kenar', 'efekt', 'bant', 'tema', 'soz', 'piksel', 'piksel', 'piksel', 'anket', 'maskot', 'afis', 'ekran', 'tac', 'ithaf'];
+  const BOLGELER = ['grup', 'grup', 'balkon', 'seyyar', 'borsa', 'tabela', 'fikra', 'kayip', 'dolmus', 'kule', 'kule', 'kule', 'koro', 'koro', 'koro', 'fener', 'mantar', 'ruzgar', 'foto', 'ters', 'yazi', 'tekir', 'tekir', 'ucurtma', 'ucurtma', 'dilek', 'spot', 'dans', 'fal', 'lig', 'lig', 'lig', 'ikram', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'gok', 'anons', 'cark', 'kumbara', 'kumbara', 'radyo', 'radyo', 'c1', 'c2', 'kenar', 'efekt', 'bant', 'tema', 'soz', 'piksel', 'piksel', 'piksel', 'anket', 'maskot', 'afis', 'ekran', 'tac', 'ithaf'];
   const hamle = () => {
     const k = KOMSU[Math.floor(Math.random() * KOMSU.length)];
     const z = BOLGELER[Math.floor(Math.random() * BOLGELER.length)];
@@ -958,6 +976,7 @@ function demoKur() {
     const f = fiyatlar(z);
     const ek = {};
     if (z === 'fener' || z === 'mantar') { ek.x = Math.floor(Math.random() * YUVA_SAYI); ek.y = 0; }
+    if (z === 'ruzgar' || z === 'foto') { ek.x = Math.floor(Math.random() * 2); ek.y = 0; }
     if (z === 'piksel') { ek.x = Math.floor(Math.random() * DUVAR_G); ek.y = Math.floor(Math.random() * DUVAR_Y); }
     if (z === 'ithaf') { const kim = Object.keys(cuzdanlar).filter((u) => u !== k.id); ek.hedef = kim[Math.floor(Math.random() * kim.length)]; }
     if (z === 'ekran' && yayin.bolgeler.ekran.su) return;
@@ -1121,6 +1140,8 @@ function onizleme(z, k) {
   if (tur === 'soz' || tur === 'bant') return `<span style="background:var(--sari);color:#2a1d00;width:100%;height:100%;display:grid;place-items:center">“</span>`;
   if (tur === 'maskot') return maskotSvg(k, 0);
   const YENI_ON = { grup: ['#3a9e55', '“…”'], balkon: ['#f39ac4', '☕'], seyyar: [o && o.renk, '!'], tabela: ['#1d1a36', '<b style="color:' + (o && o.renk) + ';text-shadow:0 0 6px ' + (o && o.renk) + '">A</b>'], fikra: ['#f2c230', 'HA'], kayip: ['#fff', '<b style="color:#df3e36">?</b>'], dolmus: ['#f2c230', 'D'], not: ['#fff07a', '✎'], borsa: ['#14122a', '<b style="color:' + (o && o.degis && o.degis.reduce((x, y) => x + y, 0) >= 0 ? '#3ad06a' : '#ff5a5a') + '">' + (o && o.degis && o.degis.reduce((x, y) => x + y, 0) >= 0 ? '▲' : '▼') + '</b>'], koro: [o && o.renk, '<b style="color:#fff">♪</b>'], ters: ['#22a9bd', '<b style="display:inline-block;transform:' + ({ ayna: 'scaleX(-1)', basasagi: 'rotate(180deg)', sarhos: 'rotate(-12deg)', kucuk: 'scale(.6)' }[k] || 'none') + '">Aa</b>'], yazi: ['#fff', '<b style="font-family:' + (o && o.aile ? "'" + o.aile + "'," : '') + 'serif">Aa</b>'] };
+  if (tur === 'ruzgar') return `<span style="background:#cfe7f3;width:100%;height:100%;display:grid;place-items:center">${ruzgarSvg(o, false)}</span>`;
+  if (tur === 'foto') return `<span style="background:#e9e4dc;width:100%;height:100%;display:grid;place-items:center;padding:4px">${fotoSvg(k)}</span>`;
   if (tur === 'fener') return `<span style="background:#20194a;width:100%;height:100%;display:grid;place-items:center">${fenerSvg(o, true)}</span>`;
   if (YENI_ON[tur]) return `<span style="background:${YENI_ON[tur][0]};width:100%;height:100%;display:grid;place-items:center;font-weight:800;color:#1d1a36">${YENI_ON[tur][1]}</span>`;
   if (tur === 'ucurtma') return `<svg viewBox="-40 -50 80 100" style="width:100%;height:100%;background:#cfe7f3">${ucurtmaSvg(k)}</svg>`;
@@ -1303,7 +1324,7 @@ document.addEventListener('click', (e) => {
   if (ov) { oyVer(+ov.dataset.i); return; }
   if (e.target.closest('#koro-dinle')) { koroDinle = !koroDinle; if (koroDinle && !ses.calisiyor) ses.ac(); $('#koro-dinle').setAttribute('aria-pressed', koroDinle); $('#koro-dinle').textContent = koroDinle ? 'Dinlemeyi durdur' : 'Şarkıyı dinle'; return; }
   const yv = e.target.closest('.yuva-dugme');
-  if (yv) { if (!yazabilir) { tost('Fener asmak ve not iliştirmek için giriş yap.'); return; } if (bakiye() < 1) yetmiyor(1); else secimAc(yv.dataset.bolge, { x: +yv.dataset.x, y: 0 }); return; }
+  if (yv) { if (!yazabilir) { tost('Kenar süslerini kullanmak için giriş yap.'); return; } if (bakiye() < 1) yetmiyor(1); else secimAc(yv.dataset.bolge, { x: +yv.dataset.x, y: 0 }); return; }
   const b = e.target.closest('.kap'); if (!b || !yazabilir) return;
   if (!b.dataset.m && BOLGE[b.dataset.bolge] && BOLGE[b.dataset.bolge].ozel) { if (bakiye() < BOLGE[b.dataset.bolge].taban) yetmiyor(BOLGE[b.dataset.bolge].taban); else secimAc(b.dataset.bolge); return; }
   if (b.dataset.m) { const m = +b.dataset.m; if (m > bakiye()) yetmiyor(m); else jetonAt(b.dataset.bolge, b.dataset.k, m); return; }
@@ -1455,7 +1476,7 @@ function ciz(zorla) {
       const b = BOLGE[o.z];
       const et = o.sonuc === 'ezdi' ? `<span class="etiket e-ezdi">${ESC(isim(o.ezilen))} ezildi</span>` : o.sonuc === 'sira' ? '<span class="etiket e-sira">sırada</span>' : '<span class="etiket e-yayin">yayında</span>';
       const sa = saatYaz(o.t);
-      const ne = b.tur === 'grup' ? `apartman grubuna yazdı: “${KATALOG.grup[o.k].metin}”` : b.tur === 'kule' ? o.not : b.tur === 'koro' ? `ortak şarkıya ${KATALOG.koro[o.k].ad} notasını ekledi` : b.tur === 'fener' ? `sayfanın kenarına ${KATALOG.fener[o.k].ad.toLowerCase()} astı` : b.tur === 'not' ? 'kenardaki panoya raptiyeyle not iliştirdi' : b.tur === 'tekir' ? `Tekir’e ${TEKIR[o.k].ad.toLowerCase()} verdi` : b.tur === 'ucurtma' ? `${KATALOG.ucurtma[o.k].ad.toLowerCase()} uçurtmasını uçurdu` : b.tur === 'dilek' ? `kuyuya jeton attı: “${KATALOG.dilek[o.k].metin}”` : b.tur === 'fal' ? `fincanı kapattı: “${o.not}”` : b.tur === 'lig' ? `${LIG_TAKIM[o.k].ad} için ${o.m} gol attı` : b.tur === 'ikram' ? `bütün mahalleye ${ogeAd(o.z, o.k).toLowerCase()} ısmarladı` : b.tur === 'cark' ? `çarkı çevirdi, “${o.not}” çıktı` : b.tur === 'kumbara' ? `ortak kumbaraya ${o.m} token attı` : `${b.ad.toLowerCase()}: ${ogeAd(o.z, o.k)} ${fiil[b.tur]}`;
+      const ne = b.tur === 'grup' ? `apartman grubuna yazdı: “${KATALOG.grup[o.k].metin}”` : b.tur === 'kule' ? o.not : b.tur === 'koro' ? `ortak şarkıya ${KATALOG.koro[o.k].ad} notasını ekledi` : b.tur === 'fener' ? `sayfanın kenarına ${KATALOG.fener[o.k].ad.toLowerCase()} astı` : b.tur === 'ruzgar' ? `sayfanın kenarına ${KATALOG.ruzgar[o.k].ad.toLowerCase()} renkli rüzgâr gülü taktı` : b.tur === 'foto' ? `kenara bir polaroid yapıştırdı: “${KATALOG.foto[o.k].not}”` : b.tur === 'not' ? 'kenardaki panoya raptiyeyle not iliştirdi' : b.tur === 'tekir' ? `Tekir’e ${TEKIR[o.k].ad.toLowerCase()} verdi` : b.tur === 'ucurtma' ? `${KATALOG.ucurtma[o.k].ad.toLowerCase()} uçurtmasını uçurdu` : b.tur === 'dilek' ? `kuyuya jeton attı: “${KATALOG.dilek[o.k].metin}”` : b.tur === 'fal' ? `fincanı kapattı: “${o.not}”` : b.tur === 'lig' ? `${LIG_TAKIM[o.k].ad} için ${o.m} gol attı` : b.tur === 'ikram' ? `bütün mahalleye ${ogeAd(o.z, o.k).toLowerCase()} ısmarladı` : b.tur === 'cark' ? `çarkı çevirdi, “${o.not}” çıktı` : b.tur === 'kumbara' ? `ortak kumbaraya ${o.m} token attı` : `${b.ad.toLowerCase()}: ${ogeAd(o.z, o.k)} ${fiil[b.tur]}`;
       return `<li><span class="jtn">${o.m}</span><span><b>${ESC(isim(o.uid))}</b> ${ESC(ne)}${b.ozel ? '' : et}</span><time>${sa}</time></li>`;
     }).join('') || `<li class="bos">Bu saat henüz kimse jeton atmadı. Defter her saat başı temizlenir; sıradaki temizlik ${saatYaz(saatBasi + SAAT)}’de.</li>`;
     if (html !== sonCizim) { ol.innerHTML = html; sonCizim = html; }
@@ -1842,14 +1863,38 @@ function fenerSvg(o, isik) {
   };
   return `<svg viewBox="0 0 80 110" aria-hidden="true">${gl}<path d="M40 0 v34" stroke="#3a3550" stroke-width="2"/><rect x="32" y="32" width="16" height="6" rx="2" fill="#3a3550"/>${S[o.sekil]}<rect x="34" y="${o.sekil === 'silindir' ? 86 : 86}" width="12" height="5" rx="2" fill="#3a3550"/><path d="M40 91 v10" stroke="${r}" stroke-width="2"/><circle cx="40" cy="103" r="3" fill="${r}"/></svg>`;
 }
+function ruzgarSvg(o, dolu, x = 0) {
+  const r = o ? o.r : ['#d8d4ea', '#eceaf5', '#c9c4e0', '#f6f4fb'];
+  const kanat = [0, 90, 180, 270].map((a, i) => `<path d="M0 0 L0 -34 Q22 -30 26 -6 Z" fill="${r[i]}" stroke="rgba(29,26,54,.25)" transform="rotate(${a})"/><path d="M0 0 L26 -6 Q14 -2 0 0" fill="rgba(0,0,0,.12)" transform="rotate(${a})"/>`).join('');
+  return `<svg class="ruzgar-svg" viewBox="-50 -50 100 150" aria-hidden="true"><path d="M0 4 V98" stroke="#8a5a3a" stroke-width="5" stroke-linecap="round"/><g class="pervane${dolu ? '' : ' duran'}" style="animation-duration:${(3.2 + x * 1.1).toFixed(1)}s">${kanat}</g><circle r="5" fill="#f2c230" stroke="#1d1a36" stroke-width="1.5"/></svg>`;
+}
+function fotoSvg(k) {
+  const S = {
+    deniz: '<rect width="100" height="80" fill="#8fd0ee"/><circle cx="76" cy="20" r="10" fill="#f2c230"/><rect y="46" width="100" height="20" fill="#3550d6"/><path d="M0 50 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0" stroke="#bfe6ff" stroke-width="2" fill="none"/><rect y="66" width="100" height="14" fill="#f3d99a"/><path d="M24 66 l10 -20 l10 20z" fill="#df3e36"/><path d="M34 46 v20" stroke="#6b3a1e" stroke-width="2"/>',
+    piknik: '<rect width="100" height="80" fill="#9aa3c4"/><g fill="#6b6f8a"><circle cx="34" cy="18" r="10"/><circle cx="48" cy="14" r="12"/><circle cx="62" cy="18" r="9"/></g><path d="M30 30 l-3 8 M42 30 l-3 8 M54 30 l-3 8 M66 30 l-3 8" stroke="#3550d6" stroke-width="2"/><rect y="52" width="100" height="28" fill="#5bb06a"/><path d="M20 60 l60 0 l8 14 l-76 0z" fill="#df3e36"/><path d="M28 60 l-4 14 M44 60 v14 M60 60 v14 M76 60 l4 14" stroke="#fff" stroke-width="2"/><rect x="44" y="52" width="14" height="10" rx="2" fill="#c9792e"/>',
+    pasta: '<rect width="100" height="80" fill="#fde3ef"/><rect x="26" y="42" width="48" height="26" rx="4" fill="#f39ac4"/><path d="M26 50 q6 6 12 0 t12 0 t12 0 t12 0" stroke="#fff" stroke-width="3" fill="none"/><rect x="48" y="28" width="4" height="14" fill="#3550d6"/><path d="M50 26 q-6 -8 2 -14 q-6 8 4 12" stroke="#9a8f86" stroke-width="1.5" fill="none"/><rect x="16" y="68" width="68" height="4" fill="#fff"/>',
+    zirve: '<rect width="100" height="80" fill="#bfe6f0"/><path d="M0 80 L36 22 L56 52 L72 34 L100 80Z" fill="#6b5fb0"/><path d="M30 32 L36 22 L42 32 L38 30 L34 34Z" fill="#fff"/><path d="M0 14 L100 44" stroke="#1d1a36" stroke-width="1.2"/><rect x="58" y="34" width="12" height="10" rx="2" fill="#df3e36" transform="rotate(16 64 39)"/><path d="M64 32 v6" stroke="#1d1a36"/>',
+    kahvalti: '<rect width="100" height="80" fill="#e8d3b0"/>' + [[22, 24, '#fff'], [50, 20, '#fff'], [78, 26, '#fff'], [30, 56, '#fff'], [66, 56, '#fff']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="12" fill="${c}" stroke="#c9a26a"/>`).join('') + '<circle cx="22" cy="24" r="6" fill="#f2c230"/><circle cx="50" cy="20" r="7" fill="#3a9e55"/><rect x="72" y="20" width="12" height="10" fill="#fff6dc" stroke="#e0c47a"/><circle cx="30" cy="56" r="6" fill="#1d1a36"/><path d="M60 56 h12" stroke="#df3e36" stroke-width="5"/><path d="M48 40 q2 -6 6 -2" stroke="#9a8f86" fill="none"/>',
+    bisiklet: '<rect width="100" height="80" fill="#cfe7f3"/><rect y="58" width="100" height="22" fill="#9a8f86"/><g transform="rotate(-70 50 58)"><circle cx="34" cy="54" r="12" fill="none" stroke="#1d1a36" stroke-width="3"/><circle cx="66" cy="54" r="12" fill="none" stroke="#1d1a36" stroke-width="3"/><path d="M34 54 L46 38 L60 38 L66 54 M46 38 L52 54 L34 54" stroke="#df3e36" stroke-width="3" fill="none"/></g><text x="72" y="30" font-family="Bungee, sans-serif" font-size="11" fill="#df3e36">ay!</text>',
+  };
+  return `<svg class="foto-svg" viewBox="0 0 100 80" aria-hidden="true">${S[k] || ''}</svg>`;
+}
 function kenarPanel(simdi) {
-  const notlar = {}, fenerler = {};
+  const notlar = {}, fenerler = {}, ruzgarlar = {}, fotolar = {};
   for (const h of yayin.mantar) notlar[h.x] = h;
   for (const h of yayin.fener) fenerler[h.x] = h;
+  for (const h of yayin.ruzgar) ruzgarlar[h.x] = h;
+  for (const h of yayin.foto) fotolar[h.x] = h;
   document.querySelectorAll('.kenar-yuva').forEach((el) => {
-    const [tur, xs] = el.dataset.yuva.split(':'), x = +xs, h = tur === 'not' ? notlar[x] : fenerler[x];
+    const [tur, xs] = el.dataset.yuva.split(':'), x = +xs, h = { not: notlar, fener: fenerler, ruzgar: ruzgarlar, foto: fotolar }[tur][x];
     let html;
-    if (tur === 'not') {
+    if (tur === 'ruzgar') {
+      const o = h ? KATALOG.ruzgar[h.k] : null;
+      html = `<button class="yuva-dugme ruzgar-dugme" data-bolge="ruzgar" data-x="${x}" aria-label="${h ? `${ESC(o.ad)} rüzgâr gülü, ${ESC(isimYalin(h.uid))} taktı; yenisini tak` : 'Boş çubuk; rüzgâr gülü tak'}">${ruzgarSvg(o, !!h, x)}<small>${h ? ESC(isimYalin(h.uid)) : 'Rüzgâr gülü tak'}</small></button>`;
+    } else if (tur === 'foto') {
+      const aci = h ? ((seedRng('ft' + h.h)() - .5) * 12).toFixed(1) : -3;
+      html = `<button class="yuva-dugme foto-dugme" data-bolge="foto" data-x="${x}" aria-label="${h ? `Polaroid: ${ESC(KATALOG.foto[h.k].not)}; yenisini yapıştır` : 'Boş yer; polaroid yapıştır'}"><span class="polaroid${h ? '' : ' bos-foto'}" style="transform:rotate(${aci}deg)"><i class="bant-parca"></i>${h ? fotoSvg(h.k) : '<span class="foto-bos">Fotoğraf yeri</span>'}<span class="foto-alt">${h ? ESC(KATALOG.foto[h.k].not) : 'Bir anı yapıştır'}</span></span>${h ? `<small>${ESC(isimYalin(h.uid))}</small>` : ''}</button>`;
+    } else if (tur === 'not') {
       const aci = h ? ((seedRng('np' + h.h)() - .5) * 10).toFixed(1) : 0;
       html = `<button class="yuva-dugme" data-bolge="mantar" data-x="${x}" aria-label="${h ? 'Raptiyeli not; üstüne yeni not as' : 'Boş pano; not as'}"><span class="mini-pano">${h ? `<span class="kagit" style="background:${NOT_RENK[x % NOT_RENK.length]};transform:rotate(${aci}deg)"><i class="raptiye"></i>${ESC(KATALOG.not[h.k].metin)}<small>— ${ESC(isimYalin(h.uid))}</small></span>` : '<span class="bos-yuva">Boş pano<br><b>Not as</b></span>'}</span></button>`;
     } else {

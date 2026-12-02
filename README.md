@@ -58,7 +58,7 @@ hazır listelerden seçilir.
 | Fıkra köşesi | 3 | Fıkra anlatılır, espri 7 saniye sonra "ba-dum-tıss" ile patlar. |
 | Mahalle korosu | 1 / nota | Ortak 16 vuruşluk şarkıya nota eklersin; döngü herkeste aynı vuruşta ilerler, "Şarkıyı dinle" ile çalar. |
 | Seyyar satıcı | 2 | Eskici, kestaneci, bozacı, tüpçü… 3 dakika sokakta bağırarak dolaşır. |
-| Kenar süsleri | 1 | Sayfanın sağına soluna aralıklı yerleşmiş kancalara kâğıt fener asar, küçük panolara raptiyeyle not iliştirirsin. |
+| Kenar süsleri | 1 | Sayfanın sağına soluna aralıklı, karışık yerleşmiş dört tür süs: kâğıt fener, raptiyeli not panosu, üstüne gelince dönen rüzgâr gülü ve komik notlu polaroid fotoğraf. |
 | Ters dünya | 4 | Sahne arkasında: bütün sayfa 20 saniye aynalanır, baş aşağı döner, yalpalar ya da küçülür. |
 | Yazı tipi makinesi | 3 | Sahne arkasında: bütün site 2 dakika el yazısı, daktilo, korsan, eski bilgisayar ya da çocuk defteri yazısıyla görünür. |
 | Eski kelime | 1 | Günün sözünün altında: unutulmaya yüz tutmuş bir kelimeyi anlamı ve komik bir örnekle 5 dakika öğretirsin. |
