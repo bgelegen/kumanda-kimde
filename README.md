@@ -51,6 +51,18 @@ hazır listelerden seçilir.
 | Mahalle kedisi Tekir | 1 / 2 / 3 | Herkes birlikte besler: mama, oyuncak, konserve. Tekir saatte biraz acıkır; tokluk ve keyif çubukları herkeste aynıdır. |
 | Uçurtma tepesi | 2 | Uçurtman 15 dakika tepede, adınla birlikte uçar. Aynı anda birçok uçurtma uçabilir. |
 | Dilek kuyusu | 1 | Kuyuya jeton atıp listeden bir dilek tutarsın; son dilekler herkese görünür. |
+| Apartman grubu | 1 | Listeden komik bir mesaj seçip apartman grubuna adınla yazarsın; son mesajlar sohbet gibi akar. |
+| Balkon dedikodusu | 2 | Nermin ve Saadet Teyze 5 dakika boyunca seçtiğin konuyu satır satır konuşur. |
+| Kayıp ilanı | 3 | Elektrik direğine 10 dakika ilan asılır: kayıp kumanda, motivasyon, tek çorap… |
+| Esnaf tabelası | 4 | Köşedeki dükkânın neon tabelası 15 dakika senin seçtiğin isim ve sloganla yanar. |
+| Mahalle hava raporu | 3 | "Dedikodu sağanağı", "Anne soğuğu" gibi 10 dakikalık resmî (!) rapor. |
+| Dolmuş durağı | 2 | Dolmuş 5 dakika seçtiğin hatta tur atar, şoför laf atar, korna çalar. |
+| Salyangoz yarışı | 1 / adım | 4 salyangoz, 10 dakikalık yarışlar. Her token bir adım; 15 adıma ilk varan kazanır. |
+| Tavla masası | 1 | Zar atarsın; sonuç hamleden hesaplanır, herkeste aynıdır. Çift gelirse özel tezahürat. |
+| Fıkra köşesi | 3 | Fıkra anlatılır, espri 7 saniye sonra "ba-dum-tıss" ile patlar. |
+| Seyyar satıcı | 2 | Simitçi, eskici, bozacı… 3 dakika sokakta bağırarak dolaşır. |
+| Çıkartma duvarı (sol kenar) | 1 | Sayfanın solundaki tuğla duvara 6 yerden birine çıkartma yapıştırırsın; üstüne yapıştırılana kadar durur. |
+| Mantar pano (sağ kenar) | 1 | Sağdaki mantar panoya raptiyeyle komik apartman notu iliştirirsin. Dar ekranlarda iki duvar sayfanın altına iner. |
 | Bugünün mahallelisi | — | Günün en cömerti, ezme ustası ve piksel ressamı sıralaması. |
 
 ![Mahalle meydanı: piksel duvarı, anket ve taç](docs/meydan.png)
