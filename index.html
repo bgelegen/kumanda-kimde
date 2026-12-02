@@ -221,7 +221,7 @@ main[data-filtre="gokkusagi"] { filter: hue-rotate(var(--ton, 0deg)); }
 .sayfa > main { grid-area: orta; width: 100%; }
 .ray-sol { grid-area: sol; } .ray-sag { grid-area: sag; }
 .ray { position: sticky; top: 16px; padding: 4px 14px 0; display: flex; justify-content: center; min-width: 0; }
-.ray-ic { width: 100%; max-width: 300px; border-radius: 18px; padding: 14px; box-shadow: 0 10px 30px -18px rgba(29, 26, 54, .5); }
+.ray-ic { width: 100%; max-width: 300px; max-height: calc(100vh - 32px); overflow: auto; overscroll-behavior: contain; border-radius: 18px; padding: 14px; box-shadow: 0 10px 30px -18px rgba(29, 26, 54, .5); }
 .ray-ic h2 { margin: 0; font: 400 17px/1.1 var(--tabela); color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
 .ray-not { margin: 6px 0 12px; font-size: 12.5px; line-height: 1.35; color: #fff; }
 .ray-not .jtn { width: 18px; height: 18px; font-size: 10px; vertical-align: -3px; }
@@ -229,7 +229,7 @@ main[data-filtre="gokkusagi"] { filter: hue-rotate(var(--ton, 0deg)); }
   background-size: 100% 22px, 44px 44px, 44px 44px; background-position: 0 0, 0 0, 22px 22px; }
 .mantar { background-color: #c99a62; background-image: radial-gradient(#a87a45 1.2px, transparent 1.6px), radial-gradient(#dcb27e 1px, transparent 1.4px); background-size: 9px 9px, 13px 13px; background-position: 0 0, 4px 6px; border: 8px solid #7a4e2a; }
 .mantar h2, .mantar .ray-not { color: #2b1a0c; text-shadow: none; }
-.yuvalar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.yuvalar { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
 .yuva { position: relative; border: 0; padding: 0; background: rgba(255, 255, 255, .12); border-radius: 12px; min-height: 110px; cursor: pointer; display: grid; place-items: center; font: inherit; color: inherit; }
 .yuva:hover, .yuva:focus-visible { outline: 3px dashed rgba(255, 255, 255, .85); outline-offset: 2px; }
 .mantar .yuva { background: rgba(0, 0, 0, .06); }
@@ -237,7 +237,7 @@ main[data-filtre="gokkusagi"] { filter: hue-rotate(var(--ton, 0deg)); }
 .izleyici .yuva { cursor: default; }
 .bos-yuva { font: 400 26px var(--tabela); color: rgba(255, 255, 255, .7); }
 .mantar .bos-yuva { color: rgba(43, 26, 12, .45); font-size: 20px; }
-.cikartma { display: block; width: 78%; filter: drop-shadow(0 3px 0 rgba(255, 255, 255, .9)) drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
+.cikartma { display: block; width: 70%; margin: 6px 0 14px; filter: drop-shadow(0 3px 0 rgba(255, 255, 255, .9)) drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
 .cikartma svg { display: block; width: 100%; height: auto; }
 .yuva small { position: absolute; left: 6px; right: 6px; bottom: 4px; font-size: 10.5px; color: #fff; text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kagit { position: relative; display: block; width: calc(100% - 6px); text-align: left; font-size: 12px; line-height: 1.32; color: #2b2645; padding: 16px 8px 8px; box-shadow: 0 6px 10px -6px rgba(0, 0, 0, .5); }
@@ -468,7 +468,7 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
 @media (max-width: 1639px) {
   .sayfa { grid-template-columns: minmax(0, 1fr); grid-template-areas: "orta" "sol" "sag"; }
   .ray { position: static; width: 100%; max-width: 1280px; margin: 0 auto 20px; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
-  .ray-ic { max-width: none; }
+  .ray-ic { max-width: none; max-height: none; overflow: visible; }
   .yuvalar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) { .yuvalar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
