@@ -36,6 +36,10 @@ hazır listelerden seçilir.
 | Kayan bant | 3 | Sayfanın tepesinde 5 dakika kayan manşet. |
 | Sahne teması | 4 | Bütün sayfanın ışıklarını 5 dakika değiştirir: Disko Gecesi, Çay Bahçesi, Atari Salonu… |
 | Maskot | 6 | 3 dakika boyunca sayfanın altında yürüyen karakter: kedi, ördek, robot, salyangoz, UFO. |
+| Hava makinesi | 3 | 3 dakika bütün sayfada yaprak, köpük, kayan yıldız, kelebek ya da balon uçuşur. |
+| Spot ışığı | 4 | Sayfa kararır, 45 saniye boyunca spot ışığı gezinir (klasik, disko, dedektif feneri). |
+| Film filtresi | 3 | Bütün sayfa 1 dakika siyah beyaz, sepya, gökkuşağı ya da eski kaset görünümüne geçer. |
+| Dans pisti | 5 | Bütün kutular 12 saniye herkeste aynı ritimle sallanır, zıplar ya da dalga yapar. |
 | Pencereler (Kumanda Apartmanı) | 2 | 6 pencereye 20 dakikalığına kedi, sardunya, çamaşır ipi, el sallayan teyze, disko topu, uzaylı kiracı… |
 | Gökyüzü | 3 | Apartmanın üstündeki gökyüzü 10 dakika: yıldızlı gece, sağanak, kar, gökkuşağı, kuyruklu yıldız, havai fişek. |
 | Kapıcı anonsu | 3 | Herkesin ekranının tepesinde 12 saniye, ding dong eşliğinde mahalle anonsu. |
@@ -44,6 +48,9 @@ hazır listelerden seçilir.
 | Kahve falı | 3 | Fincanı kapatırsın; falın (hamleden hesaplanır) bütün mahalleye okunur. |
 | Mahalle Ligi | 1 / gol | Galatasaray, Fenerbahçe, Beşiktaş ve Trabzonspor. Maçlar 30 dakika sürer; sahadaki takıma her token bir gol. Son 48 saatin puan durumu (galibiyet 3, beraberlik 1). |
 | İkram | 2 | Bütün mahalleye çay, simit, lokum, dondurma, kolonya ya da pişmaniye ısmarlarsın; 10 saniye herkesin ekranına yağar. |
+| Mahalle kedisi Tekir | 1 / 2 / 3 | Herkes birlikte besler: mama, oyuncak, konserve. Tekir saatte biraz acıkır; tokluk ve keyif çubukları herkeste aynıdır. |
+| Uçurtma tepesi | 2 | Uçurtman 15 dakika tepede, adınla birlikte uçar. Aynı anda birçok uçurtma uçabilir. |
+| Dilek kuyusu | 1 | Kuyuya jeton atıp listeden bir dilek tutarsın; son dilekler herkese görünür. |
 | Bugünün mahallelisi | — | Günün en cömerti, ezme ustası ve piksel ressamı sıralaması. |
 
 ![Mahalle meydanı: piksel duvarı, anket ve taç](docs/meydan.png)
@@ -76,6 +83,10 @@ Token oyun parasıdır; satın alınamaz, gerçek ödeme yoktur.
   (sıra, ezme, süre dolumu). Listede olmayan bir öğe yayına çıkmaz.
 - **Senkron:** TV programları canvas üzerinde, istasyonlar WebAudio ile, yayının sunucu saatindeki başlangıç
   anından hesaplanarak çizilir ve çalınır; herkes aynı saniyeyi görür ve duyar.
+  Her tarayıcı kendi saatinin sunucudan farkını birkaç ölçümle (gidiş-dönüş süresi en kısa olanı alarak) bulur
+  ve bu farkı yavaş yavaş uygular; böylece saat hiç geri sarmaz. Maskot, kayan bant, dans pisti ve uçurtmalar da
+  aynı ortak saate bağlıdır.
+- **Hamle defteri:** Yalnız içinde bulunulan saatin hamlelerini gösterir; her saat başı temizlenir.
 - **Gizlilik:** Diğer oyuncular yalnız adını ve soyadının baş harfini görür (ör. "Batuhan G.").
 
 ## Canlıya alma (Firebase + GitHub Pages)
