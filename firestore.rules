@@ -11,6 +11,14 @@ service cloud.firestore {
     function saatNo(t) { return math.floor(t.toMillis() / 3600000); }
     function turNo(t) { return math.floor((t.toMillis() + 10800000) / 21600000); }
     function yol(koleksiyon, id) { return /databases/$(database)/documents/$(koleksiyon)/$(id); }
+    // Görünen ad serbest yazılamaz: Google hesabındaki addan türetilir ("Batuhan G." ya da yalnız "Batuhan").
+    function adGecerli(ad) {
+      let tam = request.auth.token.get('name', '');
+      let p = (tam is string ? tam : '').trim().split('\\s+');
+      return ad is string && ad.size() >= 1 && ad.size() <= 24 && (
+        (tam is string && tam.trim().size() > 0 && (ad == p[0] || (p.size() > 1 && ad == p[0] + ' ' + p[p.size() - 1][0] + '.')))
+        || ((!(tam is string) || tam.trim().size() == 0) && ad == 'Komşu'));
+    }
 
     // Cüzdan: herkes okur, yalnız sahibi şu üç yoldan biriyle değiştirebilir.
     match /cuzdan/{uid} {
@@ -43,11 +51,11 @@ service cloud.firestore {
       allow read: if true;
       allow create: if girisli() && request.auth.uid == uid
         && n().keys().hasOnly(['ad', 'bakiye', 'dolum'])
-        && n().ad is string && n().ad.size() <= 24
+        && adGecerli(n().ad)
         && n().bakiye == 10 && n().dolum == request.time;
       allow update: if girisli() && request.auth.uid == uid
         && n().keys().hasOnly(['ad', 'bakiye', 'dolum', 'son', 'odul'])
-        && n().ad is string && n().ad.size() <= 24
+        && (n().ad == o().ad || adGecerli(n().ad))
         && n().bakiye is int && n().bakiye >= 0
         && (dolumYolu() || harcamaYolu() || odulYolu() || (yonetici() && n().bakiye <= 300));
       allow delete: if false;
@@ -55,8 +63,13 @@ service cloud.firestore {
 
     // Hamle: herkes okur; yalnız giriş yapan, kendi adına, sunucu saatiyle ve cüzdanından düşerek yazar.
     match /hamle/{id} {
+      function d() { return request.resource.data; }
       allow read: if true;
       allow create: if girisli()
+        && d().z is string && d().z.matches('^[a-z0-9]{1,12}$')
+        && d().k is string && d().k.matches('^[A-Za-z0-9_-]{1,16}$')
+        && (!('x' in d()) || (d().x is int && d().x >= 0 && d().x < 64 && d().y is int && d().y >= 0 && d().y < 64))
+        && (!('hedef' in d()) || (d().hedef is string && d().hedef.matches('^[A-Za-z0-9]{1,64}$')))
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid', 'z', 'k', 'm', 't', 'x', 'y', 'hedef'])
         && request.resource.data.t == request.time
@@ -91,7 +104,20 @@ service cloud.firestore {
       allow update: if gecerliDeneme() && request.time >= resource.data.t + duration.value(6, 'h');
       allow delete: if false;
     }
-    // Ödül: cevaplar anahtarla birebir aynıysa ve deneme 45 saniye içinde bittiyse.
+    // Cevap: deneme başına tek kayıt, sonradan değişmez. Ödül yalnız bu kayda bakar (deneme-yanılma işe yaramaz).
+    match /cevap/{id} {
+      allow read: if false;
+      allow create: if girisli()
+        && id == request.auth.uid + '_' + string(request.resource.data.p)
+        && request.resource.data.keys().hasOnly(['uid', 'p', 'cevaplar', 't'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.t == request.time
+        && request.resource.data.cevaplar is list && request.resource.data.cevaplar.size() <= 10
+        && get(yol('deneme', request.auth.uid)).data.p == request.resource.data.p
+        && request.time < get(yol('deneme', request.auth.uid)).data.t + duration.value(45, 's');
+      allow update, delete: if false;
+    }
+    // Ödül: kaydedilen cevaplar anahtarla birebir aynıysa.
     match /odul/{id} {
       allow read: if true;
       allow create: if girisli()
@@ -100,8 +126,8 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.t == request.time
         && get(yol('deneme', request.auth.uid)).data.p == request.resource.data.p
-        && request.time < get(yol('deneme', request.auth.uid)).data.t + duration.value(45, 's')
-        && request.resource.data.cevaplar == get(yol('anahtar', string(request.resource.data.p))).data.cevaplar
+        && request.resource.data.cevaplar == get(yol('cevap', id)).data.cevaplar
+        && get(yol('cevap', id)).data.cevaplar == get(yol('anahtar', string(request.resource.data.p))).data.cevaplar
         && getAfter(yol('cuzdan', request.auth.uid)).data.odul == id
         && (yonetici() || getAfter(yol('cuzdan', request.auth.uid)).data.bakiye == get(yol('cuzdan', request.auth.uid)).data.bakiye + 5);
       allow update, delete: if false;
@@ -113,7 +139,7 @@ service cloud.firestore {
       allow create, update: if girisli()
         && request.resource.data.keys().hasOnly(['uid', 'a', 's', 't'])
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.a is string && request.resource.data.a.size() <= 40
+        && request.resource.data.a is string && request.resource.data.a.matches('^[A-Za-z0-9_-]{1,40}$')
         && id == request.resource.data.a + '_' + request.auth.uid
         && request.resource.data.s is int && request.resource.data.s >= 0 && request.resource.data.s < 4
         && request.resource.data.t == request.time;
@@ -127,6 +153,13 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['rol', 't'])
         && request.resource.data.rol in ['oyuncu', 'izleyici']
         && request.resource.data.t == request.time;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    // Oyuncu sayımı için: yalnız giriş yapanlar kendi satırını yazar.
+    match /oyuncu/{uid} {
+      allow read: if true;
+      allow create, update: if girisli() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t == request.time;
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
   }

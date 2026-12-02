@@ -67,7 +67,7 @@ Token oyun parasıdır; satın alınamaz, gerçek ödeme yoktur.
 
 ## Nasıl çalışır?
 
-- **Tek sayfa:** Bütün site `index.html` içinde; dışarıdan yalnız Google Fonts ve Firebase yüklenir.
+- **Tek sayfa:** Sayfa `index.html`, kod `app.js`; dışarıdan yalnız Google Fonts ve Firebase yüklenir.
 - **İki mod:**
   - **Canlı (Firebase):** Giriş Google hesabıyla yapılır; giriş yapmayan herkes yayını canlı izler.
   - **Demo:** `firebase-config.js` boşsa site sahte komşularla (Çaycı Remzi, Pamuk Teyze, Bilgisayarcı Sinan) tek kişilik
@@ -77,7 +77,8 @@ Token oyun parasıdır; satın alınamaz, gerçek ödeme yoktur.
     aynı anda yazılan bir hamle kadar harcama, doğru cevaplı bir hızlı soru ödülüyle tam +5.
   - Hamleler (`hamle/…`) sunucu saatiyle ve cüzdandan düşülerek yazılır; kimse başkası adına ya da bakiyesini aşarak hamle yapamaz.
   - Hızlı soruların cevap anahtarı (`anahtar/…`) kimseye açık değildir; cevaplar sunucuda karşılaştırılır.
-    Yeni deneme son denemeden 6 saat sonra açılır ve deneme 45 saniye içinde bitmelidir.
+    Yeni deneme son denemeden 6 saat sonra açılır. Cevaplar 45 saniye içinde, deneme başına bir kez kaydedilir
+    (`cevap/…`) ve sonradan değiştirilemez; ödül yalnız bu kayda bakar, deneme-yanılmayla alınamaz.
   - Aynı hesap iki sekmede aynı anda jeton atsa bile bakiye hesabı bozulmaz (işlemler sunucuda sırayla doğrulanır).
 - **Yayın durumu:** Bir sunucuda tutulmaz; her izleyici bütün hamlelerden aynı kurallarla aynı yayını hesaplar
   (sıra, ezme, süre dolumu). Listede olmayan bir öğe yayına çıkmaz.
@@ -87,7 +88,12 @@ Token oyun parasıdır; satın alınamaz, gerçek ödeme yoktur.
   ve bu farkı yavaş yavaş uygular; böylece saat hiç geri sarmaz. Maskot, kayan bant, dans pisti ve uçurtmalar da
   aynı ortak saate bağlıdır.
 - **Hamle defteri:** Yalnız içinde bulunulan saatin hamlelerini gösterir; her saat başı temizlenir.
-- **Gizlilik:** Diğer oyuncular yalnız adını ve soyadının baş harfini görür (ör. "Batuhan G.").
+- **Gizlilik:** Diğer oyuncular yalnız adını ve soyadının baş harfini görür (ör. "Batuhan G."). Görünen ad
+  sunucuda Google hesabındaki addan türetilir; kimse kendine istediği adı yazamaz. Adı olmayan hesap "Komşu" görünür.
+- **Güvenlik:** Sayfa bir içerik güvenlik politikasıyla (CSP) yalnız kendi kodunu, Google Fonts'u ve Firebase'i
+  çalıştırır; başka bir sitenin içine gömülürse açılmaz. Hamle alanları sunucuda biçim ve boyut olarak doğrulanır.
+- **Kim burada:** Her ziyaretçi dakikada bir kendi satırını yazar ve sayıyı sunucudan tek sorguyla alır; herkes herkesin
+  nabzını okumadığı için Firebase'in ücretsiz okuma kotası korunur.
 
 ## Canlıya alma (Firebase + GitHub Pages)
 
