@@ -66,7 +66,7 @@ header .sarici { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 
 .duyuru { margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; background: #fff7d6; border: 1.5px solid #ecd78a; }
 .duyuru[hidden] { display: none; }
 
-main.sarici { padding-block: 4px 130px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: "tv radyo" "tv defter" "alt alt" "meydan meydan" "sahne sahne"; }
+main.sarici { padding-block: 4px 130px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: "tv radyo" "tv defter" "alt alt" "meydan meydan" "apartman apartman" "sahne sahne"; }
 .bolum { background: var(--kart); border-radius: 20px; border: 1.5px solid var(--cizgi); padding: 16px; min-width: 0; }
 .bolum-bas { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
 .bolum-bas h2 { margin: 0; font: 400 18px/1.1 var(--tabela); }
@@ -199,6 +199,29 @@ header .logo p { opacity: .8; }
 .maskot .balon { position: absolute; bottom: 92px; left: 50%; transform: translateX(-50%); background: #fff; border: 2px solid var(--murekkep); border-radius: 12px; padding: 2px 10px; font-weight: 700; font-size: 13px; white-space: nowrap; color: var(--murekkep); }
 .efekt-tuval { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 16; }
 .meydan { grid-area: meydan; }
+.apartman { grid-area: apartman; }
+.apt-izgara { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.apt-sahne { border-radius: 14px; overflow: hidden; background: #cfe7f3; }
+.apt-sahne svg { display: block; width: 100%; height: auto; }
+.apt-pencere { cursor: pointer; }
+.apt-pencere:hover .cerceve, .apt-pencere:focus-visible .cerceve { stroke: var(--sari); stroke-width: 6; }
+.izleyici .apt-pencere { cursor: default; }
+.izleyici .apt-pencere:hover .cerceve { stroke: #5a3a28; stroke-width: 5; }
+.apt-yan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.kumbara-bar { margin-top: 10px; height: 14px; border-radius: 999px; background: #e3e0ef; overflow: hidden; }
+.kumbara-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--jeton), #f6d867); transition: width .6s; }
+.kumbara-dugme { display: flex; gap: 6px; margin-top: auto; flex-wrap: wrap; }
+.kumbara-dugme .kap { padding: 6px 12px 6px 6px; font-size: 14px; }
+.cark-k, .kumbara-k { grid-column: span 1; }
+.cark-ic { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; margin-top: 8px; }
+.cark-ic svg { width: 96px; height: 96px; }
+.cark-son { list-style: none; margin: 4px 0 0; padding: 0; font-size: 12px; color: var(--soluk); display: grid; gap: 2px; }
+.anons-kutu { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 18; width: min(640px, calc(100% - 32px));
+  display: flex; gap: 14px; align-items: center; padding: 14px 18px; border-radius: 18px; background: #fff; border: 3px solid var(--murekkep); box-shadow: 0 16px 40px -16px rgba(0,0,0,.5); animation: anons .4s cubic-bezier(.3, 1.5, .5, 1); }
+.anons-kutu svg { width: 46px; height: 46px; flex: none; }
+.anons-kutu small { font-weight: 700; color: var(--kirmizi); }
+.anons-kutu p { margin: 2px 0 0; font: 400 19px/1.25 var(--tabela); color: var(--murekkep); }
+@keyframes anons { from { transform: translate(-50%, -30px); opacity: 0; } }
 .meydan-izgara { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, .8fr); gap: 14px; align-items: start; }
 .duvar-kutu, .anket-kutu, .tac-kutu { border-radius: 14px; background: #f6f4fb; padding: 14px; min-width: 0; display: flex; flex-direction: column; }
 .duvar { margin-top: 10px; display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; padding: 6px; background: #2b2645; border-radius: 10px; aspect-ratio: 16 / 10; max-width: 100%; }
@@ -234,6 +257,11 @@ header .logo p { opacity: .8; }
 .kisiler label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--cizgi); cursor: pointer; font-weight: 700; font-size: 14px; }
 .kisiler label:has(input:checked) { border-color: var(--pembe); background: #fdeaf4; }
 dialog#giris, dialog#quiz { width: min(560px, calc(100% - 24px)); }
+.profil { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.arti { border: 0; border-radius: 999px; padding: 2px 8px; font: 700 11px/1.4 var(--govde); background: var(--yesil); color: #fff; cursor: pointer; white-space: nowrap; animation: arti 2.4s ease-in-out infinite; }
+.arti:hover { background: #2f8747; }
+.arti.q-bekle { background: rgba(255,255,255,.14); color: #cdc8e8; animation: none; }
+@keyframes arti { 50% { box-shadow: 0 0 0 4px rgba(58, 158, 85, .35); } }
 .quiz-btn { border: 0; border-radius: 999px; padding: 9px 16px; background: var(--yesil); color: #fff; font-weight: 700; cursor: pointer; }
 .quiz-btn:hover { background: #2f8747; }
 .quiz-btn.q-bekle { background: var(--kart); color: var(--soluk); box-shadow: inset 0 0 0 1.5px var(--cizgi); }
@@ -271,7 +299,8 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
 
 
 @media (max-width: 980px) {
-  main.sarici { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv" "radyo" "alt" "meydan" "sahne" "defter"; }
+  main.sarici { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tv" "radyo" "alt" "meydan" "apartman" "sahne" "defter"; }
+  .apt-izgara { grid-template-columns: minmax(0, 1fr) !important; }
   .meydan-izgara { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .duvar-kutu { grid-column: 1 / -1; }
   .sahne-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .alt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -283,7 +312,7 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
   .alt { grid-template-columns: minmax(0, 1fr); }
   .alt .afis, .alt .soz, .alt .cikartmalar-b { grid-column: 1; }
   .afis-cerceve { max-width: 300px; margin: 0 auto; }
-  .sahne-izgara, .lakaplar, .meydan-izgara { grid-template-columns: minmax(0, 1fr); }
+  .sahne-izgara, .lakaplar, .meydan-izgara, .apt-yan { grid-template-columns: minmax(0, 1fr); }
   .maskot { width: 72px; height: 72px; }
   .kasa { padding: 10px 10px 10px; border-radius: 24px; }
   .cam, .cam::after { border-radius: 14px; }
@@ -299,10 +328,10 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
     <span class="canli"><b></b><span id="izleyen">Canlı</span></span>
     <button class="ses-btn" id="ses" aria-pressed="false">Sesi aç</button>
     <button class="giris-btn" id="giris-ac">Giriş yap</button>
-    <button class="quiz-btn" id="quiz-ac" hidden>Hızlı sorular · +5</button>
-    <div class="cuzdan" id="cuzdan" hidden><img class="avatar" id="avatar" alt=""><div><strong class="sayi" id="bakiye">10</strong> <span>token</span><small id="plan">Enerji dolu</small></div><button class="cikis" id="cikis" title="Çıkış yap ve anonim izle">Çıkış</button></div>
+    <div class="cuzdan" id="cuzdan" hidden><div class="profil"><img class="avatar" id="avatar" alt=""><button class="arti" id="quiz-ac" title="Hızlı soruları bil, +5 token kazan">+5 token</button></div><div><strong class="sayi" id="bakiye">10</strong> <span>token</span><small id="plan">Enerji dolu</small></div><button class="cikis" id="cikis" title="Çıkış yap ve anonim izle">Çıkış</button></div>
   </div>
 </header>
+<div class="anons-kutu" id="anons-kutu" hidden role="status"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18h8l16-10v32L14 30H6z" fill="#f2c230" stroke="#1d1a36" stroke-width="3" stroke-linejoin="round"/><path d="M36 16q6 8 0 16M40 11q10 13 0 26" stroke="#1d1a36" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><small>Kapıcı anonsu</small><p id="anons-yazi"></p></div></div>
 <div class="tac-serit" id="tac-serit" hidden><span class="tac-ikon"></span><p id="tac-yazi"></p></div>
 <div class="bant" id="bant" aria-live="off"><span class="bant-ic" id="bant-ic">Kayan bant boş. 3 token atan buraya mahallenin manşetini koyar.</span></div>
 
@@ -393,6 +422,23 @@ body[data-tema="pembe"] { --duvar: #fbe1ee; --desen: radial-gradient(circle, rgb
         <p class="mini-su" id="tac-su">Taht boş.</p>
         <p class="kim" id="kim-tac"></p>
         <button class="kap" data-bolge="tac"><span class="jtn">8</span>Tacı tak</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum apartman" aria-labelledby="apt-b">
+    <div class="bolum-bas"><h2 id="apt-b">Kumanda Apartmanı</h2><span class="fiyat">pencereye tıkla · <span class="jtn">2</span></span></div>
+    <div class="apt-izgara">
+      <div class="apt-sahne"><svg id="apt" viewBox="0 0 640 520" role="img" aria-label="Kumanda Apartmanı"></svg></div>
+      <div class="apt-yan">
+        <div class="mini"><div class="mini-bas"><h3>Gökyüzü</h3><span class="fiyat"><span class="jtn">3</span></span></div><p class="mini-su" id="su-gok">Bulutlu, sıradan bir gün.</p><p class="kim" id="kim-gok"></p><button class="kap" data-bolge="gok"><span class="jtn">3</span>Havayı değiştir</button></div>
+        <div class="mini"><div class="mini-bas"><h3>Kapıcı anonsu</h3><span class="fiyat"><span class="jtn">3</span></span></div><p class="mini-su" id="su-anons">Hoparlör sessiz.</p><p class="kim" id="kim-anons"></p><button class="kap" data-bolge="anons"><span class="jtn">3</span>Anons ettir</button></div>
+        <div class="mini kumbara-k"><div class="mini-bas"><h3>Ortak kumbara</h3><span class="fiyat">hedef 30</span></div>
+          <div class="kumbara-bar"><i id="kumbara-dolu"></i></div><p class="mini-su sayi" id="su-kumbara">0 / 30</p><p class="kim" id="kim-kumbara"></p>
+          <div class="kumbara-dugme"><button class="kap" data-bolge="kumbara" data-k="at" data-m="1"><span class="jtn">1</span>At</button><button class="kap" data-bolge="kumbara" data-k="at" data-m="3"><span class="jtn">3</span>At</button><button class="kap" data-bolge="kumbara" data-k="at" data-m="5"><span class="jtn">5</span>At</button></div></div>
+        <div class="mini cark-k"><div class="mini-bas"><h3>Çarkıfelek</h3><span class="fiyat"><span class="jtn">2</span></span></div>
+          <div class="cark-ic"><svg id="cark" viewBox="-110 -110 220 220" aria-hidden="true"></svg><div><p class="mini-su" id="su-cark">Çark seni bekliyor.</p><ol class="cark-son" id="cark-son"></ol></div></div>
+          <button class="kap" data-bolge="cark" data-k="cevir" data-m="2"><span class="jtn">2</span>Çevir</button></div>
       </div>
     </div>
   </section>
@@ -557,6 +603,51 @@ const TAC = [
   { id: 'gizemli', ad: 'Gizemli Zengin', not: 'Bu tokenlar nereden geldi? Kimse bilmiyor.' },
   { id: 'kanepe', ad: 'Kanepe İmparatoru', not: 'En rahat koltuk senin.' },
 ];
+for (let i = 1; i <= 6; i++) BOLGE['p' + i] = { ad: `${['Zemin', 'Zemin', '1. kat', '1. kat', '2. kat', '2. kat'][i - 1]} ${i % 2 ? 'sol' : 'sağ'} pencere`, taban: 2, tur: 'pencere', sure: 1200, aciklama: 'Pencerede 20 dakika durur.' };
+BOLGE.gok = { ad: 'Gökyüzü', taban: 3, tur: 'gok', sure: 600, aciklama: 'Apartmanın üstündeki gökyüzünü 10 dakika değiştirir.' };
+BOLGE.anons = { ad: 'Kapıcı anonsu', taban: 3, tur: 'anons', sure: 12, aciklama: 'Herkesin ekranında 12 saniye, ding dong eşliğinde okunur.' };
+BOLGE.cark = { ad: 'Çarkıfelek', taban: 2, tur: 'cark', ozel: true, aciklama: 'Çarkı çevirirsin; ne çıktığını bütün mahalle görür.' };
+BOLGE.kumbara = { ad: 'Ortak kumbara', taban: 1, tur: 'kumbara', ozel: true, aciklama: 'Herkes birlikte doldurur; dolunca bütün mahallede şenlik başlar.' };
+const KUMBARA_HEDEF = 30;
+const PENCERE = [
+  { id: 'kedi', ad: 'Pencerede kedi', not: 'Kuyruğunu sallar, sokağı denetler.' },
+  { id: 'saksi', ad: 'Sardunya saksısı', not: 'Teyzelerin gururu.' },
+  { id: 'camasir', ad: 'Çamaşır ipi', not: 'Rengârenk çoraplar rüzgârda.' },
+  { id: 'isik', ad: 'Işık yanıyor', not: 'Gece yarısı ders çalışan biri var.' },
+  { id: 'perde', ad: 'Perde kapalı', not: 'Gizemli komşu. Kimse yüzünü görmedi.' },
+  { id: 'teyze', ad: 'El sallayan teyze', not: '“Yavrum bir dakika yukarı çıksana.”' },
+  { id: 'disko', ad: 'Disko topu', not: 'Bu dairede her akşam parti var.' },
+  { id: 'uzayli', ad: 'Uzaylı kiracı', not: 'Kirayı hep zamanında öder.' },
+  { id: 'akvaryum', ad: 'Akvaryum', not: 'Balık Nemo değil, adı Hamsi.' },
+  { id: 'kus', ad: 'Muhabbet kuşu', not: 'Bütün gün “Kumanda kimde?” diye bağırır.' },
+];
+const GOK = [
+  { id: 'gunes', ad: 'Güneşli öğle', not: 'Çamaşır kurutma havası.' },
+  { id: 'gece', ad: 'Yıldızlı gece', not: 'Balkonda çay saati.' },
+  { id: 'yagmur', ad: 'Sağanak yağmur', not: 'Şemsiyesini unutan herkes ıslanır.' },
+  { id: 'kar', ad: 'Lapa lapa kar', not: 'Okullar tatil mi? Değil.' },
+  { id: 'gokkusagi', ad: 'Gökkuşağı', not: 'Yağmurdan sonra mahalle güzelleşir.' },
+  { id: 'kuyruklu', ad: 'Kuyruklu yıldız', not: 'Dilek tut, kumanda sende olsun.' },
+  { id: 'fisek', ad: 'Havai fişek', not: 'Kimin düğünü belli değil.' },
+];
+const ANONS = [
+  { id: 'a1', metin: 'Sayın komşular, kapıcı Remzi efendi çayı demlemiştir.' },
+  { id: 'a2', metin: 'Asansör yine bozuk. Merdivenler sağlığa iyidir.' },
+  { id: 'a3', metin: '3 numaranın kedisi kayıp değil, sadece saklanıyor.' },
+  { id: 'a4', metin: 'Otoparka çift park eden araç sahibi: kalbimizi kırdınız.' },
+  { id: 'a5', metin: 'Kapı önüne terlik bırakan komşu: artık terlik sergimiz var.' },
+  { id: 'a6', metin: 'Akşam sekizde balkonda alkış provası yapılacaktır.' },
+  { id: 'a7', metin: 'Kumanda kayıp değildir. Sadece başkasındadır.' },
+  { id: 'a8', metin: 'Aidatlar ödenmiştir. Şaka şaka, ödenmemiştir.' },
+  { id: 'a9', metin: 'Su kesintisi yoktur. Yine de bir bardak su için.' },
+];
+const CARK = [
+  { ad: 'Bir bardak çay', renk: '#df3e36' }, { ad: 'Hiçbir şey (ama çok güzel döndü)', renk: '#3550d6' },
+  { ad: 'Kapıcıdan selam', renk: '#f2c230' }, { ad: 'Teyzeden kolonya', renk: '#3a9e55' },
+  { ad: 'Bugün şanslı günün', renk: '#cf3f93' }, { ad: 'Yarın şanslı günün', renk: '#22a9bd' },
+  { ad: 'Simit hakkı', renk: '#e8742a' }, { ad: 'Mahallenin en iyi dansçısı', renk: '#6b5fb0' },
+];
+const carkSonuc = (h) => Math.floor(seedRng('cark' + h.uid + h.h)() * CARK.length);
 const tacSvg = (renk = '#f2c230') => `<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 40 L8 12 L22 26 L32 6 L42 26 L56 12 L60 40 Z" fill="${renk}" stroke="#9b7208" stroke-width="3" stroke-linejoin="round"/><rect x="4" y="38" width="56" height="8" rx="3" fill="${renk}" stroke="#9b7208" stroke-width="3"/><circle cx="32" cy="6" r="4" fill="#df3e36"/><circle cx="8" cy="12" r="3.5" fill="#22a9bd"/><circle cx="56" cy="12" r="3.5" fill="#22a9bd"/></svg>`;
 const LAKAP = [
   { id: 'kral', ad: 'Kumanda Kralı' }, { id: 'sultan', ad: 'Ekran Sultanı' }, { id: 'cayci', ad: 'Çaycı Başı' },
@@ -626,6 +717,11 @@ const KATALOG = {
   anket: Object.fromEntries(ANKET.map((s) => [s.id, s])),
   ithaf: Object.fromEntries(ITHAF.map((s) => [s.id, s])),
   tac: Object.fromEntries(TAC.map((s) => [s.id, s])),
+  pencere: Object.fromEntries(PENCERE.map((s) => [s.id, s])),
+  gok: Object.fromEntries(GOK.map((s) => [s.id, s])),
+  anons: Object.fromEntries(ANONS.map((s) => [s.id, s])),
+  cark: { cevir: { ad: 'Çarkı çevir' } },
+  kumbara: { at: { ad: 'Kumbaraya at' } },
 };
 const LAKAP_AD = Object.fromEntries(LAKAP.map((l) => [l.id, l.ad]));
 const ogeler = (b) => KATALOG[BOLGE[b].tur];
@@ -695,9 +791,15 @@ function yayinHesapla(oyuncular, simdi) {
       st.su = s ? { ...s, baslangic: onceki, bitis: onceki + ogeSure(z, s.k) } : null;
     }
   };
-  const duvar = {};
+  const duvar = {}, carklar = [], kumbara = [];
   for (const h of hamleler) {
-    if (BOLGE[h.z].ozel) { duvar[h.y * DUVAR_G + h.x] = h; continue; }
+    if (BOLGE[h.z].ozel) {
+      const tur = BOLGE[h.z].tur;
+      if (tur === 'piksel') duvar[h.y * DUVAR_G + h.x] = h;
+      else if (tur === 'cark') { carklar.push(h); olaylar.push({ ...h, sonuc: 'yayin', not: CARK[carkSonuc(h)].ad }); }
+      else if (tur === 'kumbara') { if (pencereNo(h.t) === pencereNo(simdi)) kumbara.push(h); olaylar.push({ ...h, sonuc: 'yayin' }); }
+      continue;
+    }
     const st = bolgeler[h.z];
     ilerlet(st, h.z, h.t);
     let sonuc;
@@ -707,7 +809,7 @@ function yayinHesapla(oyuncular, simdi) {
     olaylar.push({ ...h, sonuc });
   }
   for (const [z, st] of Object.entries(bolgeler)) ilerlet(st, z, simdi);
-  return { bolgeler, olaylar: olaylar.reverse().slice(0, 30), duvar };
+  return { bolgeler, olaylar: olaylar.reverse().slice(0, 30), duvar, carklar, kumbara };
 }
 
 // =====================================================================
@@ -742,8 +844,7 @@ const isim = (uid) => {
 const isimYalin = (uid) => {
   if (uid === benimId) return 'Sen';
   const ad = altyapi === 'claude' ? (isimler[uid] && isimler[uid] !== 'Biri' ? isimler[uid] : '') : String((oyuncular[uid] || {}).ad || '').slice(0, 24);
-  const lk = LAKAP_AD[(oyuncular[uid] || {}).lakap] || '';
-  return ad && lk ? `${ad} (${lk})` : ad || lk || 'Biri';
+  return ad || 'Biri';
 };
 
 // =====================================================================
@@ -787,10 +888,10 @@ function fbKimlik() {
 }
 
 function demoKur() {
-  const KOMSU = [{ id: 'd_remzi', ad: 'Çaycı Remzi', lakap: 'cayci' }, { id: 'd_pamuk', ad: 'Pamuk Teyze', lakap: 'kanepe' }, { id: 'd_sinan', ad: 'Bilgisayarcı Sinan', lakap: 'dj' }];
+  const KOMSU = [{ id: 'd_remzi', ad: 'Çaycı Remzi' }, { id: 'd_pamuk', ad: 'Pamuk Teyze' }, { id: 'd_sinan', ad: 'Bilgisayarcı Sinan' }];
   const veri = {};
   const sayac = {};
-  const yeniKomsu = (k) => { sayac[k.id] = (sayac[k.id] || 0) + 1; const id = `${k.id}_${sayac[k.id]}`; veri[id] = { ad: k.ad, lakap: k.lakap, kontrol: { t: Date.now() - 1000, bakiye: 60 }, hamleler: [] }; return id; };
+  const yeniKomsu = (k) => { sayac[k.id] = (sayac[k.id] || 0) + 1; const id = `${k.id}_${sayac[k.id]}`; veri[id] = { ad: k.ad, kontrol: { t: Date.now() - 1000, bakiye: 60 }, hamleler: [] }; return id; };
   const aktif = {};
   for (const k of KOMSU) aktif[k.id] = yeniKomsu(k);
   try { const b = JSON.parse(localStorage.getItem('kk-demo-ben')); if (b && typeof b === 'object') veri.d_sen = b; } catch { /* özel pencere */ }
@@ -802,7 +903,7 @@ function demoKur() {
     doc: (id) => ({ async set(v) { veri[id] = structuredClone(v); if (id === 'd_sen') { try { localStorage.setItem('kk-demo-ben', JSON.stringify(v)); } catch { /* özel pencere */ } } yay(); } }),
   }) };
   oda = { presence: async () => {}, peers: () => [1, 2, 3, 4].map((i) => ({ presence: { rol: i < 4 ? 'oyuncu' : 'izleyici' } })), onPeers: () => () => {} };
-  const BOLGELER = ['radyo', 'radyo', 'c1', 'c2', 'kenar', 'efekt', 'bant', 'tema', 'soz', 'piksel', 'piksel', 'piksel', 'anket', 'maskot', 'afis', 'ekran', 'tac', 'ithaf'];
+  const BOLGELER = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'gok', 'anons', 'cark', 'kumbara', 'kumbara', 'radyo', 'radyo', 'c1', 'c2', 'kenar', 'efekt', 'bant', 'tema', 'soz', 'piksel', 'piksel', 'piksel', 'anket', 'maskot', 'afis', 'ekran', 'tac', 'ithaf'];
   const hamle = () => {
     const k = KOMSU[Math.floor(Math.random() * KOMSU.length)];
     let id = aktif[k.id];
@@ -814,7 +915,7 @@ function demoKur() {
     if (z === 'piksel') { ek.x = Math.floor(Math.random() * DUVAR_G); ek.y = Math.floor(Math.random() * DUVAR_Y); }
     if (z === 'ithaf') { const kim = Object.keys(veri).filter((u) => u !== id); if (!kim.length) return; ek.hedef = kim[Math.floor(Math.random() * kim.length)]; }
     if (z === 'ekran' && yayin.bolgeler.ekran.su) return;
-    const m = z === 'piksel' ? 1 : (f.sira && Math.random() < .7 ? f.sira : f.hemen);
+    const m = z === 'piksel' || z === 'cark' ? BOLGE[z].taban : z === 'kumbara' ? [1, 3, 5][Math.floor(Math.random() * 3)] : (f.sira && Math.random() < .7 ? f.sira : f.hemen);
     veri[id].hamleler.push({ h: Math.random().toString(36).slice(2, 10), z, k: sec[Math.floor(Math.random() * sec.length)], m, t: Date.now(), ...ek });
     yay();
   };
@@ -834,8 +935,7 @@ async function kimlikYenile() {
     ben = fbKimlik(); benimId = ben ? ben.id : null; yetkili = !!ben;
   } else {
     benimId = 'd_sen'; yetkili = true;
-    const lk = LAKAP_AD[(oyuncular.d_sen || {}).lakap];
-    ben = { id: 'd_sen', name: 'Sen', avatarUrl: avatarYap(lk || 'S') };
+    ben = { id: 'd_sen', name: 'Sen', avatarUrl: avatarYap('S') };
   }
 }
 const girisMumkun = () => altyapi !== 'claude' || yetkili;
@@ -916,24 +1016,23 @@ function modUygula(m) {
 function modKaydet(m) { try { localStorage.setItem('kk-mod', m); } catch { /* özel pencere */ } }
 function girisAc() {
   const d = $('#giris');
-  const secili = (oyuncular[benimId] || {}).lakap || 'kral';
   const geri = eskiOyuncu();
-  d.innerHTML = `<div class="giris-ic"><h2 id="giris-baslik">${geri ? `Tekrar hoş geldin, ${ESC(LAKAP_AD[secili] || 'komşu')}` : 'Kumandaya geçiyor musun?'}</h2>
+  d.innerHTML = `<div class="giris-ic"><h2 id="giris-baslik">${geri ? `Tekrar hoş geldin${ben && ben.name && ben.name !== 'Sen' ? ', ' + ESC(ben.name) : ''}` : 'Kumandaya geçiyor musun?'}</h2>
     <p>${geri ? `Cüzdanında ${bakiye()} token seni bekliyor. Kaldığın yerden devam etmek için aşağıdaki düğmeye bas.` : 'Giriş yapan token atar, yayını değiştirir. Anonim izleyen her şeyi canlı görür ama kumandaya dokunamaz.'}</p>
-    <p class="kucuk">${altyapi === 'demo' ? 'Demo modu: giriş bu tarayıcıda tutulur, komşular sahtedir.' : `Şifre yok: giriş ${HESAP} yapılır. Aynı hesapla hangi cihazdan girersen gir, lakabın ve tokenların seninle gelir. Diğer oyuncular adını ve soyadının baş harfini görür. “Çıkış” hiçbir şeyini silmez.`}</p>
+    <p class="kucuk">${altyapi === 'demo' ? 'Demo modu: giriş bu tarayıcıda tutulur, komşular sahtedir.' : `Şifre yok: giriş ${HESAP} yapılır. Mahallede Google hesabındaki adınla görünürsün (adın ve soyadının baş harfi). Aynı hesapla hangi cihazdan girersen gir, tokenların seninle gelir. “Çıkış” hiçbir şeyini silmez.`}</p>
     ${girisMumkun() ? `${ben ? `<div class="kimlik"><img alt="" src="${ESC(ben.avatarUrl || '')}"><div><b id="g-ad"></b><div class="kucuk">${altyapi === 'demo' ? 'Demo oyuncusu' : `${HESAP} giriş yapacaksın.`}</div></div></div>` : ''}
-    <fieldset style="border:0;padding:0;margin:0"><legend class="kucuk" style="margin-bottom:8px">Mahalledeki lakabını seç</legend><div class="lakaplar">${LAKAP.map((l) => `<label><input type="radio" name="lakap" value="${l.id}" ${l.id === secili ? 'checked' : ''}><span>${ESC(l.ad)}</span></label>`).join('')}</div></fieldset>`
+`
       : '<p class="kucuk">Bu hesapla kumandaya dokunma yetkin yok. Sayfanın sahibinden seni “Katkıda bulunan” olarak eklemesini iste; o zamana kadar anonim izleyebilirsin.</p>'}
     <div class="giris-eylem"><button class="g-oyna" id="g-oyna" ${girisMumkun() ? '' : 'disabled'}>${geri ? 'Kaldığım yerden devam et' : altyapi === 'firebase' && !ben ? 'Google ile giriş yap ve oyna' : 'Giriş yap ve oyna'}</button><button class="g-izle" id="g-izle">Anonim izle</button></div></div>`;
   const ad = d.querySelector('#g-ad'); if (ad) ad.textContent = (ben && ben.name) || 'Hesabın';
   d.querySelector('#g-izle').onclick = () => { modKaydet('izleyici'); modUygula('izleyici'); d.close(); };
   d.querySelector('#g-oyna').onclick = async () => {
-    const lk = (d.querySelector('input[name=lakap]:checked') || {}).value || 'kral';
     const btn = d.querySelector('#g-oyna'); btn.disabled = true;
     if (!(await hesapGiris())) { btn.disabled = false; return; }
     modKaydet('oyuncu'); modUygula('oyuncu');
-    if ((oyuncular[benimId] || {}).lakap !== lk) { const ok = await benimiYaz((o) => { o.lakap = lk; }); if (!ok) { modKaydet('izleyici'); modUygula('izleyici'); btn.disabled = false; return; } }
-    d.close(); tost(`Hoş geldin, ${LAKAP_AD[lk]}. Cüzdanında ${bakiye()} token var.`);
+    const kayit = oyuncular[benimId] || {};
+    if (!oyuncular[benimId] || (altyapi !== 'claude' && ben && kayit.ad !== ben.name)) { const ok = await benimiYaz((o) => { delete o.lakap; }); if (!ok) { modKaydet('izleyici'); modUygula('izleyici'); btn.disabled = false; return; } }
+    d.close(); tost(`Hoş geldin${ben && ben.name && ben.name !== 'Sen' ? ', ' + ben.name : ''}. Cüzdanında ${bakiye()} token var.`);
   };
   if (!d.open) d.showModal();
 }
@@ -1004,6 +1103,9 @@ function onizleme(z, k) {
   const o = ogeler(z)[k];
   if (tur === 'soz' || tur === 'bant') return `<span style="background:var(--sari);color:#2a1d00;width:100%;height:100%;display:grid;place-items:center">“</span>`;
   if (tur === 'maskot') return maskotSvg(k, 0);
+  if (tur === 'pencere') return `<svg viewBox="0 0 120 100" style="width:100%;height:100%;background:#cfe7f3">${pencereSvg(k, 0)}</svg>`;
+  if (tur === 'gok') return `<svg viewBox="0 0 120 100" style="width:100%;height:100%">${gokSvg(k, 120, 100, 0)}</svg>`;
+  if (tur === 'anons') return `<span style="background:var(--sari);color:#2a1d00;width:100%;height:100%;display:grid;place-items:center">!</span>`;
   if (tur === 'tac') return `<span style="background:var(--kasa);width:100%;height:100%;display:grid;place-items:center;padding:10px">${tacSvg()}</span>`;
   if (tur === 'anket') return `<span style="background:var(--camgobegi);width:100%;height:100%;display:grid;place-items:center">?</span>`;
   if (tur === 'ithaf') return `<span style="background:var(--pembe);width:100%;height:100%;display:grid;place-items:center">♥</span>`;
@@ -1159,6 +1261,7 @@ document.addEventListener('click', (e) => {
   const ov = e.target.closest('.anket-sec button');
   if (ov) { oyVer(+ov.dataset.i); return; }
   const b = e.target.closest('.kap'); if (!b || !yazabilir) return;
+  if (b.dataset.m) { const m = +b.dataset.m; if (m > bakiye()) yetmiyor(m); else jetonAt(b.dataset.bolge, b.dataset.k, m); return; }
   if (b.dataset.bolge === 'ithaf') { if (bakiye() < BOLGE.ithaf.taban) yetmiyor(BOLGE.ithaf.taban); else ithafAc(); return; }
   if (bakiye() < BOLGE[b.dataset.bolge].taban) { yetmiyor(BOLGE[b.dataset.bolge].taban); return; }
   kumandaAc(b.dataset.bolge);
@@ -1221,6 +1324,7 @@ function ciz(zorla) {
   if ((document.body.dataset.tema || '') !== temaId) { if (temaId) document.body.dataset.tema = temaId; else delete document.body.dataset.tema; }
   $('#su-maskot').textContent = mk ? MASKOT.find((x) => x.id === mk.k).ad : 'Kimse yürümüyor.';
   kimYaz('#kim-maskot', 'maskot', mk, simdi);
+  apartmanPanel(simdi);
   // şarkı ithafı
   const it = B.ithaf.su;
   const itEl = $('#ithaf');
@@ -1278,20 +1382,22 @@ function ciz(zorla) {
     $('#plan').textContent = bal < TAVAN ? `+1 token ${saatYaz(sonrakiDolum())}’de` : 'Enerji dolu';
     const hak = quizHakki();
     const qb = $('#quiz-ac');
-    qb.textContent = hak ? `Hızlı sorular · +${ODUL}` : `Yeni sorular ${saatYaz(sonrakiTur())}`;
+    qb.textContent = hak ? `+${ODUL} token` : saatYaz(sonrakiTur());
+    qb.title = hak ? `Hızlı soruları bil, +${ODUL} token kazan` : `Yeni hızlı sorular ${saatYaz(sonrakiTur())}’de`;
     qb.classList.toggle('q-bekle', !hak);
   }
   // kumanda fiyatları
-  document.querySelectorAll('.kap').forEach((b) => { b.querySelector('.jtn').textContent = fiyatlar(b.dataset.bolge).hemen; });
+  document.querySelectorAll('.kap:not([data-m])').forEach((b) => { b.querySelector('.jtn').textContent = fiyatlar(b.dataset.bolge).hemen; });
   // defter
   if (zorla) {
     const ol = $('#defter');
-    const fiil = { tv: 'açtı', radyo: 'açtı', resim: 'yapıştırdı', soz: 'astı', efekt: 'patlattı', bant: 'geçti', tema: 'yaktı', maskot: 'yolladı', anket: 'sordu', ithaf: 'gönderdi', tac: 'taktı' };
+    const fiil = { pencere: 'koydu', gok: 'yaptı', anons: 'okuttu', cark: 'çevirdi', kumbara: 'attı', tv: 'açtı', radyo: 'açtı', resim: 'yapıştırdı', soz: 'astı', efekt: 'patlattı', bant: 'geçti', tema: 'yaktı', maskot: 'yolladı', anket: 'sordu', ithaf: 'gönderdi', tac: 'taktı' };
     const html = yayin.olaylar.map((o) => {
       const b = BOLGE[o.z];
       const et = o.sonuc === 'ezdi' ? `<span class="etiket e-ezdi">${ESC(isim(o.ezilen))} ezildi</span>` : o.sonuc === 'sira' ? '<span class="etiket e-sira">sırada</span>' : '<span class="etiket e-yayin">yayında</span>';
       const sa = new Date(o.t).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-      return `<li><span class="jtn">${o.m}</span><span><b>${ESC(isim(o.uid))}</b> ${ESC(b.ad.toLowerCase())}: ${ESC(ogeAd(o.z, o.k))} ${fiil[b.tur]}${et}</span><time>${sa}</time></li>`;
+      const ne = b.tur === 'cark' ? `çarkı çevirdi, “${o.not}” çıktı` : b.tur === 'kumbara' ? `ortak kumbaraya ${o.m} token attı` : `${b.ad.toLowerCase()}: ${ogeAd(o.z, o.k)} ${fiil[b.tur]}`;
+      return `<li><span class="jtn">${o.m}</span><span><b>${ESC(isim(o.uid))}</b> ${ESC(ne)}${b.ozel ? '' : et}</span><time>${sa}</time></li>`;
     }).join('') || '<li class="bos">Henüz kimse jeton atmadı.</li>';
     if (html !== sonCizim) { ol.innerHTML = html; sonCizim = html; }
   }
@@ -1439,6 +1545,108 @@ function tvKare() {
 }
 requestAnimationFrame(tvKare);
 
+// Kumanda Apartmanı: pencereler ve gökyüzü
+function pencereSvg(k, t) {
+  const S = {
+    kedi: `<rect width="120" height="100" fill="#ffe7b3"/><g transform="translate(60 78)"><ellipse cx="0" cy="0" rx="30" ry="18" fill="#f2a65a"/><circle cx="0" cy="-26" r="18" fill="#f2a65a"/><path d="M-14 -38 l2 -14 l10 9z M14 -38 l-2 -14 l-10 9z" fill="#f2a65a"/><circle cx="-6" cy="-28" r="2.6" fill="#1d1a36"/><circle cx="6" cy="-28" r="2.6" fill="#1d1a36"/><path d="M28 -4 q${14 + 8 * Math.sin(t * 3)} -16 ${6 + 6 * Math.sin(t * 3)} -34" stroke="#f2a65a" stroke-width="6" fill="none" stroke-linecap="round"/></g>`,
+    saksi: `<rect width="120" height="100" fill="#ffe7b3"/><path d="M38 72 h44 l-6 24 h-32z" fill="#c4602b"/>${[[48, 52], [60, 44], [72, 54], [56, 60], [66, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#df3e36"/><circle cx="${x}" cy="${y}" r="3" fill="#f2c230"/>`).join('')}<path d="M60 72 v-14 M50 72 q-4 -10 2 -16 M70 72 q4 -10 -2 -16" stroke="#3a9e55" stroke-width="4" fill="none"/>`,
+    camasir: `<rect width="120" height="100" fill="#cfe7f3"/><path d="M4 22 q56 14 112 0" stroke="#615d7d" stroke-width="2" fill="none"/>${[['#df3e36', 14], ['#3550d6', 40], ['#f2c230', 66], ['#3a9e55', 92]].map(([c, x], i) => `<g transform="rotate(${6 * Math.sin(t * 2 + i)} ${x + 7} 26)"><path d="M${x} 26 h14 v26 l-4 10 h-6 v-10z" fill="${c}"/></g>`).join('')}`,
+    isik: `<rect width="120" height="100" fill="#ffd95a"/><rect x="0" y="0" width="120" height="100" fill="url(#isik-g)"/><path d="M60 0 v22" stroke="#1d1a36" stroke-width="2"/><path d="M48 22 h24 l-6 12 h-12z" fill="#1d1a36"/><circle cx="60" cy="38" r="6" fill="#fff8d6"/><rect x="30" y="70" width="60" height="6" fill="#8a5a3a"/><rect x="42" y="58" width="24" height="12" fill="#fff" transform="rotate(-6 54 64)"/>`,
+    perde: `<rect width="120" height="100" fill="#ffe7b3"/><path d="M0 0 h62 q-8 50 0 100 h-62z" fill="#cf3f93"/><path d="M120 0 h-62 q8 50 0 100 h62z" fill="#b33580"/>${t % 6 > 5.2 ? '<circle cx="61" cy="40" r="3" fill="#1d1a36"/><circle cx="58" cy="40" r="3" fill="#1d1a36"/>' : ''}`,
+    teyze: `<rect width="120" height="100" fill="#ffe7b3"/><circle cx="60" cy="50" r="20" fill="#f2c9a0"/><path d="M38 46 q22 -34 44 0 q-6 -12 -22 -12 q-16 0 -22 12z" fill="#9a9ab0"/><path d="M42 40 q18 -22 36 0" fill="#cf3f93"/><circle cx="53" cy="52" r="2.5" fill="#1d1a36"/><circle cx="67" cy="52" r="2.5" fill="#1d1a36"/><path d="M53 60 q7 6 14 0" stroke="#1d1a36" stroke-width="2.5" fill="none"/><path d="M32 100 q0 -30 28 -30 q28 0 28 30z" fill="#3a9e55"/><g transform="rotate(${25 * Math.sin(t * 6)} 92 78)"><path d="M88 80 l12 -26" stroke="#f2c9a0" stroke-width="9" stroke-linecap="round"/></g>`,
+    disko: `<rect width="120" height="100" fill="#24123f"/>${[0, 1, 2, 3].map((i) => `<path d="M60 20 L${20 + i * 28 + 10 * Math.sin(t * 2 + i)} 100 h14z" fill="${['#cf3f93', '#22a9bd', '#f2c230', '#3a9e55'][(i + Math.floor(t * 2)) % 4]}" opacity=".35"/>`).join('')}<path d="M60 0 v8" stroke="#c9c9d9" stroke-width="2"/><circle cx="60" cy="20" r="12" fill="#c9c9d9"/><path d="M50 16 h20 M49 22 h22 M60 8 v24" stroke="#fff" stroke-width="1.5"/>`,
+    uzayli: `<rect width="120" height="100" fill="#123a5c"/><ellipse cx="60" cy="68" rx="22" ry="28" fill="#3a9e55"/><ellipse cx="52" cy="62" rx="7" ry="9" fill="#1d1a36"/><ellipse cx="68" cy="62" rx="7" ry="9" fill="#1d1a36"/><path d="M50 34 l-6 -16 M70 34 l6 -16" stroke="#3a9e55" stroke-width="3"/><circle cx="44" cy="17" r="4" fill="${Math.sin(t * 5) > 0 ? '#f2c230' : '#df3e36'}"/><circle cx="76" cy="17" r="4" fill="#f2c230"/>`,
+    akvaryum: `<rect width="120" height="100" fill="#ffe7b3"/><rect x="18" y="34" width="84" height="56" rx="6" fill="#5ec3e8" opacity=".85"/><path d="M18 80 h84 v10 h-84z" fill="#d9c38c"/><g transform="translate(${60 + 22 * Math.sin(t * 1.2)} 58) scale(${Math.cos(t * 1.2) > 0 ? 1 : -1} 1)"><ellipse cx="0" cy="0" rx="12" ry="7" fill="#e8742a"/><path d="M-10 0 l-8 -6 v12z" fill="#e8742a"/><circle cx="6" cy="-2" r="1.6" fill="#1d1a36"/></g>`,
+    kus: `<rect width="120" height="100" fill="#ffe7b3"/><path d="M40 20 q20 -14 40 0 v70 h-40z" fill="none" stroke="#b08a2e" stroke-width="2"/>${[48, 56, 64, 72].map((x) => `<path d="M${x} 14 v76" stroke="#b08a2e" stroke-width="1.2"/>`).join('')}<path d="M40 72 h40" stroke="#8a5a3a" stroke-width="3"/><g transform="translate(60 ${60 - 3 * Math.abs(Math.sin(t * 4))})"><ellipse cx="0" cy="0" rx="9" ry="11" fill="#3a9e55"/><circle cx="0" cy="-12" r="7" fill="#f2c230"/><path d="M5 -12 l5 2 l-5 2z" fill="#e8742a"/><circle cx="2" cy="-14" r="1.5" fill="#1d1a36"/></g>`,
+  };
+  return S[k] || '';
+}
+function gokSvg(k, w, h, t) {
+  const r = seedRng('gok' + k);
+  if (k === 'gece' || k === 'kuyruklu' || k === 'fisek') {
+    let s = `<rect width="${w}" height="${h}" fill="#151b45"/>` + Array.from({ length: 40 }, () => `<circle cx="${r() * w}" cy="${r() * h * .7}" r="${r() * 1.6 + .4}" fill="#fff" opacity="${.4 + r() * .6}"/>`).join('') + `<circle cx="${w * .82}" cy="${h * .16}" r="${w * .04}" fill="#f6e6a6"/>`;
+    if (k === 'kuyruklu') { const x = ((t * 60) % (w + 200)) - 100; s += `<path d="M${x} ${h * .12 + x * .12} l-${w * .18} -${w * .05}" stroke="#bfe6ff" stroke-width="4" stroke-linecap="round" opacity=".7"/><circle cx="${x}" cy="${h * .12 + x * .12}" r="5" fill="#fff"/>`; }
+    if (k === 'fisek') for (let i = 0; i < 3; i++) { const f = ((t * .6) + i / 3) % 1; const cx = w * (.2 + .3 * i), cy = h * (.18 + .08 * (i % 2)); const renk = ['#f2c230', '#cf3f93', '#22a9bd'][i]; s += Array.from({ length: 12 }, (_, j) => { const a = j / 12 * 6.283; return `<circle cx="${cx + Math.cos(a) * 60 * f}" cy="${cy + Math.sin(a) * 60 * f + 20 * f * f}" r="3" fill="${renk}" opacity="${1 - f}"/>`; }).join(''); }
+    return s;
+  }
+  let s = `<rect width="${w}" height="${h}" fill="${k === 'yagmur' ? '#8b97ab' : k === 'kar' ? '#d6e4f0' : '#8fd0ee'}"/>`;
+  if (k === 'gunes' || k === 'gokkusagi' || !k) s += `<circle cx="${w * .15}" cy="${h * .16}" r="${w * .06}" fill="#f2c230"/>`;
+  const bulut = (x, y, o) => `<g transform="translate(${x} ${y})" opacity="${o}"><circle cx="0" cy="0" r="22" fill="#fff"/><circle cx="26" cy="-10" r="28" fill="#fff"/><circle cx="54" cy="0" r="20" fill="#fff"/><rect x="0" y="0" width="54" height="20" fill="#fff"/></g>`;
+  s += bulut(w * .5 + 20 * Math.sin(t / 5), h * .12, k === 'yagmur' ? .7 : .9) + bulut(w * .75, h * .22, .8);
+  if (k === 'gokkusagi') s += ['#df3e36', '#e8742a', '#f2c230', '#3a9e55', '#3550d6', '#6b5fb0'].map((c, i) => `<path d="M${w * .05} ${h * .7} A ${w * .45 - i * 9} ${w * .45 - i * 9} 0 0 1 ${w * .95} ${h * .7}" stroke="${c}" stroke-width="9" fill="none" opacity=".8"/>`).join('');
+  if (k === 'yagmur') for (let i = 0; i < 50; i++) { const x = r() * w, y = ((r() * h + t * 240) % h); s += `<path d="M${x} ${y} l-3 12" stroke="#dbe8ff" stroke-width="2" opacity=".8"/>`; }
+  if (k === 'kar') for (let i = 0; i < 50; i++) { const x = r() * w + 8 * Math.sin(t + i), y = ((r() * h + t * 40) % h); s += `<circle cx="${x}" cy="${y}" r="${2 + (i % 3)}" fill="#fff"/>`; }
+  return s;
+}
+const PENCERE_YER = [[150, 410], [370, 410], [150, 280], [370, 280], [150, 150], [370, 150]];
+let aptSon = 0;
+function apartmanCiz(simdi) {
+  if (simdi - aptSon < 90) return; aptSon = simdi;
+  const t = simdi / 1000;
+  const svg = $('#apt'); if (!svg) return;
+  const g = yayin.bolgeler.gok.su;
+  const gece = g && ['gece', 'kuyruklu', 'fisek'].includes(g.k);
+  let s = `<defs><radialGradient id="isik-g"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#ffd95a" stop-opacity="0"/></radialGradient></defs>${gokSvg(g ? g.k : '', 640, 520, t)}`;
+  s += `<rect x="0" y="490" width="640" height="30" fill="#8a8aa0"/><rect x="100" y="110" width="440" height="390" fill="#e9c9a8" stroke="#5a3a28" stroke-width="4"/>`;
+  s += `<path d="M84 112 L320 40 L556 112 Z" fill="#b5512a" stroke="#5a3a28" stroke-width="4" stroke-linejoin="round"/><rect x="420" y="50" width="26" height="46" fill="#8a4b2a"/>`;
+  s += `<rect x="250" y="62" width="140" height="30" rx="6" fill="#2b2645"/><text x="320" y="83" text-anchor="middle" font-family="Bungee, sans-serif" font-size="13" fill="#f2c230">KUMANDA APT.</text>`;
+  for (let f = 0; f < 3; f++) s += `<rect x="100" y="${232 + f * 130}" width="440" height="6" fill="#d4ae8a"/>`;
+  s += `<rect x="285" y="420" width="70" height="80" rx="4" fill="#5a3a28"/><circle cx="342" cy="462" r="4" fill="#f2c230"/><rect x="280" y="404" width="80" height="14" rx="3" fill="#b5512a"/>`;
+  s += `<g transform="translate(250 ${470 + Math.abs(Math.sin(t * 2)) * -2})"><circle cx="0" cy="-30" r="12" fill="#f2c9a0"/><path d="M-10 -38 q10 -10 20 0" fill="#1d1a36"/><rect x="-12" y="-18" width="24" height="34" rx="6" fill="#3550d6"/><rect x="10" y="-14" width="10" height="12" rx="2" fill="#fff"/></g>`;
+  for (let i = 0; i < 6; i++) {
+    const z = 'p' + (i + 1), su = yayin.bolgeler[z].su;
+    const [x, y] = PENCERE_YER[i];
+    const ic = su ? pencereSvg(su.k, t) : `<rect width="120" height="100" fill="${gece ? '#1e2a55' : '#a9d3ea'}"/><path d="M10 90 L60 10" stroke="#fff" stroke-width="6" opacity=".35"/>`;
+    s += `<g class="apt-pencere" data-bolge="${z}" aria-label="${ESC(BOLGE[z].ad)}${su ? ': ' + ESC(ogeAd(z, su.k)) : ''}"><svg x="${x}" y="${y - 90}" width="120" height="100" viewBox="0 0 120 100">${ic}</svg><rect class="cerceve" x="${x}" y="${y - 90}" width="120" height="100" fill="none" stroke="#5a3a28" stroke-width="5"/><path d="M${x + 60} ${y - 90} v100 M${x} ${y - 40} h120" stroke="#5a3a28" stroke-width="3" opacity=".6"/><rect x="${x - 8}" y="${y + 10}" width="136" height="8" rx="2" fill="#b5512a"/>${su ? `<text x="${x + 60}" y="${y + 34}" text-anchor="middle" font-size="12" font-weight="700" fill="#5a3a28" font-family="Atkinson Hyperlegible, sans-serif">${ESC(isimYalin(su.uid))}</text>` : ''}</g>`;
+  }
+  svg.innerHTML = s;
+}
+let sonAnons = '', sonSenlik = '';
+function apartmanPanel(simdi) {
+  const B = yayin.bolgeler;
+  const g = B.gok.su;
+  $('#su-gok').textContent = g ? KATALOG.gok[g.k].ad : 'Bulutlu, sıradan bir gün.';
+  kimYaz('#kim-gok', 'gok', g, simdi);
+  const an = B.anons.su;
+  $('#su-anons').textContent = an ? KATALOG.anons[an.k].metin : 'Hoparlör sessiz.';
+  kimYaz('#kim-anons', 'anons', an, simdi);
+  $('#anons-kutu').hidden = !an;
+  if (an) {
+    $('#anons-yazi').textContent = KATALOG.anons[an.k].metin;
+    const a = an.uid + an.h;
+    if (a !== sonAnons) { sonAnons = a; if (simdi - an.baslangic < 4000) ses.dingdong(); }
+  }
+  // kumbara
+  const top = yayin.kumbara.reduce((x, h) => x + h.m, 0);
+  $('#kumbara-dolu').style.width = `${Math.min(100, top / KUMBARA_HEDEF * 100)}%`;
+  let birikim = 0, dolan = null;
+  for (const h of yayin.kumbara) { birikim += h.m; if (!dolan && birikim >= KUMBARA_HEDEF) dolan = h; }
+  $('#su-kumbara').textContent = dolan ? `${top} / ${KUMBARA_HEDEF} · şenlik yapıldı!` : `${top} / ${KUMBARA_HEDEF}`;
+  $('#kim-kumbara').textContent = dolan ? `${isimYalin(dolan.uid)} son jetonu attı. Yeni kumbara ${saatYaz(sonrakiTur())}’de.` : `Dolunca bütün mahallede şenlik başlar. Kumbara ${saatYaz(sonrakiTur())}’de sıfırlanır.`;
+  senlik = dolan && simdi - dolan.t < 20000 ? dolan : null;
+  if (senlik && senlik.uid + senlik.h !== sonSenlik) { sonSenlik = senlik.uid + senlik.h; ses.efekt('gong'); setTimeout(() => ses.efekt('davul'), 900); }
+  // çark
+  const ck = yayin.carklar.slice(-5).reverse();
+  const son = ck[0];
+  const html = ck.map((h) => `<li><b>${ESC(isimYalin(h.uid))}</b>: ${ESC(CARK[carkSonuc(h)].ad)}</li>`).join('');
+  if ($('#cark-son').dataset.h !== html) { $('#cark-son').dataset.h = html; $('#cark-son').innerHTML = html; }
+  const donuyor = son && simdi - son.t < 3500;
+  $('#su-cark').textContent = son ? (donuyor ? 'Dönüyor…' : `${isimYalin(son.uid)}: ${CARK[carkSonuc(son)].ad}`) : 'Çark seni bekliyor.';
+  const dilim = 360 / CARK.length;
+  const hedef = son ? 360 * 5 - (carkSonuc(son) * dilim + dilim / 2) : 0;
+  const k = son ? Math.min(1, (simdi - son.t) / 3500) : 1;
+  const aci = hedef * (1 - Math.pow(1 - k, 3));
+  $('#cark').innerHTML = `<g transform="rotate(${aci})">${CARK.map((c, i) => { const a0 = (i * dilim - 90) * Math.PI / 180, a1 = ((i + 1) * dilim - 90) * Math.PI / 180; return `<path d="M0 0 L${100 * Math.cos(a0)} ${100 * Math.sin(a0)} A100 100 0 0 1 ${100 * Math.cos(a1)} ${100 * Math.sin(a1)} Z" fill="${c.renk}" stroke="#fff" stroke-width="3"/>`; }).join('')}</g><circle r="14" fill="#fff" stroke="#1d1a36" stroke-width="3"/><path d="M0 -112 l-10 -0 l10 22 l10 -22z" fill="#1d1a36"/>`;
+}
+let senlik = null;
+// Apartman 90 ms'de bir yeniden çizildiği için tıklama yerine basma anını dinle
+$('#apt').addEventListener('pointerdown', (e) => {
+  const pc = e.target.closest('.apt-pencere');
+  if (!pc || !yazabilir) return;
+  e.preventDefault();
+  if (bakiye() < 2) yetmiyor(2); else kumandaAc(pc.dataset.bolge);
+});
+
 // Maskot: sayfanın altında, herkeste aynı yerde yürür
 function maskotSvg(k, t) {
   const z = Math.abs(Math.sin(t * 6)) * 6;
@@ -1475,6 +1683,17 @@ function efektKare(simdi) {
   const w = innerWidth, h = innerHeight;
   if (ET.width !== w || ET.height !== h) { ET.width = w; ET.height = h; }
   ex.clearRect(0, 0, w, h);
+  if (!ef && senlik && !azHareket) {
+    const t = (simdi - senlik.t) / 1000;
+    ex.globalAlpha = Math.max(0, Math.min(1, (20 - t) / 2));
+    for (let i = 0; i < 6; i++) {
+      const f = ((t * .7) + i / 6) % 1, r = seedRng('senlik' + i + Math.floor(t * .7 + i / 6));
+      const cx = w * (.1 + .8 * r()), cy = h * (.15 + .35 * r()), renk = ['#f2c230', '#cf3f93', '#22a9bd', '#3a9e55', '#df3e36', '#ffffff'][i];
+      for (let j = 0; j < 18; j++) { const a = j / 18 * 6.283; ex.fillStyle = renk; ex.beginPath(); ex.arc(cx + Math.cos(a) * 140 * f, cy + Math.sin(a) * 140 * f + 60 * f * f, 4, 0, 7); ex.fill(); }
+    }
+    ex.font = '64px Bungee, Impact, sans-serif'; ex.textAlign = 'center'; ex.lineWidth = 8; ex.strokeStyle = '#1d1a36'; ex.strokeText('MAHALLE ŞENLİĞİ!', w / 2, h * .45); ex.fillStyle = '#f2c230'; ex.fillText('MAHALLE ŞENLİĞİ!', w / 2, h * .45);
+    ex.globalAlpha = 1; return;
+  }
   if (!ef) { sonEfekt = ''; return; }
   const t = (simdi - ef.baslangic) / 1000;
   const anahtar = ef.uid + ef.h;
@@ -1510,7 +1729,7 @@ function efektKare(simdi) {
 (function sayfaKare() {
   requestAnimationFrame(sayfaKare);
   const simdi = Date.now();
-  maskotKare(simdi); efektKare(simdi);
+  maskotKare(simdi); efektKare(simdi); apartmanCiz(simdi);
 })();
 
 // =====================================================================
@@ -1571,6 +1790,7 @@ const ses = (() => {
     async ac() { if (!ac) kur(); await ac.resume(); acik = true; ana.gain.setTargetAtTime(.5, ac.currentTime, .05); },
     kapat() { acik = false; calan = null; if (ana) ana.gain.setTargetAtTime(0, ac.currentTime, .05); },
     jeton() { if (!acik) return; const t = ac.currentTime; nota(95, t, .25, 'triangle', .12); nota(100, t + .06, .3, 'triangle', .08); },
+    dingdong() { if (!acik || !ac) return; const t = ac.currentTime; nota(76, t, 1.2, 'sine', .14); nota(72, t + .45, 1.6, 'sine', .14); },
     efekt(k) {
       if (!acik || !ac) return;
       const t = ac.currentTime;

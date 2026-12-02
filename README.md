@@ -12,7 +12,7 @@ hazır listelerden seçilir.
 ## Nasıl oynanır?
 
 1. Sayfayı aç. Anonim izlemek ya da Google hesabınla giriş yapıp oynamak arasında seçim yap.
-2. Giriş yaptıysan listeden bir mahalle lakabı seç (Kumanda Kralı, Çaycı Başı, Kanepe Profesörü…).
+2. Mahallede Google hesabındaki adınla (adın ve soyadının baş harfi) görünürsün.
 3. Bir alanın düğmesine bas, listeden bir şey seç ve jetonu at.
    - Alan boşsa hemen yayına girersin.
    - Doluysa ya en düşük fiyatla **sıraya girersin** ya da çalanın fiyatından 1 fazla basıp onu **ezersin**.
@@ -36,6 +36,11 @@ hazır listelerden seçilir.
 | Kayan bant | 3 | Sayfanın tepesinde 5 dakika kayan manşet. |
 | Sahne teması | 4 | Bütün sayfanın ışıklarını 5 dakika değiştirir: Disko Gecesi, Çay Bahçesi, Atari Salonu… |
 | Maskot | 6 | 3 dakika boyunca sayfanın altında yürüyen karakter: kedi, ördek, robot, salyangoz, UFO. |
+| Pencereler (Kumanda Apartmanı) | 2 | 6 pencereye 20 dakikalığına kedi, sardunya, çamaşır ipi, el sallayan teyze, disko topu, uzaylı kiracı… |
+| Gökyüzü | 3 | Apartmanın üstündeki gökyüzü 10 dakika: yıldızlı gece, sağanak, kar, gökkuşağı, kuyruklu yıldız, havai fişek. |
+| Kapıcı anonsu | 3 | Herkesin ekranının tepesinde 12 saniye, ding dong eşliğinde mahalle anonsu. |
+| Çarkıfelek | 2 | Çarkı çevirirsin; ne çıktığını bütün mahalle görür. Sonuç hamleden hesaplanır, herkeste aynıdır. |
+| Ortak kumbara | 1 / 3 / 5 | Herkes birlikte doldurur. 6 saat içinde 30 token dolarsa bütün mahallede 20 saniyelik şenlik başlar. |
 
 ![Mahalle meydanı: piksel duvarı, anket ve taç](docs/meydan.png)
 
@@ -43,7 +48,7 @@ hazır listelerden seçilir.
 
 - **Başlangıç:** Herkes 10 tokenla başlar.
 - **Saat başı enerji:** Her saat başı herkese +1 token gelir, siteye girmese bile. Cüzdan en fazla 10'a kadar dolar.
-- **Hızlı sorular:** Günde 4 tur, 6 saatte bir (00:00, 06:00, 12:00, 18:00, Türkiye saati). Herkese aynı 5 soru,
+- **Hızlı sorular:** Profil fotoğrafının altındaki yeşil **+5 token** düğmesi. Günde 4 tur, 6 saatte bir (00:00, 06:00, 12:00, 18:00, Türkiye saati). Herkese aynı 5 soru,
   her biri 10 saniye. Hepsini doğru bilen +5 token alır. Her tur için tek hak vardır. Soru ödülü 10 sınırına
   takılmaz; ekranı (20 token) kapmanın yolu budur.
 
