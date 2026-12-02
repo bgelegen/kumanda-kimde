@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Herkes (giriş yapmayanlar dahil) yayını okur.
+    // Yalnız Google ile giriş yapmış kişi, yalnız KENDİ kaydını yazar. Başkasının kaydına dokunamaz.
+    match /oyuncu/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.resource.data.keys().hasOnly(['ad', 'lakap', 'katilis', 'kontrol', 'hamleler', 'oduller', 'denemeler', 'oylar'])
+        && (!('ad' in request.resource.data) || (request.resource.data.ad is string && request.resource.data.ad.size() <= 24))
+        && (!('hamleler' in request.resource.data) || request.resource.data.hamleler.size() <= 200)
+        && (!('oduller' in request.resource.data) || request.resource.data.oduller.size() <= 50)
+        && (!('denemeler' in request.resource.data) || request.resource.data.denemeler.size() <= 8)
+        && (!('oylar' in request.resource.data) || request.resource.data.oylar.size() <= 20);
+      allow delete: if false;
+    }
+
+    // Kaç kişinin izlediğini saymak için: herkes kendi satırını yazar, herkes okur.
+    match /cevrimici/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['rol', 't'])
+        && request.resource.data.rol in ['oyuncu', 'izleyici'];
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

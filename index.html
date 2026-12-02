@@ -1,5 +1,10 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="firebase-config.js"></script>
 <title>Kumanda Kimde?</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
@@ -722,7 +727,7 @@ const eskiOyuncu = () => !!(benimId && oyuncular[benimId]);
 
 async function isimCoz(ids) {
   const eksik = ids.filter((i) => i && !(i in isimler));
-  if (!eksik.length || !kullanici) return;
+  if (!eksik.length || !kullanici || altyapi !== 'claude') return;
   try {
     const ps = await kullanici.profiles(eksik);
     for (const i of eksik) isimler[i] = (ps && ps[i] && ps[i].name) || 'Biri';
@@ -736,26 +741,140 @@ const isim = (uid) => {
 };
 const isimYalin = (uid) => {
   if (uid === benimId) return 'Sen';
-  const ad = isimler[uid] && isimler[uid] !== 'Biri' ? isimler[uid] : '';
+  const ad = altyapi === 'claude' ? (isimler[uid] && isimler[uid] !== 'Biri' ? isimler[uid] : '') : String((oyuncular[uid] || {}).ad || '').slice(0, 24);
   const lk = LAKAP_AD[(oyuncular[uid] || {}).lakap] || '';
   return ad && lk ? `${ad} (${lk})` : ad || lk || 'Biri';
 };
 
-async function baglan() {
-  [db, kullanici, oda] = await Promise.all([claude.use('db'), claude.use('user'), claude.use('room')]);
-  if (kullanici) {
-    benimId = await kullanici.id();
-    const can = await kullanici.can('data.write');
-    yetkili = !!benimId && can !== false;
-    try { ben = await kullanici.me(); } catch { ben = null; }
+// =====================================================================
+// Altyapı: Firebase (herkese açık site), Claude sayfası ya da demo
+// =====================================================================
+const FB_SURUM = '10.12.2';
+let altyapi = 'demo', HESAP = 'Google hesabınla', fb = null;
+const kisaAd = (ad) => { const p = String(ad || '').trim().split(/\s+/).filter(Boolean); return p.length ? (p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}.` : p[0]).slice(0, 24) : 'Komşu'; };
+const avatarYap = (ad, renk = '#cf3f93') => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="${renk}"/><text x="20" y="27" font-family="Arial" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">${String(ad || '?')[0].toUpperCase().replace(/[<&]/g, '')}</text></svg>`);
+
+async function firebaseKur(cfg) {
+  const kok = `https://www.gstatic.com/firebasejs/${FB_SURUM}`;
+  const [U, A, F] = await Promise.all([import(`${kok}/firebase-app.js`), import(`${kok}/firebase-auth.js`), import(`${kok}/firebase-firestore.js`)]);
+  const app = U.initializeApp(cfg);
+  const auth = A.getAuth(app);
+  const fs = F.initializeFirestore(app, { ignoreUndefinedProperties: true });
+  fb = { A, F, auth, fs };
+  await new Promise((tamam) => { const birak = A.onAuthStateChanged(auth, () => { birak(); tamam(); }); });
+  if (!auth.currentUser) { try { await A.signInAnonymously(auth); } catch { /* anonim kapalıysa yalnız izler */ } }
+  db = { collection: (ad) => ({
+    onSnapshot: (cb, hata) => F.onSnapshot(F.collection(fs, ad), cb, hata),
+    doc: (id) => ({ set: (v) => F.setDoc(F.doc(fs, ad, id), v) }),
+  }) };
+  let rol = 'izleyici', esler = [];
+  const dinleyen = [];
+  const nabiz = () => { const u = auth.currentUser; if (u) F.setDoc(F.doc(fs, 'cevrimici', u.uid), { rol, t: Date.now() }).catch(() => {}); };
+  setInterval(nabiz, 30000);
+  addEventListener('pagehide', () => { const u = auth.currentUser; if (u) F.deleteDoc(F.doc(fs, 'cevrimici', u.uid)).catch(() => {}); });
+  F.onSnapshot(F.query(F.collection(fs, 'cevrimici'), F.orderBy('t', 'desc'), F.limit(300)), (snap) => {
+    const sinir = Date.now() - 75000;
+    esler = snap.docs.map((d) => d.data()).filter((x) => x && x.t > sinir).map((x) => ({ presence: { rol: x.rol } }));
+    dinleyen.forEach((f) => f(esler));
+  }, () => {});
+  oda = { presence: async (p) => { rol = p && p.rol === 'oyuncu' ? 'oyuncu' : 'izleyici'; nabiz(); }, peers: () => esler, onPeers: (f) => { dinleyen.push(f); return () => {}; } };
+}
+function fbKimlik() {
+  const u = fb && fb.auth.currentUser;
+  if (!u || u.isAnonymous) return null;
+  const ad = kisaAd(u.displayName || (u.email || '').split('@')[0]);
+  return { id: u.uid, name: ad, avatarUrl: u.photoURL || avatarYap(ad) };
+}
+
+function demoKur() {
+  const KOMSU = [{ id: 'd_remzi', ad: 'Çaycı Remzi', lakap: 'cayci' }, { id: 'd_pamuk', ad: 'Pamuk Teyze', lakap: 'kanepe' }, { id: 'd_sinan', ad: 'Bilgisayarcı Sinan', lakap: 'dj' }];
+  const veri = {};
+  const sayac = {};
+  const yeniKomsu = (k) => { sayac[k.id] = (sayac[k.id] || 0) + 1; const id = `${k.id}_${sayac[k.id]}`; veri[id] = { ad: k.ad, lakap: k.lakap, kontrol: { t: Date.now() - 1000, bakiye: 60 }, hamleler: [] }; return id; };
+  const aktif = {};
+  for (const k of KOMSU) aktif[k.id] = yeniKomsu(k);
+  try { const b = JSON.parse(localStorage.getItem('kk-demo-ben')); if (b && typeof b === 'object') veri.d_sen = b; } catch { /* özel pencere */ }
+  const dinleyen = [];
+  const snap = () => ({ metadata: { fromCache: false }, docs: Object.entries(veri).map(([id, d]) => ({ id, data: () => structuredClone(d) })) });
+  const yay = () => dinleyen.forEach((f) => f(snap()));
+  db = { collection: () => ({
+    onSnapshot(f) { dinleyen.push(f); setTimeout(() => f(snap()), 0); return () => {}; },
+    doc: (id) => ({ async set(v) { veri[id] = structuredClone(v); if (id === 'd_sen') { try { localStorage.setItem('kk-demo-ben', JSON.stringify(v)); } catch { /* özel pencere */ } } yay(); } }),
+  }) };
+  oda = { presence: async () => {}, peers: () => [1, 2, 3, 4].map((i) => ({ presence: { rol: i < 4 ? 'oyuncu' : 'izleyici' } })), onPeers: () => () => {} };
+  const BOLGELER = ['radyo', 'radyo', 'c1', 'c2', 'kenar', 'efekt', 'bant', 'tema', 'soz', 'piksel', 'piksel', 'piksel', 'anket', 'maskot', 'afis', 'ekran', 'tac', 'ithaf'];
+  const hamle = () => {
+    const k = KOMSU[Math.floor(Math.random() * KOMSU.length)];
+    let id = aktif[k.id];
+    if (cuzdanHesapla(veri[id], Date.now()).bakiye < 25) id = aktif[k.id] = yeniKomsu(k);
+    const z = BOLGELER[Math.floor(Math.random() * BOLGELER.length)];
+    const sec = Object.keys(ogeler(z));
+    const f = fiyatlar(z);
+    const ek = {};
+    if (z === 'piksel') { ek.x = Math.floor(Math.random() * DUVAR_G); ek.y = Math.floor(Math.random() * DUVAR_Y); }
+    if (z === 'ithaf') { const kim = Object.keys(veri).filter((u) => u !== id); if (!kim.length) return; ek.hedef = kim[Math.floor(Math.random() * kim.length)]; }
+    if (z === 'ekran' && yayin.bolgeler.ekran.su) return;
+    const m = z === 'piksel' ? 1 : (f.sira && Math.random() < .7 ? f.sira : f.hemen);
+    veri[id].hamleler.push({ h: Math.random().toString(36).slice(2, 10), z, k: sec[Math.floor(Math.random() * sec.length)], m, t: Date.now(), ...ek });
+    yay();
+  };
+  [600, 1200, 1800, 2400, 3000, 3600, 4200].forEach((t) => setTimeout(hamle, t));
+  (function dongu() { setTimeout(() => { hamle(); dongu(); }, 12000 + Math.random() * 20000); })();
+}
+
+async function kimlikYenile() {
+  if (altyapi === 'claude') {
+    if (kullanici) {
+      benimId = await kullanici.id();
+      const can = await kullanici.can('data.write');
+      yetkili = !!benimId && can !== false && !!db;
+      try { ben = await kullanici.me(); } catch { ben = null; }
+    }
+  } else if (altyapi === 'firebase') {
+    ben = fbKimlik(); benimId = ben ? ben.id : null; yetkili = !!ben;
+  } else {
+    benimId = 'd_sen'; yetkili = true;
+    const lk = LAKAP_AD[(oyuncular.d_sen || {}).lakap];
+    ben = { id: 'd_sen', name: 'Sen', avatarUrl: avatarYap(lk || 'S') };
   }
+}
+const girisMumkun = () => altyapi !== 'claude' || yetkili;
+async function hesapGiris() {
+  if (altyapi !== 'firebase' || fbKimlik()) return true;
+  const { A, auth } = fb;
+  const saglayici = new A.GoogleAuthProvider();
+  try { await A.signInWithPopup(auth, saglayici); }
+  catch (e) {
+    if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) { modKaydet('oyuncu'); await A.signInWithRedirect(auth, saglayici); return false; }
+    if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') tost('Google ile giriş yapılamadı. Biraz sonra yeniden dene.');
+    return false;
+  }
+  await kimlikYenile();
+  return !!benimId;
+}
+async function hesapCikis() {
+  if (altyapi !== 'firebase') return;
+  try { await fb.A.signOut(fb.auth); await fb.A.signInAnonymously(fb.auth); } catch { /* yalnız izler */ }
+  await kimlikYenile();
+}
+
+async function baglan() {
+  const cfg = window.FIREBASE_CONFIG;
+  if (cfg && cfg.apiKey && cfg.projectId) {
+    altyapi = 'firebase'; HESAP = 'Google hesabınla';
+    try { await firebaseKur(cfg); } catch { altyapi = 'demo'; duyuru('Canlı mahalleye bağlanılamadı; demo modunda açıldı.'); }
+  } else if (window.claude && typeof window.claude.use === 'function') {
+    altyapi = 'claude'; HESAP = 'Claude hesabınla';
+    [db, kullanici, oda] = await Promise.all([claude.use('db'), claude.use('user'), claude.use('room')]);
+  } else altyapi = 'demo';
+  if (altyapi === 'demo') { HESAP = 'bu tarayıcıda'; demoKur(); }
+  await kimlikYenile();
   if (!db) {
     yetkili = false;
     modUygula('izleyici');
-    duyuru('Canlı yayın için Claude hesabınla oturum açmış olman gerekiyor. Şu an kanalın kapalı hâlini görüyorsun.');
+    duyuru('Canlı yayına bağlanılamadı. Şu an kanalın kapalı hâlini görüyorsun.');
     return;
   }
-  yetkili = yetkili && !!db;
   let kayitli = null;
   try { kayitli = localStorage.getItem('kk-mod'); } catch { /* özel pencere */ }
   modUygula(kayitli === 'oyuncu' && yetkili ? 'oyuncu' : 'izleyici');
@@ -768,7 +887,7 @@ async function baglan() {
     oyuncular = yeni;
     isimCoz(Object.keys(yeni));
     ciz(true);
-  }, (e) => { clearTimeout(zaman); duyuru(e.code === 'revoked' ? 'Bu sayfaya erişimin değişti.' : 'Yayın akışı kesildi. Sayfayı daha sonra yeniden aç.'); });
+  }, (e) => { clearTimeout(zaman); duyuru(e && e.code === 'revoked' ? 'Bu sayfaya erişimin değişti.' : 'Yayın akışı kesildi. Sayfayı daha sonra yeniden aç.'); });
   if (oda) {
     oda.presence({ rol: mod }).catch(() => {});
     const say = () => {
@@ -789,7 +908,8 @@ function modUygula(m) {
   $('#quiz-ac').hidden = !yazabilir;
   $('#giris-ac').hidden = yazabilir || !db;
   if (yazabilir && ben) $('#avatar').src = ben.avatarUrl;
-  duyuru(db && !yazabilir ? (eskiOyuncu() && yetkili ? `Anonim izliyorsun. Hesabın, lakabın ve tokenların duruyor; kaldığın yerden devam etmek için sağ üstteki “Giriş yap” düğmesine bas.` : yetkili ? 'Anonim izliyorsun: yayını canlı görürsün, kumandaya dokunamazsın. Oynamak için sağ üstteki “Giriş yap” düğmesine bas; şifre yok, Claude hesabınla girersin.' : 'Anonim izliyorsun: yayını canlı görürsün. Kumandaya dokunmak için sayfanın sahibinin seni “Katkıda bulunan” olarak eklemesi gerekir.') : '');
+  const demo = altyapi === 'demo' ? 'Demo modu: sahte komşularla oynuyorsun, tokenların yalnız bu tarayıcıda saklanır. ' : '';
+  duyuru(db && !yazabilir ? demo + (eskiOyuncu() && yetkili ? `Anonim izliyorsun. Hesabın, lakabın ve tokenların duruyor; kaldığın yerden devam etmek için sağ üstteki “Giriş yap” düğmesine bas.` : girisMumkun() ? `Anonim izliyorsun: yayını canlı görürsün, kumandaya dokunamazsın. Oynamak için sağ üstteki “Giriş yap” düğmesine bas; şifre yok, ${HESAP} girersin.` : 'Anonim izliyorsun: yayını canlı görürsün. Kumandaya dokunmak için sayfanın sahibinin seni “Katkıda bulunan” olarak eklemesi gerekir.') : demo);
   if (oda) oda.presence({ rol: mod }).catch(() => {});
   ciz(true);
 }
@@ -800,16 +920,17 @@ function girisAc() {
   const geri = eskiOyuncu();
   d.innerHTML = `<div class="giris-ic"><h2 id="giris-baslik">${geri ? `Tekrar hoş geldin, ${ESC(LAKAP_AD[secili] || 'komşu')}` : 'Kumandaya geçiyor musun?'}</h2>
     <p>${geri ? `Cüzdanında ${bakiye()} token seni bekliyor. Kaldığın yerden devam etmek için aşağıdaki düğmeye bas.` : 'Giriş yapan token atar, yayını değiştirir. Anonim izleyen her şeyi canlı görür ama kumandaya dokunamaz.'}</p>
-    <p class="kucuk">Şifre yok: giriş Claude hesabınla yapılır. Aynı Claude hesabıyla hangi cihazdan girersen gir, lakabın ve tokenların seninle gelir. “Çıkış” sadece anonim izlemeye geçirir, hiçbir şeyini silmez.</p>
-    ${yetkili ? `<div class="kimlik"><img alt="" src="${ESC(ben ? ben.avatarUrl : '')}"><div><b id="g-ad"></b><div class="kucuk">Claude hesabınla giriş yapacaksın.</div></div></div>
+    <p class="kucuk">${altyapi === 'demo' ? 'Demo modu: giriş bu tarayıcıda tutulur, komşular sahtedir.' : `Şifre yok: giriş ${HESAP} yapılır. Aynı hesapla hangi cihazdan girersen gir, lakabın ve tokenların seninle gelir. Diğer oyuncular adını ve soyadının baş harfini görür. “Çıkış” hiçbir şeyini silmez.`}</p>
+    ${girisMumkun() ? `${ben ? `<div class="kimlik"><img alt="" src="${ESC(ben.avatarUrl || '')}"><div><b id="g-ad"></b><div class="kucuk">${altyapi === 'demo' ? 'Demo oyuncusu' : `${HESAP} giriş yapacaksın.`}</div></div></div>` : ''}
     <fieldset style="border:0;padding:0;margin:0"><legend class="kucuk" style="margin-bottom:8px">Mahalledeki lakabını seç</legend><div class="lakaplar">${LAKAP.map((l) => `<label><input type="radio" name="lakap" value="${l.id}" ${l.id === secili ? 'checked' : ''}><span>${ESC(l.ad)}</span></label>`).join('')}</div></fieldset>`
       : '<p class="kucuk">Bu hesapla kumandaya dokunma yetkin yok. Sayfanın sahibinden seni “Katkıda bulunan” olarak eklemesini iste; o zamana kadar anonim izleyebilirsin.</p>'}
-    <div class="giris-eylem"><button class="g-oyna" id="g-oyna" ${yetkili ? '' : 'disabled'}>${geri ? 'Kaldığım yerden devam et' : 'Giriş yap ve oyna'}</button><button class="g-izle" id="g-izle">Anonim izle</button></div></div>`;
-  const ad = d.querySelector('#g-ad'); if (ad) ad.textContent = (ben && ben.name) || 'Claude hesabın';
+    <div class="giris-eylem"><button class="g-oyna" id="g-oyna" ${girisMumkun() ? '' : 'disabled'}>${geri ? 'Kaldığım yerden devam et' : altyapi === 'firebase' && !ben ? 'Google ile giriş yap ve oyna' : 'Giriş yap ve oyna'}</button><button class="g-izle" id="g-izle">Anonim izle</button></div></div>`;
+  const ad = d.querySelector('#g-ad'); if (ad) ad.textContent = (ben && ben.name) || 'Hesabın';
   d.querySelector('#g-izle').onclick = () => { modKaydet('izleyici'); modUygula('izleyici'); d.close(); };
   d.querySelector('#g-oyna').onclick = async () => {
     const lk = (d.querySelector('input[name=lakap]:checked') || {}).value || 'kral';
     const btn = d.querySelector('#g-oyna'); btn.disabled = true;
+    if (!(await hesapGiris())) { btn.disabled = false; return; }
     modKaydet('oyuncu'); modUygula('oyuncu');
     if ((oyuncular[benimId] || {}).lakap !== lk) { const ok = await benimiYaz((o) => { o.lakap = lk; }); if (!ok) { modKaydet('izleyici'); modUygula('izleyici'); btn.disabled = false; return; } }
     d.close(); tost(`Hoş geldin, ${LAKAP_AD[lk]}. Cüzdanında ${bakiye()} token var.`);
@@ -819,7 +940,7 @@ function girisAc() {
 $('#giris-ac').onclick = girisAc;
 document.querySelector('.tac-ikon').innerHTML = tacSvg();
 document.querySelector('.tac-buyuk').innerHTML = tacSvg();
-$('#cikis').onclick = () => { modKaydet('izleyici'); modUygula('izleyici'); tost('Anonim izlemeye geçtin. Hesabın ve tokenların duruyor; geri dönmek için sağ üstteki “Giriş yap”a bas.', 7000); };
+$('#cikis').onclick = async () => { modKaydet('izleyici'); await hesapCikis(); modUygula('izleyici'); tost('Çıkış yaptın. Hesabın ve tokenların duruyor; geri dönmek için sağ üstteki “Giriş yap”a bas.', 7000); };
 
 // =====================================================================
 // 4. Jeton atma
@@ -851,10 +972,11 @@ async function benimiYaz(fn) {
     o.denemeler = (o.denemeler || []).slice(-8);
     o.oylar = (o.oylar || []).slice(-20);
     delete o.plan;
+    if (altyapi !== 'claude' && ben && ben.name) o.ad = ben.name;
     await db.collection('oyuncu').doc(benimId).set(o);
     return true;
   } catch (e) {
-    tost(e && e.code === 'invalid_argument' ? 'Kumandaya dokunma yetkin yok.' : 'Jeton atılamadı, birazdan yeniden dene.');
+    tost(e && (e.code === 'invalid_argument' || e.code === 'permission-denied') ? 'Kumandaya dokunma yetkin yok.' : 'Jeton atılamadı, birazdan yeniden dene.');
     return false;
   } finally { yaziyor = false; }
 }
@@ -1472,3 +1594,5 @@ $('#ses').onclick = async () => {
 ciz(true);
 baglan().catch(() => duyuru('Yayına bağlanılamadı.'));
 </script>
+
+</html>

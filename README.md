@@ -11,7 +11,7 @@ hazır listelerden seçilir.
 
 ## Nasıl oynanır?
 
-1. Sayfayı aç. Anonim izlemek ya da Claude hesabınla giriş yapıp oynamak arasında seçim yap.
+1. Sayfayı aç. Anonim izlemek ya da Google hesabınla giriş yapıp oynamak arasında seçim yap.
 2. Giriş yaptıysan listeden bir mahalle lakabı seç (Kumanda Kralı, Çaycı Başı, Kanepe Profesörü…).
 3. Bir alanın düğmesine bas, listeden bir şey seç ve jetonu at.
    - Alan boşsa hemen yayına girersin.
@@ -51,26 +51,37 @@ Token oyun parasıdır; satın alınamaz, gerçek ödeme yoktur.
 
 ## Nasıl çalışır?
 
-- **Tek dosya:** Bütün site `index.html` içinde; dış kütüphane yok, yalnız Google Fonts.
+- **Tek sayfa:** Bütün site `index.html` içinde; dış kütüphane olarak yalnız Google Fonts ve (canlı modda) Firebase kullanılır.
+- **Üç mod:**
+  - **Canlı (Firebase):** `firebase-config.js` doldurulunca site ortak mahalleye bağlanır. Giriş Google hesabıyla
+    yapılır; giriş yapmayan herkes yayını canlı izler.
+  - **Demo:** Ayar yoksa site sahte komşularla (Çaycı Remzi, Pamuk Teyze, Bilgisayarcı Sinan) tek kişilik oynanır;
+    tokenlar yalnız o tarayıcıda saklanır.
+  - **Claude sayfası:** Aynı dosya Claude'un yayınlanmış sayfa altyapısında da çalışır.
 - **Ortak durum:** Her oyuncunun hamleleri kendi kaydına yazılır (`oyuncu/<kimlik>`); kimse başkasının kaydını
-  değiştiremez. Yayın durumu bir sunucuda tutulmaz: her izleyici bütün kayıtlardan aynı kurallarla aynı yayını
-  hesaplar (sıra, ezme, süre dolumu).
+  değiştiremez (`firestore.rules`). Yayın durumu bir sunucuda tutulmaz: her izleyici bütün kayıtlardan aynı
+  kurallarla aynı yayını hesaplar (sıra, ezme, süre dolumu).
 - **Doğrulama:** Listede olmayan bir öğe, bakiyeyi aşan bir hamle ya da geçersiz bir kare yok sayılır. Bakiye
   yazılmaz, kayıtlardan hesaplanır.
 - **Senkron:** TV programları canvas üzerinde, istasyonlar WebAudio ile, yayının başlangıç anından hesaplanarak
   çizilir ve çalınır. Bu yüzden herkes aynı saniyeyi görür ve duyar.
-- **Giriş:** Ayrı şifre yoktur; giriş Claude hesabıyla yapılır. "Çıkış" yalnız anonim izlemeye geçirir, hiçbir
-  şeyi silmez.
+- **Gizlilik:** Diğer oyuncular yalnız adını ve soyadının baş harfini görür (ör. "Batuhan G.").
+
+## Canlıya alma (Firebase + GitHub Pages)
+
+1. Firebase'de bir proje aç; **Authentication**'da **Google** ve **Anonymous** girişini etkinleştir,
+   **Authorized domains**'e `bgelegen.github.io` ekle.
+2. **Firestore Database** oluştur (production mode) ve **Rules** sekmesine `firestore.rules` dosyasını yapıştır.
+3. **Project settings → Your apps → Web** ile bir web uygulaması kaydet; verilen `firebaseConfig` nesnesini
+   `firebase-config.js` içine yaz. Bu değerler gizli değildir; erişimi kurallar korur.
+4. GitHub'da **Settings → Pages → Deploy from a branch → main / (root)**.
 
 ### Bilinen sınırlar
 
-- Site, Claude'un yayınlanmış sayfa (artifact) altyapısında çalışır: ortak veri, kimlik ve "kim burada"
-  özellikleri oradan gelir. GitHub Pages'te tek başına açılırsa canlı yayın olmaz, "Yayın yok" ekranı görünür.
-- Kurallar tarayıcıda uygulanır. Bakiye ve hamleler herkesin gördüğü kayıtlardan hesaplandığı için başkasının
-  adına hamle yapılamaz. Ama hızlı soruların cevapları sayfanın içindedir; meraklı biri en fazla 6 saatte bir
-  5 token kazanabilir.
-- Kendi YouTube videonu ya da radyo yayınını gömmek mümkün değildir; bu yüzden programlar ve istasyonlar
-  sayfanın içinde çiziliyor ve besteleniyor.
+- Kurallar istemcide hesaplanır. Kimse başkası adına hamle yapamaz ve bakiyesini aşan hamle sayılmaz, ama hızlı
+  soruların cevapları sayfanın içindedir; meraklı biri en fazla 6 saatte bir 5 token kazanabilir.
+- Kendi YouTube videonu ya da radyo yayınını gömmek yerine programlar ve istasyonlar sayfanın içinde çiziliyor ve
+  besteleniyor; böylece her şey listeden seçilmiş ve kontrollü kalıyor.
 
 ## Yerelde deneme
 
@@ -79,6 +90,7 @@ python3 test/olustur.py         # sahte oyunculu test/test.html üretir
 python3 -m http.server 8000     # http://localhost:8000/test/test.html
 ```
 
-`test/mock.js`, platform altyapısının yerine üç sahte oyuncu ve hamle koyar; ekran görüntüleri bununla alındı.
+`test/mock.js` üç sahte oyuncu ve hamle koyar; ekran görüntüleri bununla alındı. Hiç ayar yapmadan
+`index.html`'i açmak da olur: o zaman site demo modunda açılır.
 
 <p align="center"><img src="docs/telefon.png" width="300" alt="Telefon görünümü"></p>
